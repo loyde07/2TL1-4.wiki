@@ -127,30 +127,28 @@ Ce qui prouve qu'il y a une connexion et que le système parvient à résoudre l
 - On peut également utiliser l'option --format comme ceci `docker inspect --format='{{.NetworkSettings.IPAddress}}' 8b46cc787bbc
 ` ceci nous donne le même résultat.
 
-- On peut également voir l'information dans l'application :
+- On peut également voire l'information dans l'application :
 ![image](https://github.com/user-attachments/assets/4e45a3f2-066b-4988-85ff-31cd8f694048)
 
-2.  Votre container a-t 'il des **ports** ouverts ?  
+2. Votre container a-t'il des **ports** ouverts?  
+On peut lancer la commande `docker inspect --format='{{.NetworkSettings.Ports}}' 8b46cc787bbc` qui nous le résultat suivant:
 
+![image](https://github.com/user-attachments/assets/a3131a78-f8e6-41d0-9699-958176ae858f)
 
 ### 2.3. Faire tourner un service dans un container
-
-- Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots. 
-
+1. Qu'avez-vous observé au niveau des "ports" ? Expliquez et illustrez votre réponse. 
+- Comme observé au point précèdent, on peut voire l'absence de ports actif sur l'interface. Etant donné que le containeur à été lancé sans l'option -p, aucun port n'est rendu accessible depuis l'extérieur.
 
 ## 3. Construire des images
 
 ### 3.1. Figer un container 
 
-
 ### 3.2. Créer une image sur base d'un Dockerfile
-
 
 ## Exercices récapitulatifs
 
 Documentez ici la réalisation des exercices, via des explications et des snapshots. 
 ### 4.1. Démarrer un serveur Web Apache
-
 
 ### 4.2. Lancer un résolveur Bind dans un container Docker
 
