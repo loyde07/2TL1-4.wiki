@@ -6,11 +6,6 @@ Noms des auteurs : Diallo Alhssanesanée
 
 Date de réalisation : 08/02/2025
 
-
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
-
-
 ## 1. Premier container
 
 ### 1.1. Hello World 
