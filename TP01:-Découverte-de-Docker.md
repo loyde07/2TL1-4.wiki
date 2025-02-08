@@ -65,6 +65,13 @@ L’interface graphique de Docker Desktop, sous l'onglet "Images", contient éga
 
 3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque! 
 
+Les images ne peuvent pas être supprimées directement si elles sont utilisées par un ou plusieurs conteneurs
+(peu importe qu'ils soient en exécution ou arrêter).  
+On doit d'abord supprimer le ou les conteneur(s) avant de pouvoir supprimer l'image. 
+
+![Capture d'écran 2025-02-08 215312](https://github.com/user-attachments/assets/d4fc7a59-3c3c-4b96-a192-61bf0992b236)
+
+
 ## 2. Utiliser un container
 
 ### 2.1. Interagir avec un container
