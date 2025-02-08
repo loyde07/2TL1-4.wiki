@@ -43,6 +43,21 @@ Grace à la commande `docker container ls -a` on peut retrouver les informations
 ### 1.3. Les images 
 
 1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant? 
+
+Lors de l'exécution de la commande "docker image ls", on a ceci comme retour : 
+![Capture d'écran 2025-02-08 210944](https://github.com/user-attachments/assets/a8641969-62ad-43e8-a883-152216e9a4e5)
+
+Suite a cette commande on voit comme information : 
+
+- Le nom du dépôt de l'image : hello-world
+- Son Tag : latest (donc la version la plus récente de cette image sur Docker Hub)
+- ID de l’image : d715f14f9eca
+- Sa date de création : il y a 2 semaines
+- Sa taille : 20.4 kB
+
+Lors de l'exécution de la commande "docker run hello-world", Docker a procédé à un téléchargement de l'image depuis Docker Hub si celle-ci était absente localement. Ensuite, un conteneur a été créé et lancé. 
+Lorsque l'on exécute la commande "docker image ls", la présence de l'image "hello-world" dans la liste indique que celle-ci est désormais stockée localement sur le système. 
+
 2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.  
 3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque! 
 
