@@ -20,7 +20,7 @@ En effet, Docker recherche l'image "hello-world" en local et, si elle est absent
 
 ### 1.2.  Observer un container
 
-Grace à la commande `docker container ls -a` on peut retrouver les informations sur le container créer au point précedent:
+Grace à la commande `docker container ls -a` on peut retrouver les informations sur le container créer au point précedent (pour répondre aux questions, ici on prendra en compte que el premier containers ayant été crée). :
 
 ![Capture d'écran 2025-02-08 205115](https://github.com/user-attachments/assets/fc7a2e24-56b1-40a4-a05c-9d32c0414ef0)
  
