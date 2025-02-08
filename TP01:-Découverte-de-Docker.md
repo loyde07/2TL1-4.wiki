@@ -84,27 +84,37 @@ Tout d'abord, il nous faut lancé la commande : `docker run -it ubuntu bash`, no
 
 
 1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? 
-- i (interactive) : Garde le conteneur attaché au terminal pour permettre l’interaction. 
-- t (pseudo-TTY) : Alloue un terminal virtuel pour une meilleure expérience en ligne de commande.
+  - i (interactive) : Garde le conteneur attaché au terminal pour permettre l’interaction. 
+  - t (pseudo-TTY) : Alloue un terminal virtuel pour une meilleure expérience en ligne de commande.
 
 2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci?
  
-- Un conteneur Docker fonctionne comme un processus isolé sur une machine. Il démarre en exécutant une seule commande principale , ici **bash**, et le conteneur reste actif tant que cette commande est en cours d’exécution. Si cette commande se termine, le conteneur s'arrête immédiatement.
+  - Un conteneur Docker fonctionne comme un processus isolé sur une machine. Il démarre en exécutant une seule commande principale , ici **bash**, et le conteneur reste actif tant que cette commande est en cours d’exécution. Si cette commande se termine, le conteneur s'arrête immédiatement.
 
 3. Dans le container, quels sont les processus présents?  Et leurs PIDs? 
+
+En exécutant la commande `ps -A`, on peut alors lister les processus en cours d'exécution dans le programme.
+ 
+  - ![image](https://github.com/user-attachments/assets/ff607f2a-df90-4937-84f7-fae2acb46453)
+  - PID 1 : C’est le processus principal du conteneur (lancé par docker run -it ubuntu bash).
+  - PID 9 :  C'est le PID de la commande lancé pour lister les processus.
+
 4. Avec quel utilisateur êtes-vous loggé? 
-5. Votre container a-t'il accès à Internet?  Qui est son résolveur? 
+   - root, Par défaut, Docker exécute les conteneurs avec l’utilisateur root. Cela signifie que vous avez tous les droits à l’intérieur du conteneur.
+
+5. Votre container a-t-il accès à Internet?  Qui est son résolveur? 
+
+  - Pour ce faire, nous avons du réinstaller la commande ping qui, par défaut, n'était pas installé dans cette version minimaliste de bash à l'aide de la commande `apt update && apt install -y iputils-ping`. Ensuite en lançant la commande `ping google.com` on obtient naturellement :
+
+![image](https://github.com/user-attachments/assets/7fceebe0-96d0-43ec-921c-1cbe7f4a2244)
 
 ### 2.2. Inspecter un container
-
 
 1. Chaque container dispose d'une interface réseau.  Quelle est l'adresse **IP** de l'interface de votre container? 
 2.  Votre container a-t'il des **ports** ouverts?  
 
 
 ### 2.3. Faire tourner un service dans un container
-
-
 
 - Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots. 
 
