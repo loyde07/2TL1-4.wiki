@@ -27,9 +27,10 @@ Le conteneur a pour identifiant "e66372396aa6".
 Son nom est upbeat_elbakyan. 
 Son état actuel est "Exited (0) 5 minutes ago" ce qui veut dire qu'il s'est arrêté avec succès il y a cinq minutes.
 Le nom de son image est "hello-world" qui provient de Docker Hub.
-La commande exécutée par le conteneur est "/hello" 
+La commande exécutée par le conteneur est "/hello". 
+Toutes ces informations peuvent se retrouver dans l'application Docker Desktop dans l'onglet "Containers" 
 
-
+![Capture d'écran 2025-02-08 210456](https://github.com/user-attachments/assets/e54d1f76-e031-4e9f-84a3-6d5a2b06d279)
 
 
 Retrouvez les informations suivantes sur le container lancé précédemment : 
