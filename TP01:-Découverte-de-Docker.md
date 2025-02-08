@@ -65,11 +65,11 @@ L’interface graphique de Docker Desktop, sous l'onglet "Images", contient éga
 
 3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque! 
 
-La commande utilisé pour supprimer l'image est : "docker rmi id_de_l'image", en occurrence, dans notre cas : " docker rmi d715f14f9eca"
+La commande utilisé pour supprimer l'image est : `docker rmi id_de_l'image`, en occurrence, dans notre cas : " docker rmi d715f14f9eca"
 Les images ne peuvent pas être supprimées directement si elles sont utilisées par un ou plusieurs conteneurs
 (peu importe qu'ils soient en exécution ou en arrêt).  
 On doit d'abord supprimer le ou les conteneur(s) avant de pouvoir supprimer l'image. 
-La commande pour supprimer le ou les conteneur(s) : "docker rm id_du_conteneur"
+La commande pour supprimer le ou les conteneur(s) : `docker rm id_du_conteneur`
 
 ![Capture d'écran 2025-02-08 215312](https://github.com/user-attachments/assets/d4fc7a59-3c3c-4b96-a192-61bf0992b236)
 
@@ -78,12 +78,13 @@ La commande pour supprimer le ou les conteneur(s) : "docker rm id_du_conteneur"
 
 ### 2.1. Interagir avec un container
 
-Tout d'abord, il nous faut lancé la commande : `docker run -it ubuntu bash`, nous permetant d'intéragir avec un container et cela aura pour effet de changer le prompt du terminal que voici :
+Tout d'abord, il nous faut lancé la commande : `docker run -it ubuntu bash`, nous permettant d'interagir avec un container et cela aura pour effet de changer le prompt du terminal que voici :
 
 ![image](https://github.com/user-attachments/assets/f8b77ad5-0cda-44d1-8839-127de5cf2b58)
 
 
-1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? 
+1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus ?
+ 
   - i (interactive) : Garde le conteneur attaché au terminal pour permettre l’interaction. 
   - t (pseudo-TTY) : Alloue un terminal virtuel pour une meilleure expérience en ligne de commande.
 
@@ -100,7 +101,7 @@ En exécutant la commande `ps -A`, on peut alors lister les processus en cours d
   - PID 9 :  C'est le PID de la commande lancé pour lister les processus.
 
 4. Avec quel utilisateur êtes-vous loggé? 
-   - root, Par défaut, Docker exécute les conteneurs avec l’utilisateur root. Cela signifie que vous avez tous les droits à l’intérieur du conteneur.
+   - Root (par défaut). Docker exécute les conteneurs avec l’utilisateur root. Cela signifie que vous avez tous les droits à l’intérieur du conteneur.
 
 5. Votre container a-t-il accès à Internet?  Qui est son résolveur? 
 
@@ -110,7 +111,7 @@ En exécutant la commande `ps -A`, on peut alors lister les processus en cours d
 
 Ce qui prouve qu'il y a une connexion et que le système parvient à résoudre les nom de domaine en adresse IP.
 
-  - On peut également voir l'adresse IP du résolveur en affichant le fichier de configuration de celui ci, à l'aide de la commande `cat /etc/resolv.conf` qui permet de voire l'adresse ip du resolver `nameserver 192.168.65.7` :
+  - On peut également voir l'adresse IP du résolveur en affichant le fichier de configuration de celui ci, à l'aide de la commande `cat /etc/resolv.conf` qui permet de voir l'adresse ip du resolver `nameserver 192.168.65.7` :
 
 ![image](https://github.com/user-attachments/assets/08ef860e-7af8-43e5-8a2e-7bad3fc170b4)
 
