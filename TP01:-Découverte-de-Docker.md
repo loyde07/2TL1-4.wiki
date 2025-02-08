@@ -108,6 +108,13 @@ En exécutant la commande `ps -A`, on peut alors lister les processus en cours d
 
 ![image](https://github.com/user-attachments/assets/7fceebe0-96d0-43ec-921c-1cbe7f4a2244)
 
+Ce qui prouve qu'il y a une connexion et que le système parvient à résoudre les nom de domaine en adresse IP.
+
+  - On peut également voir l'adresse IP du résolveur en affichant le fichier de configuration de celui ci, à l'aide de la commande `cat /etc/resolv.conf` qui permet de voire l'adresse ip du resolver `nameserver 192.168.65.7` :
+
+![image](https://github.com/user-attachments/assets/08ef860e-7af8-43e5-8a2e-7bad3fc170b4)
+
+
 ### 2.2. Inspecter un container
 
 1. Chaque container dispose d'une interface réseau.  Quelle est l'adresse **IP** de l'interface de votre container? 
