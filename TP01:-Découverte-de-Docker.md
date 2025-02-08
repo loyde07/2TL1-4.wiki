@@ -21,6 +21,12 @@ En effet, Docker recherche l'image "hello-world" en local et, si elle est absent
 ### 1.2.  Observer un container
 
 
+![Capture d'écran 2025-02-08 205115](https://github.com/user-attachments/assets/fc7a2e24-56b1-40a4-a05c-9d32c0414ef0)
+
+
+
+
+
 Retrouvez les informations suivantes sur le container lancé précédemment : 
 1. Quel est son identifiant ? 
 2. Quel est son nom ? 
