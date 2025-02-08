@@ -127,10 +127,10 @@ Ce qui prouve qu'il y a une connexion et que le système parvient à résoudre l
 - On peut également utiliser l'option --format comme ceci `docker inspect --format='{{.NetworkSettings.IPAddress}}' 8b46cc787bbc
 ` ceci nous donne le même résultat.
 
-- On peut également voire l'information dans l'application :
+- On peut également voir l'information dans l'application :
 ![image](https://github.com/user-attachments/assets/4e45a3f2-066b-4988-85ff-31cd8f694048)
 
-2.  Votre container a-t 'il des **ports** ouverts?  
+2.  Votre container a-t 'il des **ports** ouverts ?  
 
 
 ### 2.3. Faire tourner un service dans un container
