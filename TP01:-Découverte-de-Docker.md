@@ -14,7 +14,8 @@ Date de réalisation :
 
 En exécutant la commande "docker run hello-world", le docker nous répond :
 ![Capture d'écran 2025-02-08 202224](https://github.com/user-attachments/assets/abf199e9-2df5-492d-b2ae-ca6eb1495671)
-Ceci montre que docker est bien fonctionnel 
+Cette commande nous permet de voir si Docker est bien fonctionnel ou pas. 
+En effet, Docker recherche l'image "hello-world" en local et la télécharge depuis Docker Hub si elle est absente. Il crée ensuite un conteneur, exécute son contenu et affiche un message confirmant son bon fonctionnement en occurrence ici "Hello from Docker !"
 
 ### 1.2.  Observer un container
 
