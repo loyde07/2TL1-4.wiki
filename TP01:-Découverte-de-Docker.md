@@ -13,7 +13,7 @@ Date de réalisation :
 ### 1.1. Hello World 
 
 En exécutant la commande "docker run hello-world", on à comme retour :
-![Capture d'écran 2025-02-08 202224](https://github.com/user-attachments/assets/abf199e9-2df5-492d-b2ae-ca6eb1495671)
+- ![Capture d'écran 2025-02-08 202224](https://github.com/user-attachments/assets/abf199e9-2df5-492d-b2ae-ca6eb1495671)
 
 Cette commande nous permet de voir si Docker est bien fonctionnel. 
 En effet, Docker recherche l'image "hello-world" en local et, si elle est absente,  il la télécharge depuis Docker Hub. Il crée ensuite un conteneur, exécute son contenu et affiche un message confirmant son bon fonctionnement `Hello from Docker !`
