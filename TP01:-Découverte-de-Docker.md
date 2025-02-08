@@ -65,6 +65,7 @@ L’interface graphique de Docker Desktop, sous l'onglet "Images", contient éga
 
 3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque! 
 
+La commande utilisé pour supprimer l'image est : "docker rmi id_de_l'image" en occurence dans notre cas : " docker rmi d715f14f9eca"
 Les images ne peuvent pas être supprimées directement si elles sont utilisées par un ou plusieurs conteneurs
 (peu importe qu'ils soient en exécution ou arrêter).  
 On doit d'abord supprimer le ou les conteneur(s) avant de pouvoir supprimer l'image. 
