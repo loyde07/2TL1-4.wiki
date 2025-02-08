@@ -23,6 +23,11 @@ En effet, Docker recherche l'image "hello-world" en local et, si elle est absent
 
 ![Capture d'écran 2025-02-08 205115](https://github.com/user-attachments/assets/fc7a2e24-56b1-40a4-a05c-9d32c0414ef0)
 
+Le conteneur a pour identifiant "e66372396aa6". 
+Son nom est upbeat_elbakyan. 
+Son état actuel est "Exited (0) 5 minutes ago" ce qui veut dire qu'il s'est arrêté avec succès il y a cinq minutes.
+Le nom de son image est "hello-world" qui provient de Docker Hub.
+La commande exécutée par le conteneur est "/hello" 
 
 
 
