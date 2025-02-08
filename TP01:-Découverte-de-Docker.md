@@ -20,26 +20,24 @@ En effet, Docker recherche l'image "hello-world" en local et, si elle est absent
 
 ### 1.2.  Observer un container
 
-
 ![Capture d'écran 2025-02-08 205115](https://github.com/user-attachments/assets/fc7a2e24-56b1-40a4-a05c-9d32c0414ef0)
-
-Le conteneur a pour identifiant "e66372396aa6". 
-Son nom est upbeat_elbakyan. 
-Son état actuel est "Exited (0) 5 minutes ago" ce qui veut dire qu'il s'est arrêté avec succès il y a cinq minutes.
-Le nom de son image est "hello-world" qui provient de Docker Hub.
-La commande exécutée par le conteneur est "/hello". 
-Toutes ces informations peuvent également se retrouver dans l'application Docker Desktop dans l'onglet "Containers" 
-
-![Capture d'écran 2025-02-08 210456](https://github.com/user-attachments/assets/e54d1f76-e031-4e9f-84a3-6d5a2b06d279)
-
 
 Retrouvez les informations suivantes sur le container lancé précédemment : 
 1. Quel est son identifiant ? 
+- Le conteneur a pour identifiant "e66372396aa6".
 2. Quel est son nom ? 
+- Son nom est upbeat_elbakyan. 
 3. Quel est son état ? 
+- Son état actuel est "Exited (0) 5 minutes ago" ce qui veut dire qu'il s'est arrêté avec succès il y a cinq minutes.
 4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait?  
+- Le nom de son image est "hello-world" qui provient de Docker Hub.
 5. Quelle commande le container a-t-il exécuté? 
+- La commande exécutée par le conteneur est "/hello". 
 6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique? 
+- Toutes ces informations peuvent également se retrouver dans l'application Docker Desktop dans l'onglet "Containers" 
+
+![Capture d'écran 2025-02-08 210456](https://github.com/user-attachments/assets/e54d1f76-e031-4e9f-84a3-6d5a2b06d279)
+
 
 ### 1.3. Les images 
 
