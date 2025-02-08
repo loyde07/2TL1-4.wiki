@@ -59,6 +59,10 @@ Lors de l'exécution de la commande "docker run hello-world", Docker a procédé
 Lorsque l'on exécute la commande "docker image ls", la présence de l'image "hello-world" dans la liste indique que celle-ci est désormais stockée localement sur le système. 
 
 2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.  
+
+L’interface graphique de Docker Desktop, sous l'onglet "Images", contient également les même informations où l'on retrouve le nom, le tag, l’ID, la taille et la date de création de chaque image.
+![Capture d'écran 2025-02-08 211803](https://github.com/user-attachments/assets/df523ac0-994d-41ec-bbde-4a39dd2bba61)
+
 3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque! 
 
 ## 2. Utiliser un container
