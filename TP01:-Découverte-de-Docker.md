@@ -12,7 +12,9 @@ Date de réalisation :
 
 ### 1.1. Hello World 
 
-Pouvez-vous expliquer avec vos mots ce qui s'est passé suite à l'exécution de cette commande? 
+En exécutant la commande "docker run hello-world", le docker nous répond :
+![Capture d'écran 2025-02-08 202224](https://github.com/user-attachments/assets/abf199e9-2df5-492d-b2ae-ca6eb1495671)
+
 
 ### 1.2.  Observer un container
 
