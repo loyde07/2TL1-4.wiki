@@ -12,7 +12,7 @@ Date de réalisation :
 
 ### 1.1. Hello World 
 
-En exécutant la commande "docker run hello-world", on à comme retour :
+En exécutant la commande "docker run hello-world", on a comme retour :
 - ![Capture d'écran 2025-02-08 202224](https://github.com/user-attachments/assets/abf199e9-2df5-492d-b2ae-ca6eb1495671)
 
 Cette commande nous permet de voir si Docker est bien fonctionnel. 
