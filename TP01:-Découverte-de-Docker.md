@@ -78,8 +78,19 @@ La commande pour supprimer le ou les conteneur(s) : "docker rm id_du_conteneur"
 
 ### 2.1. Interagir avec un container
 
+Tout d'abord, il nous faut lancé la commande : `docker run -it ubuntu bash`, nous permetant d'intéragir avec un container et cela aura pour effet de changer le prompt du terminal que voici :
+
+![image](https://github.com/user-attachments/assets/f8b77ad5-0cda-44d1-8839-127de5cf2b58)
+
+
 1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? 
-2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci? 
+- i (interactive) : Garde le conteneur attaché au terminal pour permettre l’interaction. 
+- t (pseudo-TTY) : Alloue un terminal virtuel pour une meilleure expérience en ligne de commande.
+
+2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci?
+ 
+- Un conteneur Docker fonctionne comme un processus isolé sur une machine. Il démarre en exécutant une seule commande principale , ici **bash**, et le conteneur reste actif tant que cette commande est en cours d’exécution. Si cette commande se termine, le conteneur s'arrête immédiatement.
+
 3. Dans le container, quels sont les processus présents?  Et leurs PIDs? 
 4. Avec quel utilisateur êtes-vous loggé? 
 5. Votre container a-t'il accès à Internet?  Qui est son résolveur? 
