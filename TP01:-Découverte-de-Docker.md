@@ -69,7 +69,7 @@ La commande utilisé pour supprimer l'image est : "docker rmi id_de_l'image", en
 Les images ne peuvent pas être supprimées directement si elles sont utilisées par un ou plusieurs conteneurs
 (peu importe qu'ils soient en exécution ou en arrêt).  
 On doit d'abord supprimer le ou les conteneur(s) avant de pouvoir supprimer l'image. 
-La commande pour supprimer le ou les conteneurs : "docker rm id_du_conteneur"
+La commande pour supprimer le ou les conteneur(s) : "docker rm id_du_conteneur"
 
 ![Capture d'écran 2025-02-08 215312](https://github.com/user-attachments/assets/d4fc7a59-3c3c-4b96-a192-61bf0992b236)
 
