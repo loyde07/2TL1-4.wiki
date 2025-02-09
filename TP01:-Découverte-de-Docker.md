@@ -163,12 +163,7 @@ Avant de changer le contenu de la page d'accueil du serveur, nous nous sommes as
 
 Une fois dans le conteneur, nous avons personnalisé l'environnement en installant des outils supplémentaires (via les commandes `apt update` puis `apt install nom_de_l'outil_à_installer`), comme "nano" pour l'édition de texte ou encore "netstat" pour observer les connexions réseaux afin de s'assurer que le serveur écoute bien sur le bon port. 
 
-configuration de  nano : 
-![Capture d'écran 2025-02-09 143953](https://github.com/user-attachments/assets/ec821315-7913-4dd1-80a2-37f550e65e5d)
-configuration de netstat : 
-![Capture d'écran 2025-02-09 144108](https://github.com/user-attachments/assets/ce6d7365-53bf-4bc9-a515-1ec92853a526)
-
-Pour finaliser la personnalisation du containeur, nous avons modifié la page d’accueil en éditant le fichier situé dans le répertoire /usr/share/nginx/html, plus précisément le fichier index.html, où nous avons inscrit le contenu de notre nouvelle page d’accueil.
+Pour finaliser la personnalisation du containeur, nous avons modifié la page d’accueil en éditant le fichier situé dans le répertoire "/usr/share/nginx/html", plus précisément le fichier index.html, où nous avons inscrit le contenu de notre nouvelle page d’accueil.
 
 ![image](https://github.com/user-attachments/assets/4d714ebd-8277-4de5-a9a8-11cdfb012cb6)
 
