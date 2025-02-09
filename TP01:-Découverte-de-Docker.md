@@ -139,6 +139,20 @@ On peut lancer la commande `docker inspect --format='{{.NetworkSettings.Ports}}'
 1. Qu'avez-vous observé au niveau des "ports" ? Expliquez et illustrez votre réponse. 
 - Comme observé au point précèdent, on peut voire l'absence de ports actif sur l'interface. Etant donné que le containeur à été lancé sans l'option -p, aucun port n'est rendu accessible depuis l'extérieur.
 
+- avec `docker run --name=mon-serveur-web nginx`, le conteneur est lancé avec l’image nginx, et le serveur web tourne bien à l’intérieur du conteneur.
+Nginx écoute sur le port 80 interne du conteneur. Mais aucun port n’est exposé sur l’hôte, donc il n’est pas accessible de l’extérieur.
+
+![image](https://github.com/user-attachments/assets/275e0464-0f38-4c14-85f8-d0c5be623af9)
+ici, on peut voir que les ports sont vides
+
+- avec `docker run -p 80:80 --name mon-serveur-web nginx`, en exécutant le container sur l'image de nginx, cette fois, Docker mappe le port 80 du conteneur vers le port 80 de l’hôte. Nginx est maintenant accessible via `http://localhost` ou l’IP de votre machine.
+
+![image](https://github.com/user-attachments/assets/456fa22a-993a-435b-bb51-e19b69ebc3cc)
+- Le port 80 du conteneur est maintenant accessible sur le port 80 de l’hôte. On peut maintenant accéder au serveur Nginx depuis un navigateur.
+
+![image](https://github.com/user-attachments/assets/0c22aab0-2f79-4bfb-9d51-f5a08908a61b)
+- via `http://localhost`
+
 ## 3. Construire des images
 
 ### 3.1. Figer un container 
