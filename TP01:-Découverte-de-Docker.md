@@ -168,11 +168,11 @@ configuration de  nano :
 configuration de netstat : 
 ![Capture d'écran 2025-02-09 144108](https://github.com/user-attachments/assets/ce6d7365-53bf-4bc9-a515-1ec92853a526)
 
-Afin de finaliser la personnalisation du containeur, nous avons modifié la page d’accueil en éditant le fichier situé dans le répertoire /usr/share/nginx/html, plus précisément le fichier index.html, où nous avons inscrit le contenu de notre nouvelle page d’accueil.
+Pour finaliser la personnalisation du containeur, nous avons modifié la page d’accueil en éditant le fichier situé dans le répertoire /usr/share/nginx/html, plus précisément le fichier index.html, où nous avons inscrit le contenu de notre nouvelle page d’accueil.
 
 ![image](https://github.com/user-attachments/assets/4d714ebd-8277-4de5-a9a8-11cdfb012cb6)
 
-
+Afin de ... 
 
 ### 3.2. Créer une image sur base d'un Dockerfile
 
