@@ -159,18 +159,20 @@ ici, on peut voir que les ports sont vides
 
 Avant de changer le contenu de la page d'accueil du serveur, nous nous sommes assurer de son bon fonctionnement via la commande `docker ps`. Ce qui nous a permis de voir les conteneurs en cours d’exécution. 
 
-
 ![Capture d'écran 2025-02-09 143411](https://github.com/user-attachments/assets/ef9953b4-110c-451a-8c3c-e164d776ba91)
 
-Dès quenous sommes dans le contenur , nous avons ensuite personnaliser le contenur afin d'avoir accesa pluseiurs commandes docn nous avons nottamentn installer la commande "nano" commee diteur de tedxte et nestat pour observer les connexions réseau et s’assurer que le serveur écoute bien sur le bon port
+Une fois dans le conteneur, nous avons personnalisé l'environnement en installant des outils supplémentaires (via les commandes `apt update` puis `apt install nom_de_l'outil_à_installer`), comme "nano" pour l'édition de texte ou encore "netstat" pour observer les connexions réseaux afin de s'assurer que le serveur écoute bien sur le bon port. 
 
+configuration de  nano : 
 ![Capture d'écran 2025-02-09 143953](https://github.com/user-attachments/assets/ec821315-7913-4dd1-80a2-37f550e65e5d)
-configuration de nano : 
-![image](https://github.com/user-attachments/assets/4d714ebd-8277-4de5-a9a8-11cdfb012cb6)
 configuration de netstat : 
 ![Capture d'écran 2025-02-09 144108](https://github.com/user-attachments/assets/ce6d7365-53bf-4bc9-a515-1ec92853a526)
 
- Ensuite nous avons travailler sur notre ut de base sui consiste consisté à modifier la page d’accueil du serveur. Pour cela, nous avons édité un fichier situé dans /usr/share/nginx/html que nous avons nommé index.html (/usr/share/nginx/html/index.html) dans lequel nous avons le contenu en page d'acceuil 
+Afin de finaliser la personnalisation du containeur, nous avons modifié la page d’accueil en éditant le fichier situé dans le répertoire /usr/share/nginx/html, plus précisément le fichier index.html, où nous avons inscrit le contenu de notre nouvelle page d’accueil.
+
+![image](https://github.com/user-attachments/assets/4d714ebd-8277-4de5-a9a8-11cdfb012cb6)
+
+
 
 ### 3.2. Créer une image sur base d'un Dockerfile
 
