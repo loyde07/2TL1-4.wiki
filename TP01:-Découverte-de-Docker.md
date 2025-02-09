@@ -183,7 +183,7 @@ Pour vérifier que l’image a bien été créée, on va utiliser la commande `d
 Une fois l’image créée, on arrête le conteneur pour libérer le port 80 : 
 ![Capture d'écran 2025-02-09 164053](https://github.com/user-attachments/assets/bdcf0aec-6971-40da-95dc-45449295b4ee)
 
-On va ensuite créer et démarrer un nouveau conteneur à partir de cette image pour tester que l'image fonctionne:
+On va ensuite créer et démarrer un nouveau conteneur à partir de cette image pour tester que l'image fonctionne via la commande `docker run -d -p 80:80 --name new-serveur nginx`:
  
 ![Capture d'écran 2025-02-09 165149](https://github.com/user-attachments/assets/83983121-8301-4628-b868-d7a2b780b7d7)
 
