@@ -187,6 +187,16 @@ Ainsi, les modifications ci-dessus faites sur la page d'accueil restent permanen
 
 ### 3.2. Créer une image sur base d'un Dockerfile
 
+![image](https://github.com/user-attachments/assets/f0275b34-eca4-4ae0-9b2a-9b5227d2115c)
+
+![image](https://github.com/user-attachments/assets/e6d6ccc2-0258-4021-b8d3-b7736693b09e)
+
+![image](https://github.com/user-attachments/assets/41e3072f-359a-4282-8d99-6a743d3703a5)
+
+
+![image](https://github.com/user-attachments/assets/0d89027d-3d3e-4fba-b7fb-55dc23b87284)
+
+
 ## Exercices récapitulatifs
 
 Documentez ici la réalisation des exercices, via des explications et des snapshots. 
