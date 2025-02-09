@@ -167,7 +167,7 @@ Pour finaliser la personnalisation du containeur, nous avons modifié la page d�
 
 ![image](https://github.com/user-attachments/assets/4d714ebd-8277-4de5-a9a8-11cdfb012cb6)
 
-Afin de rendre les modifications permanents, nous avons créer un snapshot du conteneur, et à partir de ce snapshot, créer une image Docker qui intègre toutes vos modifications
+Afin de rendre les modifications permanentes, nous avons créer un snapshot du conteneur, et à partir de ce snapshot, créer une image Docker qui intègre toutes vos modifications
 Pour créer l’image à partir du conteneur, on va utiliser la commande  `docker container commit mon-serveur-web nginx`
 
 ![Capture d'écran 2025-02-09 163916](https://github.com/user-attachments/assets/93dd7eaf-5aeb-49d3-bc52-035efba13f08)
@@ -181,9 +181,9 @@ Une fois l’image créée, on arrête le conteneur pour libérer le port 80 :
 On va ensuite créer et démarrer un nouveau conteneur à partir de cette image pour tester que l'image fonctionne via la commande `docker run -d -p 80:80 --name new-serveur nginx`:
  
 ![Capture d'écran 2025-02-09 165149](https://github.com/user-attachments/assets/83983121-8301-4628-b868-d7a2b780b7d7)
-Le nouveau conteneur crée : 
+Le nouveau conteneur créé : 
 ![Capture d'écran 2025-02-09 173434](https://github.com/user-attachments/assets/d71d853a-0921-4af4-ad8d-a115f4f9bd59)
-
+Ainsi, les modifications ci-dessus faites sur la page d'accueil restent permanentes. 
 
 ### 3.2. Créer une image sur base d'un Dockerfile
 
