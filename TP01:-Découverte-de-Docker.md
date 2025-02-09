@@ -181,6 +181,9 @@ Une fois l’image créée, on arrête le conteneur pour libérer le port 80 :
 On va ensuite créer et démarrer un nouveau conteneur à partir de cette image pour tester que l'image fonctionne via la commande `docker run -d -p 80:80 --name new-serveur nginx`:
  
 ![Capture d'écran 2025-02-09 165149](https://github.com/user-attachments/assets/83983121-8301-4628-b868-d7a2b780b7d7)
+Le nouveau conteneur crée : 
+![Capture d'écran 2025-02-09 173434](https://github.com/user-attachments/assets/d71d853a-0921-4af4-ad8d-a115f4f9bd59)
+
 
 ### 3.2. Créer une image sur base d'un Dockerfile
 
