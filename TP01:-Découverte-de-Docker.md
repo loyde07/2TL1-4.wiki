@@ -156,6 +156,14 @@ ici, on peut voir que les ports sont vides
 ## 3. Construire des images
 
 ### 3.1. Figer un container 
+Nous avons changer la page d'accueil et avant de faire quoi que ce soit on s'est assurer du bon fonctionnement du serveur, afin de nous assurer du bon fonctionnement de notre serveur web, nous avons d'abord vérifié que son processus principal, à savoir nginx, était bien en cours d'exécution, grace à la commande "docker ps" 
+
+
+![Capture d'écran 2025-02-09 143411](https://github.com/user-attachments/assets/ef9953b4-110c-451a-8c3c-e164d776ba91)
+
+
+
+
 
 ![image](https://github.com/user-attachments/assets/4d714ebd-8277-4de5-a9a8-11cdfb012cb6)
 
