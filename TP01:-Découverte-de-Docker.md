@@ -156,17 +156,21 @@ ici, on peut voir que les ports sont vides
 ## 3. Construire des images
 
 ### 3.1. Figer un container 
+
 Nous avons changer la page d'accueil et avant de faire quoi que ce soit on s'est assurer du bon fonctionnement du serveur, afin de nous assurer du bon fonctionnement de notre serveur web, nous avons d'abord vérifié que son processus principal, à savoir nginx, était bien en cours d'exécution, grace à la commande "docker ps" 
 
 
 ![Capture d'écran 2025-02-09 143411](https://github.com/user-attachments/assets/ef9953b4-110c-451a-8c3c-e164d776ba91)
 
+Dès quenous sommes dans le contenur , nous avons ensuite personnaliser le contenur afin d'avoir accesa pluseiurs commandes docn nous avons nottamentn installer la commande "nano" commee diteur de tedxte et nestat pour observer les connexions réseau et s’assurer que le serveur écoute bien sur le bon port
 
-
-
-
+![Capture d'écran 2025-02-09 143953](https://github.com/user-attachments/assets/ec821315-7913-4dd1-80a2-37f550e65e5d)
+configuration de nano : 
 ![image](https://github.com/user-attachments/assets/4d714ebd-8277-4de5-a9a8-11cdfb012cb6)
+configuration de netstat : 
+![Capture d'écran 2025-02-09 144108](https://github.com/user-attachments/assets/ce6d7365-53bf-4bc9-a515-1ec92853a526)
 
+ Ensuite nous avons travailler sur notre ut de base sui consiste consisté à modifier la page d’accueil du serveur. Pour cela, nous avons édité un fichier situé dans /usr/share/nginx/html que nous avons nommé index.html (/usr/share/nginx/html/index.html) dans lequel nous avons le contenu en page d'acceuil 
 
 ### 3.2. Créer une image sur base d'un Dockerfile
 
