@@ -157,6 +157,9 @@ ici, on peut voir que les ports sont vides
 
 ### 3.1. Figer un container 
 
+![image](https://github.com/user-attachments/assets/4d714ebd-8277-4de5-a9a8-11cdfb012cb6)
+
+
 ### 3.2. Créer une image sur base d'un Dockerfile
 
 ## Exercices récapitulatifs
