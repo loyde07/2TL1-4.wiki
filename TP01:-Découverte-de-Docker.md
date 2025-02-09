@@ -157,7 +157,7 @@ ici, on peut voir que les ports sont vides
 
 ### 3.1. Figer un container 
 
-Nous avons changer la page d'accueil et avant de faire quoi que ce soit on s'est assurer du bon fonctionnement du serveur, afin de nous assurer du bon fonctionnement de notre serveur web, nous avons d'abord vérifié que son processus principal, à savoir nginx, était bien en cours d'exécution, grace à la commande "docker ps" 
+Avant de changer le contenu de la page d'accueil du serveur, nous nous sommes assurer de son bon fonctionnement via la commande `docker ps`. Ce qui nous a permis de voir les conteneurs en cours d’exécution. 
 
 
 ![Capture d'écran 2025-02-09 143411](https://github.com/user-attachments/assets/ef9953b4-110c-451a-8c3c-e164d776ba91)
