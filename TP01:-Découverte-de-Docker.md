@@ -188,7 +188,7 @@ Ainsi, les modifications ci-dessus faites sur la page d'accueil restent permanen
 ### 3.2. Créer une image sur base d'un Dockerfile
 
 On crée donc un Dockerfile dans lequel se trouve une série d'instruction pour construire une image Docker. 
-Donc part d'une image nginx, on installe des outils utiles ( tels que nano, ou net-tools) et copier un fichier index.html personnalisé pour modifier la page d’accueil. 
+On part donc d'une image nginx, on installe des outils utiles (tels que nano, ou net-tools) et on copie un fichier index.html personnalisé pour modifier la page d’accueil. 
 Une fois le Dockerfile et index.html placés dans un même répertoire, nous avons exécuté la commande `docker build -t mon-nginx-docker` pour générer la nouvelle image. 
 
 ![image](https://github.com/user-attachments/assets/f0275b34-eca4-4ae0-9b2a-9b5227d2115c)
@@ -197,7 +197,7 @@ On peut également le voir dans l'application Docker Destop qu'il y a une nouvel
 
 ![image](https://github.com/user-attachments/assets/e6d6ccc2-0258-4021-b8d3-b7736693b09e)
 
-On l'affiche dans le navigateur et on voit que la page a bien été crée selon notre personnalisation 
+On l'affiche dans le navigateur et on voit que la page  d'accueil a bien été crée selon notre personnalisation 
 
 ![image](https://github.com/user-attachments/assets/41e3072f-359a-4282-8d99-6a743d3703a5)
 
