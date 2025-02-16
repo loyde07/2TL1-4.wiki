@@ -222,19 +222,25 @@ Ce qui nous donne accès à la page suivante :
 
 ![image](https://github.com/user-attachments/assets/63fdb52c-ec90-49d8-aadb-f146dcccff1e)
 
-- Créer le répertoire avec `mkdir -p /var/www/site8080` et la page pour le site à la même adresse dans un fichier `index.html` 
+- Créer les répertoire avec `mkdir -p /var/www/site8080` et `mkdir -p /var/www/site80`, leurs pages pour les site à la même adresse dans un fichier `index.html` 
+
+![image](https://github.com/user-attachments/assets/a4fdd00c-128c-4d60-88af-7de984949676)
+
 
 ![image](https://github.com/user-attachments/assets/08851731-3e72-4576-a157-c4a37da513bf)
 
-- Créer le fichier de configuration du Virtual Host qui sera contenu dans `etc/apache2/sites-available/` et qu'on va nommer `site8080.conf`
-- Activer les modules pour le virtual host du site créer `a2ensite site8080` et relancer le service apache `service apache2 reload`
+- Créer les fichier de configuration des Virtual Host qui seront contenu dans `etc/apache2/sites-available/` que l'on va nommer respectivement `site8080.conf` et `site80.conf`.
+- Activer les modules pour le virtual host du site créer `a2ensite site8080` et `a2ensite80` et relancer le service apache `service apache2 reload`
 - On peut également vérifier que les sites sont bien sur ecoute en tcp sur les ports correspondants avec `netstat -nltpu`.
 
 ![image](https://github.com/user-attachments/assets/11162496-8f78-413a-afb0-85db39987867)
 
-- Enfin on peut tester si cela à fonctionner et accéder au site via [localhost:8080](localhost:8080) pour tomber sur la page qu'on à créer
+- Enfin on peut tester si cela à fonctionner et accéder au site via [localhost:8080] et [localhost:80] pour tomber sur les pages qu'on à créer
 
 ![image](https://github.com/user-attachments/assets/1c743a18-2e5b-4421-9e5e-d43d4e47d362)
+
+![image](https://github.com/user-attachments/assets/8f428748-ee82-42f1-a887-bbe3f542da71)
+
 
 
 4. Personnalisez la page d’accueil des deux virtual hosts.
