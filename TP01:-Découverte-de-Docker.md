@@ -1,13 +1,3 @@
-# TP01: Découverte de Docker 
-
-Noms des auteurs : 
-- Diallo Alhssanesanée
-- Mayala-Luneko Loyde
-- Bouziani Rajae 
-
-Date de réalisation : 
-- 08/02/2025
-
 ## 1. Premier container
 
 ### 1.1. Hello World 
@@ -218,4 +208,5 @@ Documentez ici la réalisation des exercices, via des explications et des snapsh
 
 
 
-
+#### Date de réalisation : 
+- 08/02/2025
