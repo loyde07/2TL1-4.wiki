@@ -239,12 +239,26 @@ Ce qui nous donne accès à la page suivante :
 
 ![image](https://github.com/user-attachments/assets/1c743a18-2e5b-4421-9e5e-d43d4e47d362)
 
-![image](https://github.com/user-attachments/assets/8f428748-ee82-42f1-a887-bbe3f542da71)
+![image](https://github.com/user-attachments/assets/027e899a-494f-49cc-8827-0c1f92aa171e)
 
-
-
-4. Personnalisez la page d’accueil des deux virtual hosts.
 5. Créez un Dockerfile permettant d’obtenir une image avec votre configuration Apache personnalisée.
+
+- premièrement on va créer le repertoire qu'on va appeller "mon-apache-docker" Le dossier va contenir le dockerfile, et les fichier de config nécessaire à la création de l'environnement.
+
+- On sait qu'on aura besoin des repertoires qui contiennent la page index.html pour chaque site respectif et des fichiers de configuration des vhost. On va aussi devoir installer les outils diagnostiques. Activer les modules et les sites pour les vhost. définir les ports sur lequel seront ouvert les vhosts.
+
+- Ce qui nous amène à avoir ce répertoire et ce Docker file : 
+
+![image](https://github.com/user-attachments/assets/895a66f8-6df7-4ce6-a8a3-8209810b334c)
+le contenu des fichiers sont identiques à ceux du point précédent
+
+- Pour l'activer il suffit de construire son container depuis le répertoire du dockerfile `docker build -t mon-apache-image .` et ensuite de le lancer avec la commande `docker run -d -p 80:80 -p 8080:8080 --name mon-apache-personnalise mon-apache-image`
+
+![image](https://github.com/user-attachments/assets/46f365aa-2469-4faf-a5d2-db30318f7a74)
+
+![image](https://github.com/user-attachments/assets/6596a986-d708-4c7e-9c24-96c2024b9213)
+ 
+
 ### 4.2. Lancer un résolveur Bind dans un container Docker
 
 1. Quelle configuration avez-vous effectuée au niveau des ports ? 
@@ -255,4 +269,4 @@ Ce qui nous donne accès à la page suivante :
 
 
 #### Date de réalisation : 
-- 08/02/2025
+- 16/02/2025
