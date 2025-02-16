@@ -198,7 +198,47 @@ On l'affiche dans le navigateur et on voit que la page  d'accueil a bien été c
 
 Documentez ici la réalisation des exercices, via des explications et des snapshots. 
 ### 4.1. Démarrer un serveur Web Apache
+1. Trouvez une image Apache sur le Docker Hub
 
+Pour ce faire on peut soit utiliser la commande docker search ou alors aller sur el site officiel docker et trouver une image correspondante pour apache. Nottament on a utiliser `apache2` au cour du premier quadrimestre et on tombe sur l'image `ubuntu/apache2`
+
+- ![image](https://github.com/user-attachments/assets/91ebb7ab-26db-4730-9220-c4767baf5846)
+
+- ![image](https://github.com/user-attachments/assets/0ce1ea08-2fee-41af-911a-02d0e59f9730)
+
+2. Démarrez un container sur base de cette image et vérifiez qu’il fonctionne sur localhost via votre navigateur.
+
+Nous avons vu aux points précédent comment lancer un container sur base d'une image, principe est le même alors on va exécuter la commande `docker run -d -p 80:80 -p 8080:8080 --name mon-apache-server ubuntu/apache2` (On ajoute l'option `-p 8080:8080` car effectivement on en aura besoin pour la suite)
+
+- ![image](https://github.com/user-attachments/assets/5d6b7d57-50e8-487c-90f1-f13b91186221)
+
+Ce qui nous donne accès à la page suivante :
+- ![image](https://github.com/user-attachments/assets/17d9d228-1b49-422f-8920-e121f6395ef0)
+
+3. Créez un second virtualhost sur le port 8080.
+- La première étape consiste à accéder au container via bash en utilisant la commande `docker exec -it mon-apache-server bash`.
+- Afin de me faciliter la tache je vais installer les outils diagnostique tel que `ping`, `netstat` et `nano`. 
+- Permettre que le serveur soit en écoute sur le port 8080 dans le fichier `/etc/apache2/ports.conf` en lui ajoutant la ligne `Listen 8080`
+
+![image](https://github.com/user-attachments/assets/63fdb52c-ec90-49d8-aadb-f146dcccff1e)
+
+- Créer le répertoire avec `mkdir -p /var/www/site8080` et la page pour le site à la même adresse dans un fichier `index.html` 
+
+![image](https://github.com/user-attachments/assets/08851731-3e72-4576-a157-c4a37da513bf)
+
+- Créer le fichier de configuration du Virtual Host qui sera contenu dans `etc/apache2/sites-available/` et qu'on va nommer `site8080.conf`
+- Activer les modules pour le virtual host du site créer `a2ensite site8080` et relancer le service apache `service apache2 reload`
+- On peut également vérifier que les sites sont bien sur ecoute en tcp sur les ports correspondants avec `netstat -nltpu`.
+
+![image](https://github.com/user-attachments/assets/11162496-8f78-413a-afb0-85db39987867)
+
+- Enfin on peut tester si cela à fonctionner et accéder au site via [localhost:8080](localhost:8080) pour tomber sur la page qu'on à créer
+
+![image](https://github.com/user-attachments/assets/1c743a18-2e5b-4421-9e5e-d43d4e47d362)
+
+
+4. Personnalisez la page d’accueil des deux virtual hosts.
+5. Créez un Dockerfile permettant d’obtenir une image avec votre configuration Apache personnalisée.
 ### 4.2. Lancer un résolveur Bind dans un container Docker
 
 1. Quelle configuration avez-vous effectuée au niveau des ports ? 
