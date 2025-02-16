@@ -261,6 +261,19 @@ le contenu des fichiers sont identiques à ceux du point précédent
 
 ### 4.2. Lancer un résolveur Bind dans un container Docker
 
+- Sur les suggestion de chat gpt, on utilise ici l'image `ubuntu/bind9`
+
+![image](https://github.com/user-attachments/assets/301336bd-1adf-4469-bc25-bcd71dc9434d)
+
+- Pour créer et lancer le container sur base de cette image, on rappel que dns utilise le protocole transport d'udp par défaut et que son port à lui est le 53 c'est pourquoi on exécute la commande de la façon suivante:
+
+`docker run -d --name mon-dns-server -p 53:53/udp ubuntu/bind9`
+
+- En voulant 
+
+![image](https://github.com/user-attachments/assets/498d07f6-c9ef-43fa-8cd6-768b691e619e)
+
+
 1. Quelle configuration avez-vous effectuée au niveau des ports ? 
 2. Qu'avez-vous observé dans la trace Wireshark qui prouve que la configuration est correcte?  Illustrez avec un screenshot de la capture. 
 
