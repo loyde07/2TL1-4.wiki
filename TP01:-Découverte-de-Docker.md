@@ -269,16 +269,17 @@ le contenu des fichiers sont identiques à ceux du point précédent
 
 `docker run -d --name mon-dns-server -p 53:53/udp ubuntu/bind9`
 
-- En voulant 
-
 ![image](https://github.com/user-attachments/assets/498d07f6-c9ef-43fa-8cd6-768b691e619e)
 
+- A présent on peut tester l'outils résolveur avec la commande nslookup qui permet de donner le serveur qui sera responsable de la résolution de nom à savoir notre machine local en tapant dans le terminal `nslookup google.com localhost` et on bel et bien en repose l'adresse IP du domaine google.com .
+
+![image](https://github.com/user-attachments/assets/92baa3fb-b514-42f8-951b-b5942a4c7c27)
 
 1. Quelle configuration avez-vous effectuée au niveau des ports ? 
 2. Qu'avez-vous observé dans la trace Wireshark qui prouve que la configuration est correcte?  Illustrez avec un screenshot de la capture. 
 
-### 4.3. Container avec script Python
 
+### 4.3. Container avec script Python
 
 
 #### Date de réalisation : 
