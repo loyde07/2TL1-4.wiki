@@ -1,4 +1,3 @@
-# TP2 : Suite de la découverte de Docker
 
 #### Noms des auteurs :  
 - Diallo Alhssanesanée
