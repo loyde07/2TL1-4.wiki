@@ -5,14 +5,47 @@
 - Mayala-Luneko Loyde
 
 #### Date de réalisation :
-- 
-
+- 23/02/2025
 
 ## 1. Les volumes Docker
 
 Documentez les commandes importantes de cette section. 
 
+Les commandes `bind mount` : 
+
+
+`docker run -d \
+		--name web \
+		--mount type=bind,source="$(pwd)"/src,target=/app nginx`
+
+- `docker run` : permet de lancer un conteneur Docker 
+- `-d` : Détache le conteneur et l'exécute en mode arrière-plan (démon). Cela permet à la commande docker run de ne pas bloquer ton terminal.
+-`--name web` : permet de nommer le conteneur ici "web"
+-`--mount type=bind,source="$(pwd)"/src,target=/app nginx` : spécifie que c'est bind mount, que le répertoire est dans le système de hôte dans le conteneur et  donc permet au conteneur d'accéder aux fichiers de l'hôte en temps réel, et toutes les modifications dans ce répertoire seront immédiatement visibles dans le conteneur et vice versa.
+![Capture d'écran 2025-02-23 192245](https://github.com/user-attachments/assets/6668a95c-5438-42da-87e0-e3a8055be9d3)
+
+
+Les commandes `volumes docker` : 
+
+`docker run  -p 80:80 \
+			--name web-volume \
+			--mount source=mon-volume,target=/usr/share/nginx/html/ \
+			custom-nginx`
+
+![Capture d'écran 2025-02-23 193353](https://github.com/user-attachments/assets/6c347450-d74d-4a86-8298-a4a3b60ca223)
+
+`docker volume inspect mon-volume` : 
+
+![Capture d'écran 2025-02-23 193613](https://github.com/user-attachments/assets/f8272e79-f1f2-4425-b093-9ddfcdf881cf)
+
+
 Quelles sont les différences entre les deux types de volumes utilisés ici ?  Dans quel cas utiliser l'un plutôt que l'autre? 
+
+Le type de volume `bind mount` permet de partager les fichiers entre mon ordinateur (donc l'hôte) et le conteneur, c'est-à-dire que si je modifie un dossier sur mon ordinateur les modifications seront directement visibles dans le conteneur, et inversement. Les données sont stockées dans un dossier de l'ordinateur (hôte).
+En revanche, dans le `volume docker`, les données sont stockées dans un espace contrôlé par Docker et non directement sur l'ordinateur. Le volume Docker est un espace Docker pour partager des données entre des conteneurs. Le docker assume la gestion du volume. Le volume docker est plus sécurisée que le bind mount.
+
+Il est mieux d'utiliser le bind mount dans le partage des fichiers entre ton ordinateur et le conteneur alors que le volume docker est mieux de l'utiliser si tu veux, par exemple, partager des données entre plusieurs conteneurs en toute sécurité. 
+
 
 ## 2. Les réseaux Docker
 
