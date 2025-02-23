@@ -20,8 +20,8 @@ Les commandes `bind mount` :
 
 - `docker run` : permet de lancer un conteneur Docker 
 - `-d` : Détache le conteneur et l'exécute en mode arrière-plan (démon). Cela permet à la commande docker run de ne pas bloquer ton terminal.
--`--name web` : permet de nommer le conteneur ici "web"
--`--mount type=bind,source="$(pwd)"/src,target=/app nginx` : spécifie que c'est bind mount, que le répertoire est dans le système de hôte dans le conteneur et  donc permet au conteneur d'accéder aux fichiers de l'hôte en temps réel, et toutes les modifications dans ce répertoire seront immédiatement visibles dans le conteneur et vice versa.
+- `--name web` : permet de nommer le conteneur ici "web"
+- `--mount type=bind,source="$(pwd)"/src,target=/app nginx` : spécifie que c'est bind mount, que le répertoire est dans le système de hôte dans le conteneur et donc permet au conteneur d'accéder aux fichiers de l'hôte en temps réel, et toutes les modifications dans ce répertoire seront immédiatement visibles dans le conteneur et vice versa.
 ![Capture d'écran 2025-02-23 192245](https://github.com/user-attachments/assets/6668a95c-5438-42da-87e0-e3a8055be9d3)
 
 
@@ -32,7 +32,28 @@ Les commandes `volumes docker` :
 			--mount source=mon-volume,target=/usr/share/nginx/html/ \
 			custom-nginx`
 
+- ´docker run´ : commande pour lancer un conteneur Docker 
+- `-p 80:80` : Cela signifie que le port 80 de ton hôte (ordinateur) est mappé sur le port 80 du conteneur
+(donc accessible sur le navigateur à l'adresse http://localhost:80)
+- `--name web-volume`: permet de nommer le conteneur ici "web-volume"
+- `--mount source=mon-volume,target=/usr/share/nginx/html/` : 
+"source=mon-volume" : Il s'agit du nom du volume Docker que tu utilises donc "mon-volume" est un volume que Docker gère 
+"target=/usr/share/nginx/html/" : c'estl'endroit dans le conteneur où le volume mon-volume sera monté.
+"custom-nginx" : Il s'agit du nom de l'image Docker que tu utilises pour créer ton conteneur (donc fait référence à l'image personnalisée de Nginx)
+
 ![Capture d'écran 2025-02-23 193353](https://github.com/user-attachments/assets/6c347450-d74d-4a86-8298-a4a3b60ca223)
+
+Résultat : 
+![Capture d'écran 2025-02-23 194955](https://github.com/user-attachments/assets/e511e14a-fc37-4c88-a83b-64fc9ef57770)
+
+La même commande avec une nuances : 
+
+
+![Capture d'écran 2025-02-23 194923](https://github.com/user-attachments/assets/b7aa7749-a112-4045-93f1-f2406409b0eb)
+
+Résultat: 
+![Capture d'écran 2025-02-23 195030](https://github.com/user-attachments/assets/65e6e943-a15b-45b7-8ec7-ed25196f29b5)
+
 
 `docker volume inspect mon-volume` : 
 
@@ -46,6 +67,7 @@ En revanche, dans le `volume docker`, les données sont stockées dans un espace
 
 Il est mieux d'utiliser le bind mount dans le partage des fichiers entre ton ordinateur et le conteneur alors que le volume docker est mieux de l'utiliser si tu veux, par exemple, partager des données entre plusieurs conteneurs en toute sécurité. 
 
+Il y a la même commande : 
 
 ## 2. Les réseaux Docker
 
