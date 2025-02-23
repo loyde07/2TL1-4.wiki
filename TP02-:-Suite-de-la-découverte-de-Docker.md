@@ -67,7 +67,7 @@ Résultat:
 ![Capture d'écran 2025-02-23 193613](https://github.com/user-attachments/assets/f8272e79-f1f2-4425-b093-9ddfcdf881cf)
 
 
-Quelles sont les différences entre les deux types de volumes utilisés ici ?  Dans quel cas utiliser l'un plutôt que l'autre? 
+### Quelles sont les différences entre les deux types de volumes utilisés ici ?  Dans quel cas utiliser l'un plutôt que l'autre? 
 
 Le type de volume `bind mount` permet de partager les fichiers entre mon ordinateur (donc l'hôte) et le conteneur, c'est-à-dire que si je modifie un dossier sur mon ordinateur les modifications seront directement visibles dans le conteneur, et inversement. Les données sont stockées dans un dossier de l'ordinateur (hôte).
 En revanche, dans le `volume docker`, les données sont stockées dans un espace contrôlé par Docker et non directement sur l'ordinateur. Le volume Docker est un espace Docker pour partager des données entre des conteneurs. Le docker assume la gestion du volume. Le volume docker est plus sécurisée que le bind mount.
@@ -81,10 +81,50 @@ Il est mieux d'utiliser le bind mount dans le partage des fichiers entre ton ord
 Documentez les commandes importantes de cette section. 
 ### 2.1. Réseau par défaut
 
-1.  Quelles sont les interfaces réseau et adresses IP de chaque container? Vous pouvez trouvez cette information soit depuis l'hôte avec un ```docker inspect```(cfr TP1), soit depuis le container lui-même.  Note dans ce dernier cas : Si la commande ```ip addr```n'est pas disponible, installez le package ```iproute2```. 
-2. Les containers peuvent-ils se joindre via ```ping``` ? 
+1. analyse des interfaces et des adresses IP des containers `web-volume` et `web-volume-2` :
+  
+- web-volume :
+- ![image](https://github.com/user-attachments/assets/11df76ca-9aa4-421b-86ac-7358800e28cd)
+
+- web-volume-2 : 
+- ![image](https://github.com/user-attachments/assets/d7eef160-a281-4917-b212-30800410c0bd)
+
+
+1. **GATEWAY : 172.17.0.1**  
+   La passerelle (gateway) par défaut pour le réseau Docker bridge est généralement `172.17.0.1`, qui est l'adresse IP du conteneur hôte Docker. C'est par cette passerelle que les containers peuvent accéder à l'extérieur de leur réseau Docker (par exemple, Internet).
+
+2. **IP des containers `web` et `web2` : 172.17.0.2 et 172.17.0.3**  
+   Les adresses IP des containers `web` et `web2` sont attribuées dans le sous-réseau `172.17.0.0/16` (qui est le réseau par défaut pour Docker en mode bridge). Ces adresses IP permettent aux containers de communiquer entre eux au sein de ce réseau. 
+
+   - **Container `web`** : Il a l'adresse IP `172.17.0.2`.
+   - **Container `web2`** : Il a l'adresse IP `172.17.0.3`.
+
+   Ces containers peuvent se joindre entre eux en utilisant leurs adresses IP respectives, et s'ils ont accès à Internet, ils passeront par la passerelle `172.17.0.1`.
+  
+- ping vers web-volume-2 depuis web
+- ![image](https://github.com/user-attachments/assets/b79d278e-7486-490d-bc18-cc9b5597879f)
+
+- ping vers web-volume depuis web2 
+- ![image](https://github.com/user-attachments/assets/3fc7d201-8ef7-42d3-8c47-373e1ab52e30)
+
 3. Les containers ont-ils accès à Internet ? 
+
+Non seulement le container a accès à Internet, mais il peut également résoudre les noms de domaine.
+
+- ping vers internet `ping google.com`: 
+- ![image](https://github.com/user-attachments/assets/2f93d3d3-94a0-4936-b2a0-263eb749ca08)
+
 4. Est-ce une bonne idée d'utiliser ce réseau par défaut?  Quels en sont les avantages et les inconvénients ?  
+
+    Le réseau `bridge` (le réseau par défaut) est bien pour des cas simples ou des tests rapides, mais au besoin d'une gestion plus avancée des réseaux (comme pour des applications qui nécessitent une communication complexe entre plusieurs containers ou un contrôle plus précis sur les adresses IP), il serait préférable de créer un réseau personnalisé.
+
+#### Avantages :
+    - simplicité: réseau bridge définit par défaut
+    - accès à internet : containers utilise la Nat de l'hôte leur permettant un accès à internet
+
+#### Inconvénients :
+    - pas de personnalisation avancée
+    - limite la possibilité de communiqué via le nom des containers si ils sont connectés par le réseau `bridge`
 
 ### 2.2. Réseaux définis par l'utilisateur 
 
