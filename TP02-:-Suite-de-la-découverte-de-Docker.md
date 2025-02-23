@@ -180,6 +180,9 @@ Un container sur my-net ne peut pas contacter ceux sur bridge sauf si on les con
 ## 3. Docker-compose
 
 1. Qu'avez-vous observé lors de cette première expérience avec Docker Compose ?  Faites un court bilan sur base de screenshots. 
+
+
+
 2. Documentez les commandes importantes. 
 
 ## 4. Exercices récapitulatifs
