@@ -47,7 +47,12 @@ Résultat :
 ![Capture d'écran 2025-02-23 194955](https://github.com/user-attachments/assets/e511e14a-fc37-4c88-a83b-64fc9ef57770)
 
 La même commande avec une nuances : 
+`docker run  -p 81:80 \
+			--name web-volume \
+		--mount source=mon-volume,target=/usr/share/nginx/html/ \
+			custom-nginx`
 
+- `-p 81:80` : : Dans ce cas, le port 80 du conteneur est mappé au port 81 de l'hôte ce qui veut dire que tu peux accéder au serveur web Nginx du deuxième conteneur via http://localhost:81 sur ton navigateur.
 
 ![Capture d'écran 2025-02-23 194923](https://github.com/user-attachments/assets/b7aa7749-a112-4045-93f1-f2406409b0eb)
 
