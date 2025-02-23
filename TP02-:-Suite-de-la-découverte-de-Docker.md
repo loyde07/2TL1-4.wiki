@@ -129,7 +129,53 @@ Non seulement le container a accès à Internet, mais il peut également résoud
 ### 2.2. Réseaux définis par l'utilisateur 
 
 1. Le nouveau container ajouté sur le réseau ```my-net``` peut-il contacter les deux précédents (liés au réseau bridge par défaut)?  A-t-il accès à Internet?
+
+Ce nouveau container se trouvant naturellement dans un autre réseau `my-net` que celui des autres `bridge` la connexion entre elles ne peut s'établir. 
+Un container sur my-net ne peut pas contacter ceux sur bridge sauf si on les connectent tous à my-net ou configure un pont entre les réseaux. Il a accès à Internet, sauf si my-net a été défini comme réseau interne.
+
+- ![image](https://github.com/user-attachments/assets/c2a8b523-4128-4e7f-9160-4c5a5bc99b48)
+
 2. Quels sont les différences entre ce nouveau réseau et le bridge par défaut?  Quels en sont les avantages et inconvénients ? 
+
+![image](https://github.com/user-attachments/assets/88ddab9d-e1e7-4081-8ded-7fec01204915)
+
+##### Résolution DNS et communication entre containers
+- Dans my-net (réseau utilisateur), Docker assure une résolution DNS automatique.
+
+  - Tu peux contacter les containers par leur nom directement (ping web-my-net).
+  - Chaque container se voit attribuer un nom DNS géré par Docker.
+
+- Dans le réseau bridge par défaut, ce n'est pas le cas :
+
+  - Les containers ne peuvent pas se contacter par leur nom (sauf si tu utilises --link, mais c'est obsolète).
+  - Il faut utiliser les adresses IP manuellement ou exposer des ports.
+
+##### Isolation et Sécurité
+
+- Réseaux utilisateur (my-net) offrent plus de contrôle et d'isolation
+
+  - Chaque réseau personnalisé est isolé des autres par défaut.
+  - Un container sur my-net ne voit pas les containers du réseau bridge, sauf si on configure une passerelle.
+
+- Le réseau bridge par défaut est moins sécurisé
+
+  - Tous les containers attachés au bridge par défaut peuvent communiquer sans restriction.
+
+##### Gestion des IP et sous-réseaux
+
+- Dans un réseau utilisateur (my-net), tu peux définir ton propre sous-réseau (ex: `docker network create --subnet=192.168.1.0/24 my-net`). Cela permet un meilleur contrôle sur les adresses IP et l’architecture réseau.
+
+-  Le réseau bridge par défaut est géré automatiquement par Docker.
+  - Il utilise la plage 172.17.0.0/16 sans contrôle utilisateur.
+  - Les adresses sont attribuées dynamiquement, ce qui peut poser problème si tu veux une IP statique.
+
+##### Accès à Internet
+
+-  Dans my-net, Internet fonctionne tant qu’il n’est pas créé avec --internal
+
+  - Vérifiable avec docker network inspect my-net.
+
+-  Le réseau bridge a accès à Internet par défaut, sauf si modifié manuellement.
 
 ## 3. Docker-compose
 
