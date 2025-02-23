@@ -11,7 +11,7 @@
 
 Documentez les commandes importantes de cette section. 
 
-Les commandes `bind mount` : 
+### La commande `bind mount` : 
 
 
 `docker run -d \
@@ -24,8 +24,9 @@ Les commandes `bind mount` :
 - `--mount type=bind,source="$(pwd)"/src,target=/app nginx` : spécifie que c'est bind mount, que le répertoire est dans le système de hôte dans le conteneur et donc permet au conteneur d'accéder aux fichiers de l'hôte en temps réel, et toutes les modifications dans ce répertoire seront immédiatement visibles dans le conteneur et vice versa.
 ![Capture d'écran 2025-02-23 192245](https://github.com/user-attachments/assets/6668a95c-5438-42da-87e0-e3a8055be9d3)
 
+---
 
-Les commandes `volumes docker` : 
+### La commande `volumes docker` : 
 
 `docker run  -p 80:80 \
 			--name web-volume \
