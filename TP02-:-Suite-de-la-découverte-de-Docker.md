@@ -60,7 +60,7 @@ Résultat:
 ![Capture d'écran 2025-02-23 195030](https://github.com/user-attachments/assets/65e6e943-a15b-45b7-8ec7-ed25196f29b5)
 
 
-`docker volume inspect mon-volume` : 
+`docker volume inspect mon-volume` : cette commande permet d'obtenir des informations beaucoup plus détaillées sur un volume Docker tels que la date et l'heure de la création du volume, le nom du volume Docker, le type de driver utilise (le driver définit comment et où le volume docker est stocké) ou encore les labels associées au volume Docker (c'est-à-dire les metadonnées à ajouter pour décrire ou organiser le docker)
 
 ![Capture d'écran 2025-02-23 193613](https://github.com/user-attachments/assets/f8272e79-f1f2-4425-b093-9ddfcdf881cf)
 
@@ -72,7 +72,6 @@ En revanche, dans le `volume docker`, les données sont stockées dans un espace
 
 Il est mieux d'utiliser le bind mount dans le partage des fichiers entre ton ordinateur et le conteneur alors que le volume docker est mieux de l'utiliser si tu veux, par exemple, partager des données entre plusieurs conteneurs en toute sécurité. 
 
-Il y a la même commande : 
 
 ## 2. Les réseaux Docker
 
