@@ -1,6 +1,7 @@
 #### Noms des auteurs : 
-- Diallo 
+- Diallo Alhssanesanée
 - Bouziani Rajae
+- Mayala-Luneko Loyde
 
 #### Date de réalisation : 
 - 16/02/2025
