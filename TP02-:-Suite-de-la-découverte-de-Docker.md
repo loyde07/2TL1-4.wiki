@@ -179,11 +179,45 @@ Un container sur my-net ne peut pas contacter ceux sur bridge sauf si on les con
 
 ## 3. Docker-compose
 
-1. Qu'avez-vous observé lors de cette première expérience avec Docker Compose ?  Faites un court bilan sur base de screenshots. 
+1. **Création automatique des objets Docker**  
+   - En exécutant `docker-compose up -d`, Docker a créé et lancé automatiquement les deux containers (`web1` et `web2`), le réseau `my-net` et le volume `web-volume`.  
+   - Les noms des objets ont été préfixés par le nom de l’infrastructure (`tp2-web1-1`, `tp2-web2-1`).
+
+   - ![image](https://github.com/user-attachments/assets/04a04457-5f71-4242-9487-500a14327325)
 
 
+2. **Réseau et communication**  
+   - Les deux containers étaient bien connectés au réseau `tp2_my-net` (subnet `10.0.1.0/24`).  
+   - En effectuant un `docker network inspect my-net`, nous avons pu récupérer leurs adresses IP respectives.  
+   - ![image](https://github.com/user-attachments/assets/ff9532ee-e21a-4fcc-8074-8a51475c119b)
+   - Le test de **ping par adresse IP** entre les containers a bien fonctionné. 
+   - ping web1 vers adresse ip de web2 : ![image](https://github.com/user-attachments/assets/b558b1be-936e-436d-9c54-c26ce06308e2)
+   - ping web2 vers adresse ip de web1 : ![image](https://github.com/user-attachments/assets/0db69bd2-0187-4e9d-872f-4410116114ab)
+   - **Ping par nom de container** a aussi fonctionné grâce à la résolution DNS interne de Docker.
+   - ping container web1 vers container web2 : ![image](https://github.com/user-attachments/assets/e0813073-d027-4296-b8fd-699c06473e1f)
+   - ping container web2 vers container web1 : ![image](https://github.com/user-attachments/assets/4334e730-b37b-4676-9669-30483e4485af)
 
-2. Documentez les commandes importantes. 
+
+3. **Accessibilité des serveurs Web**  
+   - Le navigateur a bien affiché les pages HTML en accédant à `http://localhost:80` et `http://localhost:81`, prouvant que le mapping de ports était correct.  
+   - ![image](https://github.com/user-attachments/assets/0d43f50a-51c7-43b3-b2d6-97d6fea04f8e)
+
+   - La modification du contenu HTML dans `web-volume` a immédiatement impacté l’affichage des pages, montrant le bon fonctionnement du volume partagé.
+   - ![image](https://github.com/user-attachments/assets/42e650a2-6969-48cf-9731-3faa072cfad5)
+   - ![image](https://github.com/user-attachments/assets/52514a5c-d77d-4287-8c35-7eeafd38f3c5)
+
+
+4. **Arrêt et suppression de l’infrastructure**  
+   - La commande `docker-compose down` a bien supprimé les containers et le réseau, mais **le volume `web-volume` a été conservé** (comportement normal pour ne pas perdre les données persistantes).  
+   - ![image](https://github.com/user-attachments/assets/a7468fc2-c8b8-40d5-9497-6c85962811bf)
+
+
+### **Conclusion**  
+L’utilisation de Docker-Compose simplifie énormément la gestion des containers en permettant une **définition unique et cohérente** de l’infrastructure.  
+Le réseau personnalisé (`tp2-my-net`) offre un meilleur contrôle que le réseau bridge par défaut, notamment avec une résolution DNS automatique.  
+L’usage d’un **volume partagé** facilite la gestion des fichiers entre les services.  
+
+
 
 ## 4. Exercices récapitulatifs
 
