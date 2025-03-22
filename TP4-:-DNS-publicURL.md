@@ -1,9 +1,5 @@
 # # TP4 : Mise en place et sécurisation du DNS public
 
-
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
-
 # 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
 
 Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de domaine**.  Nous utiliserons comme domaine parent le domaine **ephec-ti.be**, et chacun de votre groupe disposera de son propre sous-domaine, nommé selon le pattern suivant : ```l[1|2]-[#groupe].ephec-ti.be```. Par exemple, le groupe 2TL1-1 disposera du nom de domaine ```l1-1.ephec-ti.be```.     
