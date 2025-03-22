@@ -1,4 +1,4 @@
-# # TP4 : Mise en place et sécurisation du DNS public
+# TP4 : Mise en place et sécurisation du DNS public
 
 # 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
 
