@@ -45,8 +45,29 @@ Prouvez, via quelques screenshots bien choisis et soigneusement expliqués, le b
 
 
 # 2. Site web dynamique
+** Structure de l'environnement
+### VPS utilisé : même VPS que le DNS / autre VPS
+
+### Répertoire de travail : /home/user/services
+
+### Architecture :
+
+-nginx : serveur web statique et proxy FastCGI
+
+-php : service PHP
+
+-mariadb : base de données avec table products
+
+### DNS configuré pour :
+
+- www.l1-4.ephec-ti.be
+
+- blog.l1-4.ephec-ti.be (via CNAME)
+
+
 
 - Documentez la mise en oeuvre de votre site web dynamique.  
+
 - Rédigez une procédure de validation et les scenarii qu'elle comporte.  
 - Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
 - Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
