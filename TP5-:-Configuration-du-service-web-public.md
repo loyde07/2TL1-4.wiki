@@ -1,5 +1,3 @@
-# TP5 : Configuration du service web public
-
 ### Mise en place de l'environnement de travail
 
 Documentez ou mettez à jour votre documentation concernant votre infrastructure et votre environnement de travail : quels VPS sont utilisés pour quels services? 
