@@ -1,23 +1,86 @@
 
-# 2. Sécurisation serveur
-
-Documentez et faites le point ici sur l'état de sécurisation de votre serveur.  
-
-On va commencer à mettre à jour le serveur via la commande  
+2.1 Mise à jour du serveur
+Afin de garantir que le serveur dispose des derniers correctifs de sécurité, nous effectuons une mise à jour complète avec la commande suivante :
 
 sudo apt update && sudo apt upgrade -y
 
-Desactivation des services inutiles : 
+2.2 Désactivation des services inutiles
 
-Pour desactiver les services on doit  savoir quel serveices sont en cours d'exextuion on va faire cette commande : 
+Il est important de limiter les services en cours d'exécution pour réduire la surface d'attaque.
+
+Identification des services actifs
+Pour afficher les services en cours d'exécution, on utilise la commande :
 
 systemctl list-units --type=service --state=running
 
-et si le  services inutiles  on peut utlutilser cette commande pour en desactiver un : 
+Désactivation des services inutiles : 
+
+Si un service est jugé inutile, on peut l’arrêter avec la commande :
 
 sudo systemctl stop <nom_du_service>
 
-on va verifier les ports et vérifier si seuls les services nécessaires sont en écoute on peut le faire grace a la commande netstat -nltpu 
+2.3 Vérification des ports ouverts
+
+Seuls les ports strictement nécessaires doivent être ouverts. Nous pouvons lister les ports actuellement en écoute avec :
+
+
+netstat -nltpu
+
+Fermeture des ports inutiles
+
+Si un port non essentiel est ouvert, on le bloque avec  firewalls :
+
+sudo ufw deny <port>/tcp
+
+(Remarque : Le port de Flask n'a pas besoin d'être ouvert dans notre cas.)
+
+2.4 Installation et configuration des outils de protection
+
+Pour renforcer la sécurité, nous utilisons :
+
+firewalls : pour bloquer les connexions non autorisées.
+
+Fail2Ban pour protéger contre les attaques par force brute.
+
+Activation du pare-feu (UFW)
+
+sudo ufw enable
+
+Installation et activation de Fail2Ban
+
+sudo apt install fail2ban -y
+sudo systemctl enable fail2ban --now
+
+Vérification du bon fonctionnement de Fail2Ban
+
+sudo systemctl status fail2ban
+
+Pour afficher les services protégés par Fail2Ban :
+
+sudo fail2ban-client status
+
+3. Sécurisation de Docker
+3.1 Mise à jour de Docker
+Il est crucial d'utiliser une version récente de Docker pour bénéficier des derniers correctifs de sécurité.
+
+Vérification de la version installée
+
+docker -v
+Mise à jour de Docker si nécessaire
+
+sudo apt install docker-ce docker-ce-cli containerd.io
+
+3.2 Sécurisation des images Docker
+Les images utilisées doivent être maintenues à jour et être vérifiées pour éviter d'utiliser des versions vulnérables.
+
+Vérification des images disponibles sur le VPS
+
+docker images
+
+Vérification des ports exposés par les conteneurs
+
+docker ps --format "table {{.ID}}\t{{.Image}}\t{{.Ports}}"
+
 
 # 3. Sécurisation des données
 
@@ -26,10 +89,44 @@ on va verifier les ports et vérifier si seuls les services nécessaires sont en
 - Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.  
 - Etablissez une procédure de validation de l'isolation de la base de données.  
 
+Nous allons créer deux réseaux Docker dans le fichier docker-compose.yml :
+
+dmz_net → Contiendra Nginx
+
+db_net → Contiendra PHP et la DB
+
+Explication des modifications :
+Réseau dmz_net : Ce réseau est dédié au service nginx et php, permettant une communication entre eux, mais isolant mariadb.
+
+Réseau db_net : Ce réseau est dédié uniquement à mariadb et php, permettant à php d'accéder à la base de données tout en maintenant nginx isolé.
+
+Réseau isolé : La séparation des réseaux dmz_net et db_net garantit que nginx n'a pas de communication directe avec mariadb, même si un pirate compromettait le serveur web.
+
+procédure de test de connectivité :
+la connectivité entre nginx et php (le ping réussit) :
+commande : 
+sudo docker exec -it nginx_nginx_1 ping nginx_php_1
+
+
+la connectivité entre php et mariadb (le ping réussit) :
+commande: 
+sudo docker exec -it nginx_php_1 ping nginx_mariadb_1
+
+
+la non-connectivité entre nginx et mariadb (le ping echoue) : 
+commande: 
+```sudo docker exec -it nginx_nginx_1 ping nginx_mariadb_1
+```
+
+![Capture d'écran 2025-04-04 010816](https://github.com/user-attachments/assets/692d7e3a-67d8-4544-a9f9-288f4c0f96fa)
+
+
 ## 3.2. Configuration d'un utilisateur non privilégié
 
 - Documentez les modifications effectuées
 - Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB. 
+
+
 ## 3.3.  Backup de la DB
 
 - Documentez la procédure de backup de votre base de données. 
