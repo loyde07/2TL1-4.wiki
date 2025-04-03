@@ -115,7 +115,10 @@ sudo docker exec -it nginx_php_1 ping nginx_mariadb_1
 
 la non-connectivité entre nginx et mariadb (le ping echoue) : 
 commande: 
-```sudo docker exec -it nginx_nginx_1 ping nginx_mariadb_1
+
+```
+sudo docker exec -it nginx_nginx_1 ping nginx_mariadb_1
+
 ```
 
 ![Capture d'écran 2025-04-04 010816](https://github.com/user-attachments/assets/692d7e3a-67d8-4544-a9f9-288f4c0f96fa)
