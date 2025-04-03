@@ -43,6 +43,7 @@ access_log /dev/stdout log_per_virtualhost;
 
 Prouvez, via quelques screenshots bien choisis et soigneusement expliqués, le bon fonctionnement de chaque élément.   
 
+- Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
 
 # 2. Site web dynamique
 
@@ -121,6 +122,76 @@ http {
 }
 
 ```
-- Rédigez une procédure de validation et les scenarii qu'elle comporte.  
-- Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
+- Rédigez une procédure de validation et les scenarii qu'elle comporte. 
+* DNS : 
+![image](https://github.com/user-attachments/assets/38a4a67c-1bbc-4a4e-9dda-9fb94c20e58d)
+
+*NGINX : 
+![image](https://github.com/user-attachments/assets/00adff85-fc05-4940-8e55-6ee7a2464c5b)
+
+*PHP : 
+![image](https://github.com/user-attachments/assets/72790e69-bf95-4d80-a1e9-c5c0928e0f80)
+
+*Mariadb : 
+![image](https://github.com/user-attachments/assets/27d381fe-38c8-4fc1-a341-a3fc65474f38)
+
+*Virtual Host secondaire : 
+![image](https://github.com/user-attachments/assets/433e7ed1-a633-4797-a3c2-b810652940c8)
+
 - Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
+
+Afin de simplifier la gestion et le démarrage de l'infrastructure web dynamique, nous avons utilisé Docker Compose. Celui-ci permet de lancer en un seul fichier :
+
+- un serveur NGINX .
+
+- un service PHP capable d’exécuter du code PHP,
+
+- un serveur MariaDB hébergeant la base de données du catalogue WoodyToys.
+
+- Docker-compose.yml : 
+```
+version: "3.8"
+
+services:
+  nginx:
+    image: nginx:latest
+    ports:
+      - "80:80"
+    volumes:
+      - ./html/:/var/www/html/
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - php
+
+  mariadb:
+    image: mariadb:11.1
+    env_file:
+      - db/root.env
+      - db.env
+    volumes:
+      - ./db/sql/:/docker-entrypoint-initdb.d/
+
+  php:
+    build: php
+    volumes:
+      - ./html/:/var/www/html/
+    env_file:
+      - db.env
+
+  dns:
+    image: internetsystemsconsortium/bind9:9.18
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"
+    volumes:
+      - ./bind:/etc/bind
+
+```
+
+La commande de lancement est :
+
+```
+docker compose up -d --build
+```
+
+
