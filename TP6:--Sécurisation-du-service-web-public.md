@@ -3,6 +3,22 @@
 
 Documentez et faites le point ici sur l'état de sécurisation de votre serveur.  
 
+On va commencer à mettre à jour le serveur via la commande  
+
+sudo apt update && sudo apt upgrade -y
+
+Desactivation des services inutiles : 
+
+Pour desactiver les services on doit  savoir quel serveices sont en cours d'exextuion on va faire cette commande : 
+
+systemctl list-units --type=service --state=running
+
+et si le  services inutiles  on peut utlutilser cette commande pour en desactiver un : 
+
+sudo systemctl stop <nom_du_service>
+
+on va verifier les ports et vérifier si seuls les services nécessaires sont en écoute on peut le faire grace a la commande netstat -nltpu 
+
 # 3. Sécurisation des données
 
 ## 3.1. Isolation de la base de données
