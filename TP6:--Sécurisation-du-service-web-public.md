@@ -8,7 +8,7 @@ Pour garantir que le serveur est à jour, nous effectuons une mise à jour compl
 ```
 sudo apt update && sudo apt upgrade -y
 ```
-Désactivation des services inutiles : 
+* Désactivation des services inutiles : 
 
 Tout d'abord, on va identifier les services actifs; 
 Pour afficher les services en cours d'exécution, on utilise la commande :
@@ -52,6 +52,7 @@ sudo systemctl enable fail2ban --now
 ```
 
 Vérification du bon fonctionnement de Fail2Ban
+
 ```
 sudo systemctl status fail2ban
 ```
@@ -63,6 +64,7 @@ Pour afficher les services protégés par Fail2Ban, on utilise la commande:
 sudo fail2ban-client status
 ``` 
 
+![Capture d'écran 2025-04-03 224451](https://github.com/user-attachments/assets/adf88ba7-7cd0-430c-aa8b-247a2436efec)
 
 Et si l'on veut voir l'état du jail donc en occurrence ici sshd plus en détails on peut faire cette commande : 
 ```
@@ -70,12 +72,10 @@ sudo fail2ban-client status sshd
 ``` 
 ![Capture d'écran 2025-04-03 224859](https://github.com/user-attachments/assets/46d44183-235f-4379-a305-dd9911b30857)
 
+- Sécurisation de Docker
 
-![Capture d'écran 2025-04-03 224451](https://github.com/user-attachments/assets/adf88ba7-7cd0-430c-aa8b-247a2436efec)
-
-3. Sécurisation de Docker
-3.1 Mise à jour de Docker
-Il est crucial d'utiliser une version récente de Docker pour bénéficier des derniers correctifs de sécurité.
+Mise à jour de Docker
+C'est important d'utiliser une version récente de Docker pour bénéficier des derniers correctifs de sécurité.
 
 Vérification de la version installée
 
