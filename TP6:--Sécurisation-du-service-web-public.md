@@ -1,6 +1,8 @@
 
 2. Mise à jour du serveur
 
+Nous allons sécuriser les serveurs impliqués dans notre service web en appliquant des mesures de "hardening" pour réduire la surface d'attaque. Cela inclut la mise à jour régulière des logiciels, la suppression des services inutiles, la gestion stricte des ports ouverts et l'implémentation de protections comme les firewalls et Fail2Ban. Cela se fera à plus sieurs niveaux. 
+
 - Sécurisation du vps :
 
 Pour garantir que le serveur est à jour, nous effectuons une mise à jour complète avec la commande suivante :
@@ -8,7 +10,7 @@ Pour garantir que le serveur est à jour, nous effectuons une mise à jour compl
 ```
 sudo apt update && sudo apt upgrade -y
 ```
-* Désactivation des services inutiles : 
+Désactivation des services inutiles : 
 
 Tout d'abord, on va identifier les services actifs; 
 Pour afficher les services en cours d'exécution, on utilise la commande :
@@ -30,7 +32,11 @@ Seuls les ports strictement nécessaires doivent être ouverts. Nous pouvons lis
 ```
 netstat -nltpu
 ```
+Pour stopper les ports que l'on juge pas nécessaire, on peut utiliser le firewalls (que l'on explique ci-dessous) via cette commande : 
 
+```
+sudo ufw deny <numéro du port>/tcp
+```
 - Installation et configuration des outils de protection
 
 Pour renforcer la sécurité, nous utilisons :
@@ -43,7 +49,6 @@ Activation de firewalls :
 ```
 sudo ufw enable
 ```
-
 Installation et activation de Fail2Ban
 
 ```
@@ -78,23 +83,25 @@ Mise à jour de Docker
 C'est important d'utiliser une version récente de Docker pour bénéficier des derniers correctifs de sécurité.
 
 Vérification de la version installée
-
+```
 docker -v
-Mise à jour de Docker si nécessaire
-
+```
+Si une mise à jour de docker est nécessaire on va utiliser cette commande : 
+```
 sudo apt install docker-ce docker-ce-cli containerd.io
+```
+- Sécurisation des images Docker
 
-3.2 Sécurisation des images Docker
 Les images utilisées doivent être maintenues à jour et être vérifiées pour éviter d'utiliser des versions vulnérables.
 
 Vérification des images disponibles sur le VPS
-
+```
 docker images
-
+```
 Vérification des ports exposés par les conteneurs
-
+```
 docker ps --format "table {{.ID}}\t{{.Image}}\t{{.Ports}}"
-
+```
 
 # 3. Sécurisation des données
 
