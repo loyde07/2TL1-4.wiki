@@ -262,11 +262,17 @@ Le navigateur n'accorde pas de confiance au certificat auto-signé car il n'est 
 
 - Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle.  
 
+![Capture d'écran 2025-04-04 221539](https://github.com/user-attachments/assets/823b816b-bcdc-4c29-8726-0ca61405f6d5)
 
+Vérification du bon fonctionnement: 
+
+![Capture d'écran 2025-04-04 221422](https://github.com/user-attachments/assets/ff18f824-330c-4c10-a733-97dca8feea36)
 
 ## 4.2. Obtention d'un certificat Let's Encrypt pour le site ```www```
 
-Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtuals hosts.  
+Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtuals hosts.
+
+  
 
 {: .question}
 >1. Examinez les logs dans le fichier ```/var/log/letsencrypt/letsencrypt.log```
