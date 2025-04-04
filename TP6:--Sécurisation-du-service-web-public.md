@@ -1,7 +1,7 @@
 
-2. Mise à jour du serveur
+## 2. Mise à jour du serveur
 
-Nous allons sécuriser les serveurs impliqués dans notre service web en appliquant des mesures de "hardening" pour réduire la surface d'attaque. Cela inclut la mise à jour régulière des logiciels, la suppression des services inutiles, la gestion stricte des ports ouverts et l'implémentation de protections comme les firewalls et Fail2Ban. Cela se fera à plus sieurs niveaux. 
+Nous allons sécuriser les serveurs impliqués dans notre service web en appliquant des mesures de "hardening" pour réduire la surface d'attaque. Cela inclut la mise à jour régulière des logiciels, la suppression des services inutiles, la gestion stricte des ports ouverts et l'implémentation de protections comme les firewalls et Fail2Ban. Cette  sécurisation se fera à plusieurs niveaux dont les suivant: 
 
 - Sécurisation du vps :
 
@@ -114,17 +114,18 @@ dmz_net → Contiendra Nginx
 db_net → Contiendra PHP et la DB
 
 ### Explication des modifications :
-Réseau dmz_net : Ce réseau est dédié au service nginx et php, permettant une communication entre eux, mais isolant mariadb.
 
-Réseau db_net : Ce réseau est dédié uniquement à mariadb et php, permettant à php d'accéder à la base de données tout en maintenant nginx isolé.
+-Réseau dmz_net : Ce réseau est dédié au service nginx et php, permettant une communication entre eux, mais isolant mariadb.
+-Réseau db_net : Ce réseau est dédié uniquement à mariadb et php, permettant à php d'accéder à la base de données tout en maintenant nginx isolé.
+-Réseau isolé : La séparation des réseaux dmz_net et db_net garantit que nginx n'a pas de communication directe avec mariadb, même si un pirate compromettait le serveur web.
+![Capture d'écran 2025-04-03 234247](https://github.com/user-attachments/assets/69367bf6-570a-4473-a6f8-f88c8deefcb2)
+![Capture d'écran 2025-04-03 234333](https://github.com/user-attachments/assets/ba62f8f8-0b67-4f00-950f-0bcfd288169e)
+![Capture d'écran 2025-04-03 234348](https://github.com/user-attachments/assets/a2cb692b-d053-429c-a15a-87f228de04e0)
 
-Réseau isolé : La séparation des réseaux dmz_net et db_net garantit que nginx n'a pas de communication directe avec mariadb, même si un pirate compromettait le serveur web.
 
 ### Procédure de test de connectivité :
 
-
 ![Capture d'écran 2025-04-04 010401](https://github.com/user-attachments/assets/88204ca2-d10b-41ce-b4b7-17ec932981f7)
-
 
 - La connectivité entre nginx et php (le ping réussit) :
 commande : 
