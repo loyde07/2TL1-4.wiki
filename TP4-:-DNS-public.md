@@ -266,8 +266,16 @@ dig @localhost www.l1-4.ephec-ti.be
 
 ## 1.3. Délégation de la zone
 
-- Indiquez ici les deux Resource Records à transférer à la zone parente
-- Montrez via des screenshots que la délégation fonctionne.  
+Pour la délégation de la zone vers le domaine parent `ephec-ti.be`, les RR à envoyer sont :
+
+```bash
+l1-4    IN    NS    ns.l1-4.ephec-ti.be. 
+ns.l1-4 IN    A     1.2.3.4
+```
+- ![image](https://github.com/user-attachments/assets/efaaa237-b107-4d42-af05-fb032a06a21c)
+
+- ![image](https://github.com/user-attachments/assets/ae1fab21-dc18-4a8c-8322-4d2a8562b83c)
+
 
 ## 1.4. Validation du serveur autoritaire
 
@@ -278,12 +286,79 @@ dig @localhost www.l1-4.ephec-ti.be
 ## 1.5. Pour aller plus loin [facultatif]
 
 Si vous avez mis en place un des bonus proposés, documentez votre travail ici. 
-# 2.  Sécurisation DNSSEC
 
-## 2.1. Génération des clés et signature de la zone
+#  2. Sécurisation DNSSEC
 
-- Documentez les modifications effectuées
-- Après redémarrage de votre serveur, quels changements observez-vous? 
+### Objectif
+
+Assurer l’authenticité et l’intégrité des données DNS transmises par le serveur grâce aux signatures numériques (`RRSIG`) et à la publication de clés publiques (`DNSKEY`).
+
+### 2.1 Génération des clés et signature de la zone
+
+#### Modifications à apporter
+
+Voici le contenu du fichier `named.conf` mis à jour pour activer DNSSEC :
+
+```bash
+options {
+  directory "/var/cache/bind";
+  version "not currently available";
+  allow-query { any; };
+  allow-query-cache { none; };
+  recursion no;
+};
+
+zone "l1-4.ephec-ti.be." {
+  type master;
+  file "/etc/bind/l1-4.zone";
+  allow-transfer { none; };
+  inline-signing yes;
+  dnssec-policy default;
+};
+```
+
+#### Prérequis
+
+Le dossier contenant le fichier de zone (`/etc/bind/`) doit être accessible en écriture par Bind :
+
+```bash
+sudo chown -R bind:bind /etc/bind
+```
+Ceci est normalement déja configurer dans le Dockerfile.
+
+###  Redémarrage et vérification du DNS
+
+1. **Construction et lancement de l'image Docker** :
+
+```
+docker build -t bind-dnssec .
+docker run -d --name dnssec -p 53:53/udp -p 53:53/tcp bind-dnssec
+```
+
+2. **Connexion au conteneur et vérification** :
+
+```bash
+docker exec -it dnssec /bin/bash
+cd /etc/bind/
+ls
+```
+
+On devrait y voir :
+- `l1-4.zone.signed`
+- Des fichiers `K*.private` et `K*.key` (clés DNSSEC)
+
+![image](https://github.com/user-attachments/assets/5d49c1cf-d080-4ff9-a859-54af780baa63)
+
+3. **Tests de validation** :
+- ```dig @localhost DNSKEY l1-4.ephec-ti.be.``` .Cette commande interroge le serveur DNS local pour obtenir la clé publique de la zone l1-4.ephec-ti.be.
+
+![image](https://github.com/user-attachments/assets/4504d381-3688-4113-b4ee-dd7b4e0d16e7)
+Conclusion : La zone contient bien une clé publique DNSKEY, nécessaire pour DNSSEC.
+
+- ```dig @localhost RRSIG l1-4.ephec-ti.be.```. Cette commande récupère les signatures numériques (RRSIG) associées aux enregistrements DNS.
+![image](https://github.com/user-attachments/assets/1261e236-8f37-4271-9b2c-f1d5b5063974)
+Conclusion : toutes les entrées importantes de ta zone (SOA, NS, DNSKEY, etc.) sont correctement signées, preuve que DNSSEC est activé et fonctionnel.
+
 ## 2.2. Validation de la clé publique via la zone parente
 
 - Documentez la procédure de création du record DS
@@ -299,6 +374,117 @@ Si vous avez mis en place un des bonus proposés, documentez votre travail ici.
 # Pour aller plus loin (facultatif)
 
 Si vous avez réalisé des bonus, documentez-les ici.  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
