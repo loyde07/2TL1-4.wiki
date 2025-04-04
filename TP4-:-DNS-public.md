@@ -479,10 +479,6 @@ delv @127.0.0.1 www.l1-4.ephec-ti.be
 - Résultat `fully validated` = DNSSEC **fonctionnel (localement)**
 - La sortie affiche le record `A` + `RRSIG`
 
----
-
-Souhaite-tu que je te le convertisse aussi en PDF ou que je t’aide à le publier sur ton Wiki GitHub ?
-
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
 - Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
