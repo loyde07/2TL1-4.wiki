@@ -156,14 +156,68 @@ sudo docker exec -it nginx_nginx_1 ping nginx_mariadb_1
 
 ## 3.2. Configuration d'un utilisateur non privilégié
 
-- Documentez les modifications effectuées
-- Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB. 
+- Création de l'utilisateur : 
+ ``` 
+CREATE USER 'wt-user'@'nginx_php_1' IDENTIFIED BY 'wt-pwd';
+GRANT SELECT ON `woodytoys`.* TO 'wt-user'@'nginx_php_1';
+ ``` 
+
+- Vérification de la création de l'utilisateur : 
+ ```
+SELECT user, host FROM mysql.user;
+ ```
+
+![Capture d'écran 2025-04-04 183055](https://github.com/user-attachments/assets/7522cd0a-242b-4496-a7cc-23e3016cafc2)
+
+On remarque que le "wod
+
+- Création  d'un fichier de configuration pour MariaDB  "my-resolve.cnf" afin de désactiver la résolution des noms : 
+
+![Capture d'écran 2025-04-04 184017](https://github.com/user-attachments/assets/48811ab7-b623-4490-911b-1e6175aa5b65)
+
+Ensuite, on va dans le fichier du docker-compose pour lier ce fichier (donc "my-resolve.cnf") de configuration au répertoire des configurations de MariaDB dans le conteneur : 
+
+![Capture d'écran 2025-04-04 184719](https://github.com/user-attachments/assets/4f3dd952-440f-493f-add4-70dc1042239d)
+
+- Ensuite on va stocker les variables d’environnement utilisées tels que  MARIADB_USER=wt-user et MARIADB_PASSWORD=wt-pwd pour l'accès à la base de données dans un fichier ".env". 
+
+Vérification de test : 
+
+redémarrage docker : 
+
+```
+sudo docker-compose down
+sudo docker-compose up -d
+```
+
+On vérifie que la DB s'affiche bien et on voit que l'on peut seulement faire des select car on ne peut pas de "insert into" ou de "delete from" 
+![Capture d'écran 2025-04-04 193354](https://github.com/user-attachments/assets/2e239b22-2be8-4a32-9a9f-d87e72796e67)
+
+![Capture d'écran 2025-04-04 193928](https://github.com/user-attachments/assets/56ad417e-2c87-43d9-bd02-98640f938a84)
 
 
 ## 3.3.  Backup de la DB
 
 - Documentez la procédure de backup de votre base de données. 
-- Si vous avez réalisé le bonus proposé, documentez-le et prouvez son fonctionnement.    
+- Si vous avez réalisé le bonus proposé, documentez-le et prouvez son fonctionnement.  
+
+On va ajouter un volume pour stocker les données MariaDB : 
+
+![Capture d'écran 2025-04-04 204536](https://github.com/user-attachments/assets/48cab2de-15a9-44fc-9318-4e84fd43a300)
+
+On va tester le backup de la db avec la commande "mariadb-dump" : 
+
+```
+sudo docker exec nginx_mariadb_1 mariadb-dump --all-databases -uroot -p"$MARIADB_ROOT_PASSWORD" > backup.sql
+```
+
+Et la commande suivante permet de vérifier la sauvegarde : 
+
+```
+sudo docker exec -it nginx_mariadb_1 cat /tmp/backup.sql
+```
+![Capture d'écran 2025-04-04 203853](https://github.com/user-attachments/assets/87761b86-1485-4ab4-babd-d0c831292796)
+
 
 ## 3.4. Logs de la DB
 
