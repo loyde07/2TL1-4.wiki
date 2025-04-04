@@ -21,11 +21,106 @@ Quelle procédure de gestion des configurations votre groupe a-t'il choisi ?
 ### Nom de domaine 
 
 / 
-## 1.2. Mise en place du serveur autoritaire
+# Mise en place du serveur DNS autoritaire avec Docker et Bind9
 
-### 1.2.1 Premier test du container
+## 1.2.1 Premier test du conteneur
 
-Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions.  
+Dans cette section, nous allons mettre en place un serveur DNS autoritaire en utilisant Docker et l'image officielle de Bind9 fournie par l'Internet Systems Consortium (ISC).
+
+### 1. Téléchargement et vérification de l'image Docker
+
+Nous allons utiliser l'image officielle de Bind9 disponible sur Docker Hub. Avant de lancer le conteneur, il est recommandé de s'assurer que l'image est bien disponible sur le système.
+
+Exécutez la commande suivante pour récupérer la dernière version stable de l'image :
+
+```bash
+sudo docker pull internetsystemsconsortium/bind9:9.18
+```
+
+Une fois l'image téléchargée, vérifiez sa présence en listant les images Docker disponibles :
+
+```bash
+sudo docker images
+```
+
+Vous devriez voir une ligne contenant `internetsystemsconsortium/bind9` avec la version `9.18`.
+
+- ![image](https://github.com/user-attachments/assets/2e1013eb-340c-4f59-9eee-b34868a22c67)
+
+---
+
+### 2. Lancement du conteneur Bind9
+
+Nous allons maintenant démarrer un conteneur basé sur cette image, en mappant les ports DNS du conteneur sur ceux du VPS.
+
+```bash
+sudo docker run \
+        -d \
+        --name=dns \
+        -p 53:53/udp \
+        -p 53:53/tcp \
+        internetsystemsconsortium/bind9:9.18
+```
+
+#### Explication des options utilisées :
+- `-d` : Exécute le conteneur en arrière-plan.
+- `--name=dns` : Nomme le conteneur "dns" pour une gestion plus facile.
+- `-p 53:53/udp` et `-p 53:53/tcp` : Mappe les ports DNS du conteneur sur ceux du VPS, permettant la résolution des requêtes DNS.
+
+Vérifiez que le conteneur est bien en cours d'exécution :
+
+```bash
+sudo docker ps
+```
+
+Vous devriez voir une ligne indiquant que le conteneur `dns` est en cours d'exécution.
+- ![image](https://github.com/user-attachments/assets/5a524c66-ce6c-4d5e-8ee1-8af9bc549bd3)
+
+---
+
+### 3. Test du serveur Bind9
+
+Maintenant que le serveur DNS est actif, nous allons tester son comportement en effectuant une requête DNS avec la commande `dig`.
+
+Exécutez la commande suivante depuis votre VPS :
+
+```bash
+dig @localhost www.google.com
+````
+
+si dig n'est pas installé sur la machine, vous pouvez effectuer la commande suivante :
+
+```bash 
+sudo apt update && sudo apt install -y dnsutils
+```
+
+#### Analyse des résultats obtenus
+
+Observez la réponse retournée par Bind9. Plusieurs scénarios sont possibles :
+
+![image](https://github.com/user-attachments/assets/c351a848-03e2-4c9d-9b82-6cb46d6d0454)
+
+
+1. **Réponse valide avec une adresse IP** : Cela signifie que le serveur Bind agit en tant que résolveur récursif et est capable d'obtenir l'adresse IP de `www.google.com`.
+2. **SERVFAIL ou NXDOMAIN** : Cela signifie que le serveur n'est pas configuré pour effectuer de la résolution récursive ou qu'il est en mode cache uniquement.
+3. **Absence de réponse ou erreur de connexion** : Cela peut être dû à un problème de configuration ou au fait que le conteneur Bind9 ne fonctionne pas correctement.
+
+---
+
+### 4. Conclusions
+
+Si le serveur retourne une réponse avec une adresse IP, cela signifie qu'il fonctionne en mode récursif par défaut. Cependant, comme notre objectif est de configurer un serveur **autoritaire**, nous devrons adapter la configuration pour qu'il ne réponde qu'aux requêtes concernant les zones qu'il gère.
+
+Si le serveur ne répond pas correctement, nous devrons examiner les logs pour identifier le problème :
+
+```bash
+sudo docker logs dns
+```
+
+L'étape suivante consistera à configurer Bind9 pour le rendre **autoritaire** et définir une zone spécifique.
+
+/ 
+
 ### 1.2.2. Configuration du mode autoritaire 
 
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
