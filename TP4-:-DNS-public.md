@@ -20,7 +20,7 @@ Quelle structure allez-vous donner au repository et au wiki ?
 Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
 ### Nom de domaine 
 
-/ 
+/l1-4.ephec-ti.be
 # Mise en place du serveur DNS autoritaire avec Docker et Bind9
 
 ## 1.2.1 Premier test du conteneur
@@ -34,7 +34,7 @@ Nous allons utiliser l'image officielle de Bind9 disponible sur Docker Hub. Avan
 Exécutez la commande suivante pour récupérer la dernière version stable de l'image :
 
 ```bash
-sudo docker pull internetsystemsconsortium/bind9:9.18
+sudo docker pull ubuntu/bind9
 ```
 
 Une fois l'image téléchargée, vérifiez sa présence en listant les images Docker disponibles :
@@ -43,9 +43,9 @@ Une fois l'image téléchargée, vérifiez sa présence en listant les images Do
 sudo docker images
 ```
 
-Vous devriez voir une ligne contenant `internetsystemsconsortium/bind9` avec la version `9.18`.
+Vous devriez voir une ligne contenant `ubuntu/bind9`.
 
-- ![image](https://github.com/user-attachments/assets/2e1013eb-340c-4f59-9eee-b34868a22c67)
+- ![image](https://github.com/user-attachments/assets/c17d605a-0f16-45dc-aa68-f0c7fc6eb119)
 
 ---
 
@@ -59,7 +59,7 @@ sudo docker run \
         --name=dns \
         -p 53:53/udp \
         -p 53:53/tcp \
-        internetsystemsconsortium/bind9:9.18
+        ubuntu/bind9:9.18
 ```
 
 #### Explication des options utilisées :
@@ -74,7 +74,7 @@ sudo docker ps
 ```
 
 Vous devriez voir une ligne indiquant que le conteneur `dns` est en cours d'exécution.
-- ![image](https://github.com/user-attachments/assets/5a524c66-ce6c-4d5e-8ee1-8af9bc549bd3)
+- ![image](https://github.com/user-attachments/assets/73e0af7a-5670-431a-95c9-4a0812b8997d)
 
 ---
 
@@ -96,48 +96,174 @@ sudo apt update && sudo apt install -y dnsutils
 
 #### Analyse des résultats obtenus
 
-Observez la réponse retournée par Bind9. Plusieurs scénarios sont possibles :
+Observez la réponse retournée par Bind9 : 
+- ![image](https://github.com/user-attachments/assets/92047a83-009b-460a-93dc-9fddc6fb04e2)
 
-![image](https://github.com/user-attachments/assets/c351a848-03e2-4c9d-9b82-6cb46d6d0454)
+**Réponse valide avec une adresse IP** : Cela signifie que le serveur Bind agit en tant que résolveur récursif et est capable d'obtenir l'adresse IP de `www.google.com`. Cependant, comme notre objectif est de configurer un serveur **autoritaire**, nous devrons adapter la configuration pour qu'il ne réponde qu'aux requêtes concernant les zones qu'il gère.
 
+## 1.2.2 Configuration du mode autoritaire
 
-1. **Réponse valide avec une adresse IP** : Cela signifie que le serveur Bind agit en tant que résolveur récursif et est capable d'obtenir l'adresse IP de `www.google.com`.
-2. **SERVFAIL ou NXDOMAIN** : Cela signifie que le serveur n'est pas configuré pour effectuer de la résolution récursive ou qu'il est en mode cache uniquement.
-3. **Absence de réponse ou erreur de connexion** : Cela peut être dû à un problème de configuration ou au fait que le conteneur Bind9 ne fonctionne pas correctement.
+Nous allons maintenant configurer Bind9 pour qu’il se comporte comme un **serveur DNS autoritaire** uniquement.
+
+### Objectifs de la configuration :
+
+1. Interdiction de la récursion et de la mise en cache
+2. Accepter les requêtes depuis tout l’Internet
+3. Définir le serveur comme maître pour la zone
+
+### configuration `named.conf`
+
+```bash
+options {
+  directory "/var/cache/bind";
+  version "not currently available";
+  allow-query { any; };
+  allow-query-cache { none; };
+  recursion no;
+};
+
+zone "l1-4.ephec-ti.be." {
+  type master;
+  file "/etc/bind/l1-4.zone";
+  allow-transfer { none; };
+};
+```
+
+- **Interdiction de la récursion et cache** : `recursion no;` et `allow-query-cache { none; };`
+- **Ouverture à Internet** : `allow-query { any; };`
+- **Zone maître** : `type master;` avec le fichier de zone spécifié
+
+### Pourquoi interdit-on la récursion ?
+Pour éviter que notre serveur soit utilisé pour effectuer des résolutions de noms génériques (ce rôle est réservé aux résolveurs récursifs). Cela réduit la surface d’attaque et les abus (par exemple DDoS via amplification).
+
+### Faut-il configurer une zone inverse ?
+Cela dépend :
+- **Oui**, si vous souhaitez fournir des résolutions de type PTR (nom depuis une IP) pour les adresses IP de votre sous-domaine.
+- **Non**, si le serveur ne gère que des enregistrements directs et qu’aucun service ne requiert cette résolution.
 
 ---
 
-### 4. Conclusions
+### Création du fichier de zone
 
-Si le serveur retourne une réponse avec une adresse IP, cela signifie qu'il fonctionne en mode récursif par défaut. Cependant, comme notre objectif est de configurer un serveur **autoritaire**, nous devrons adapter la configuration pour qu'il ne réponde qu'aux requêtes concernant les zones qu'il gère.
-
-Si le serveur ne répond pas correctement, nous devrons examiner les logs pour identifier le problème :
+je crée le fichier de zone l1-4.zone :
 
 ```bash
-sudo docker logs dns
+$TTL 3600
+@   IN  SOA ns1.l1-4.ephec-ti.be. admin.votre-zone.ephec-ti.be. (
+        2025040301 ; serial
+        3600       ; refresh
+        1800       ; retry
+        1209600    ; expire
+        3600 )     ; minimum
+
+    IN  NS   ns1.l1-4.ephec-ti.be.
+ns1 IN  A    54.36.180.21
+www IN  A    54.36.180.21
+mail IN  A   54.36.180.21
 ```
 
-L'étape suivante consistera à configurer Bind9 pour le rendre **autoritaire** et définir une zone spécifique.
+N'oubliez **pas d'incrémenter le serial** à chaque modification !
 
-/ 
+---
 
-### 1.2.2. Configuration du mode autoritaire 
+### Lancement du conteneur avec les fichiers de configuration montés
 
-- Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
-- Pourquoi interdit-on la récursion ? 
-- Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
+```bash
+sudo docker run \
+        -d \
+        --name=dns \
+        -p 53:53/udp \
+        -p 53:53/tcp \
+        --mount type=bind,source=$(pwd)/named.conf,target=/etc/bind/named.conf \
+        --mount type=bind,source=$(pwd)/l1-4.zone,target=/etc/bind/l1-4.zone \
+        ubuntu/bind9
+```
+
+---
+
+### Validation
+
+1. **Tester avec `dig`** :
+   - `dig @localhost www.google.com` → échoue (plus de résolution récursive)
+   - ![image](https://github.com/user-attachments/assets/8c596b46-0227-4a8e-9d8d-0276a2a9df57)
+
+   - `dig @localhost www.l1-4.ephec-ti.be` → répond avec l'IP de votre VPS
+   - ![image](https://github.com/user-attachments/assets/0ab89d9e-63a5-46d6-b5d5-f182b65ef2a5)
 
 
-Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
+2. **Déboguer si nécessaire** :
+   - Vérifier les ports : `sudo netstat -tulnp | grep :53`
+   - Entrer dans le conteneur : `docker exec -it dns /bin/bash`
+   - Valider les fichiers :
+     - `named-checkconf /etc/bind/named.conf`
+     - `named-checkzone l1-4.ephec-ti.be /etc/bind/l1-4.zone`
 
-Faites le bilan de la validation : 
-- Quelles commandes avez-vous utilisées? 
-- Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
-- Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
-## 1.2.3. Construction d'une image pour votre serveur autoritaire
+## 1.2.3 Construction d'une image pour votre serveur autoritaire
 
-- Documentez votre Dockerfile. 
-- Comment avez-vous validé votre image ? 
+#### Objectif :
+Le but de cette étape est de créer une image Docker personnalisée qui inclut ta configuration DNS autoritaire, afin de rendre ta configuration réutilisable. Une fois l'image construite, tu pourras déployer facilement ton serveur DNS autoritaire sur d'autres hôtes ou dans d'autres environnements.
+
+---
+
+###  **1. Création du Dockerfile**
+
+Un `Dockerfile` est un fichier texte contenant les instructions nécessaires à Docker pour créer une image personnalisée. Pour ton serveur DNS, voici dans notre cas, le `Dockerfile` utilisé :
+
+```dockerfile
+# Utiliser l'image de base officielle Bind9
+FROM ubuntu/bind9
+
+# Ajouter les fichiers de configuration et de zone au conteneur
+ADD named.conf /etc/bind/named.conf
+ADD l1-4.zone /etc/bind/<your-zone>.zone
+
+# Mettre à jour les permissions pour que l'utilisateur 'bind' ait accès aux fichiers
+RUN chown -R bind:bind /etc/bind/
+
+# Démarrer Bind en redirigeant les logs vers stderr pour que Docker les collecte
+CMD ["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]
+```
+###  **2. Création de l'image Docker**
+
+Maintenant que nous avons notre `Dockerfile`, la prochaine étape consiste à **créer l'image Docker**. :
+
+1. On place le `Dockerfile` dans le répertoire contenant les fichiers `named.conf` et `l1-4.zone`.
+2. On Exécute la commande suivante dans le terminal pour créer l'image Docker :
+
+```bash
+sudo docker build -t my-dns-server .
+```
+
+###  **3. Test de l'image Docker**
+
+Une fois l'image créée, Nous pouvons la tester en la démarrant comme un conteneur.
+
+```bash
+sudo docker run -d --name=dns -p 53:53/udp -p 53:53/tcp my-dns-server
+```
+
+Cela va démarrer un conteneur basé sur l'image `my-dns-server` en arrière-plan, avec les ports 53 mappés pour permettre l'accès au service DNS.
+
+On peux vérifier que le conteneur fonctionne en utilisant :
+
+```bash
+sudo docker ps
+```
+ ![image](https://github.com/user-attachments/assets/e042d187-9ddf-4150-a423-904e55e32f15)
+
+---
+
+###  **4. Vérification du bon fonctionnement**
+
+Teste le serveur DNS autoritaire en envoyant des requêtes `dig` à ton conteneur :
+
+```bash
+dig @localhost www.l1-4.ephec-ti.be
+```
+
+![image](https://github.com/user-attachments/assets/4a9331e2-b0b5-4ea7-b014-fff9ecece772)
+
+
 ## 1.3. Délégation de la zone
 
 - Indiquez ici les deux Resource Records à transférer à la zone parente
