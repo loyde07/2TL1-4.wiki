@@ -197,10 +197,7 @@ On vérifie que la DB s'affiche bien et on voit que l'on peut seulement faire de
 
 
 ## 3.3.  Backup de la DB
-
-- Documentez la procédure de backup de votre base de données. 
-- Si vous avez réalisé le bonus proposé, documentez-le et prouvez son fonctionnement.  
-
+ 
 On va ajouter un volume pour stocker les données MariaDB : 
 
 ![Capture d'écran 2025-04-04 204536](https://github.com/user-attachments/assets/48cab2de-15a9-44fc-9318-4e84fd43a300)
@@ -223,20 +220,48 @@ sudo docker exec -it nginx_mariadb_1 cat /tmp/backup.sql
 
 - Documentez brièvement comment accéder aux logs de la DB. 
 
+Pour accéder aux logs on peut faire la commande suivante : 
+```
+sudo docker logs [nom du container]
+```
+Dans notre cas, ce sera ainsi : 
+
+![Capture d'écran 2025-04-04 205126](https://github.com/user-attachments/assets/97e9885e-1b2f-4598-99c8-ddb2182a29d8)
+
+
 # 4. Sécurisation des communications avec HTTPS
 
 ## 4.1. HTTPS via un certificat auto-signé
 
 ### 4.1.1. Génération du certificat auto-signé avec OpenSSL
 
- - Montrez par un screenshot la mise en place de votre certificat auto-signé.  
+- Génération de la paire de clés et de la demande de certificat (CSR): 
+
+```
+sudo openssl req -nodes -newkey rsa:4096 -keyout certificate/nginx-selfsigned.key -out certificate/nginx-selfsigned.csr
+```
+![Capture d'écran 2025-04-04 210500](https://github.com/user-attachments/assets/1cf17519-36e0-4ce0-91c9-1bf8df91f650)
+
+Maintenant que l'on a générer le fichier CSR, on va auto-signer le certificat en utilisant la commande suivante:
+
+```
+sudo openssl x509 -signkey certificate/nginx-selfsigned.key -in certificate/nginx-selfsigned.csr -req -days 365 -out certificate/nginx-selfsigned.crt
+```
+![Capture d'écran 2025-04-04 212621](https://github.com/user-attachments/assets/ed425abb-16f6-4136-89e8-47599cf81ab9)
+
+- Affichage du certificat auto-signé :
+
+![Capture d'écran 2025-04-04 213333](https://github.com/user-attachments/assets/f38c6b4f-0bc3-4ea5-87c7-ac076e7be9a2)
 
 {: .question }
 >Que pense votre navigateur du certificat utilisé ?  Pourquoi ? Expliquez la problématique qui est ici mise en évidence.  
 
+Le navigateur n'accorde pas de confiance au certificat auto-signé car il n'est pas validé par une autorité de certification reconnue. Cela pose un problème de sécurité, car il ne garantit pas l'authenticité du site. 
+
 ### 4.1.2. Configuration de Nginx en HTTPS pour le virtualhost ```www```
 
 - Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle.  
+
 
 
 ## 4.2. Obtention d'un certificat Let's Encrypt pour le site ```www```
