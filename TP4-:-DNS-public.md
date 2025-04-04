@@ -359,14 +359,135 @@ Conclusion : La zone contient bien une clé publique DNSKEY, nécessaire pour DN
 ![image](https://github.com/user-attachments/assets/1261e236-8f37-4271-9b2c-f1d5b5063974)
 Conclusion : toutes les entrées importantes de ta zone (SOA, NS, DNSKEY, etc.) sont correctement signées, preuve que DNSSEC est activé et fonctionnel.
 
-## 2.2. Validation de la clé publique via la zone parente
+## 2.2. Validation de la clé publique via la zone parente (DNSSEC)
 
-- Documentez la procédure de création du record DS
-- Reproduisez ici votre record DS. 
+Pour garantir l’**authenticité de la clé publique** DNSSEC publiée dans notre serveur DNS, une **chaîne de confiance** doit être mise en place. Cela se fait grâce à un **enregistrement DS** (Delegation Signer) inséré dans la zone **parente**.
+
+Dans notre cas :  
+- **Zone DNS signée** : `l1-4.ephec-ti.be`  
+- **Zone parente** : `ephec-ti.be` (gérée par le professeur)
+
+---
+
+### Étapes de génération du record DS
+
+#### 1. 🔍 Localiser le fichier contenant la clé KSK
+
+Bind génère automatiquement plusieurs fichiers de clés dans le répertoire de configuration de la zone. La **KSK (Key Signing Key)** est identifiable par son nom:
+
+```bash
+ls /etc/bind | grep 'K.*\.key'
+```
+- ![image](https://github.com/user-attachments/assets/26cc7b61-fdd1-492e-9abf-2416bc35cfaf)
+
+Si les clés ne sont pas générées automatiquement, on peux essayer de les créer manuellement avec la commande suivante à l'intérieur du conteneur Docker :
+
+```bash
+dnssec-keygen -a RSASHA1 -b 2048 -n ZONE l1-4.ephec-ti
+```
+
+---
+
+#### 2. 🛠 Générer le record DS avec `dnssec-dsfromkey`
+
+Utilise l’outil suivant sur le fichier `.key` de la **KSK** :
+
+```bash
+dnssec-dsfromkey /etc/bind/Kl1-4.ephec-ti.be.+013+54896.key
+```
+
+Résultat:
+
+```
+l1-4.ephec-ti.be. IN DS 60841 5 2 BF28C6A022E434AB705939E884736B1957AF0337E728D93DA1C3ABC8A4A4AE7F
+```
+
+> 📌 **Note** : Le `60841` est l’identifiant de clé (Key ID), `5` est l’algorithme, et `2` est le type de hash (SHA-256).
+
 
 ## 2.3. Tester la sécurisation d'une zone DNS
 
- - Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés. 
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p>Parfait ! Maintenant qu’on a sécurisé ta zone avec DNSSEC et généré le <code inline="">DS record</code>, on peut <strong>tester et documenter</strong> cette sécurisation.</p>
+ 
+<h3> 1. Vérification via des outils en ligne</h3>
+<h4> <a href="https://dnssec-analyzer.verisignlabs.com/">DNSSEC Analyzer (Verisign Labs)</a></h4>
+<ul><li>
+<p>Permet d’analyser l’ensemble de la chaîne de confiance DNSSEC et d'afficher les éventuelles erreurs de configuration.</p>
+<p>Dans notre cas, l’analyse renvoie tout en <strong>vert</strong> sauf le <strong>DS record manquant</strong> dans la zone parente <code inline="">ephec-ti.be</code>, ce qui est <strong>normal</strong> étant donné que nous ne pouvons pas l’ajouter.</p>
+</li></ul>
+
+<h4>🔗 <a href="https://dnsviz.net/">DNSViz</a></h4>
+<ul><li>
+<p>Représente graphiquement la chaîne de confiance DNSSEC.</p>
+<p>Affiche les enregistrements <code inline="">DNSKEY</code>, <code inline="">RRSIG</code>, <code inline="">DS</code>, etc.</p>
+<p>Un avertissement sera présent sur le lien entre <code inline="">ephec-ti.be.</code> et <code inline="">l1-4.ephec-ti.be.</code> en raison du <code inline="">DS record</code> absent dans la zone parente.</p>
+</li></ul>
+<hr>
+<h3>🧰 2. Vérification avec <code inline="">dig</code></h3>
+<h4>🔎 Récupération du record A et du RRSIG de <code inline="">www.l1-4.ephec-ti.be</code></h4>
+<pre><code class="language-bash">dig +dnssec www.l1-4.ephec-ti.be @127.0.0.1
+</code></pre>
+<h4>✅ Interprétation :</h4>
+<ul><li>
+<p>Si la réponse contient :</p>
+<ul><li>
+<p>Un enregistrement <code inline="">A</code></p>
+<p>Un enregistrement <code inline="">RRSIG</code> associé</p>
+<p>Et le <strong>flag <code inline="">ad</code></strong> dans l'en-tête de réponse</p>
+</li></ul>
+</li></ul>
+<p>Alors la signature DNSSEC est <strong>valide localement</strong> (même si la chaîne n’est pas complète).</p>
+<hr>
+<h4>🔐 Récupération de la clé publique DNSKEY</h4>
+<pre><code class="language-bash">dig +dnssec DNSKEY l1-4.ephec-ti.be @127.0.0.1
+</code></pre>
+<ul>
+<li>
+<p>On vérifie qu’on obtient bien :</p>
+<ul>
+<li>
+<p>Un record <code inline="">DNSKEY</code></p>
+</li>
+<li>
+<p>Un record <code inline="">RRSIG</code> pour <code inline="">DNSKEY</code></p>
+</li>
+</ul>
+</li>
+</ul>
+<p>Cela indique que la clé publique est bien signée.</p>
+<hr>
+<h4>🧱 Vérification de la chaîne de confiance (optionnelle)</h4>
+<pre><code class="language-bash">dig +dnssec DS l1-4.ephec-ti.be @127.0.0.1
+</code></pre>
+<ul>
+<li>
+<p>Dans un environnement réel, cela permettrait de vérifier que le <strong>DS</strong> est bien publié dans la zone parente.</p>
+</li>
+<li>
+<p>⚠️ Dans notre cas, cette requête ne retourne <strong>aucun résultat</strong> car nous ne pouvons pas modifier la zone <code inline="">ephec-ti.be</code>.</p>
+</li>
+</ul>
+<hr>
+<h3>🧪 3. Vérification avec <code inline="">delv</code></h3>
+<p><code inline="">delv</code> (Domain Entity Lookup &amp; Validation) est un outil pour tester la <strong>validation DNSSEC complète</strong> :</p>
+<pre><code class="language-bash">delv @127.0.0.1 www.l1-4.ephec-ti.be
+</code></pre>
+<h4>✅ Interprétation :</h4>
+<ul>
+<li>
+<p>Résultat <code inline="">fully validated</code> = DNSSEC fonctionnel (localement)</p>
+</li>
+<li>
+<p>La sortie affiche le record A + RRSIG</p>
+</li>
+</ul>
+
+</body></html><!--EndFragment-->
+</body>
+</html>
+
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
 - Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
@@ -374,118 +495,3 @@ Conclusion : toutes les entrées importantes de ta zone (SOA, NS, DNSKEY, etc.) 
 # Pour aller plus loin (facultatif)
 
 Si vous avez réalisé des bonus, documentez-les ici.  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
