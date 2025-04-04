@@ -418,18 +418,18 @@ l1-4.ephec-ti.be. IN DS 60841 5 2 BF28C6A022E434AB705939E884736B1957AF0337E728D9
 <p>Dans notre cas, l’analyse renvoie tout en <strong>vert</strong> sauf le <strong>DS record manquant</strong> dans la zone parente <code inline="">ephec-ti.be</code>, ce qui est <strong>normal</strong> étant donné que nous ne pouvons pas l’ajouter.</p>
 </li></ul>
 
-<h4>🔗 <a href="https://dnsviz.net/">DNSViz</a></h4>
+<h4> <a href="https://dnsviz.net/">DNSViz</a></h4>
 <ul><li>
 <p>Représente graphiquement la chaîne de confiance DNSSEC.</p>
 <p>Affiche les enregistrements <code inline="">DNSKEY</code>, <code inline="">RRSIG</code>, <code inline="">DS</code>, etc.</p>
 <p>Un avertissement sera présent sur le lien entre <code inline="">ephec-ti.be.</code> et <code inline="">l1-4.ephec-ti.be.</code> en raison du <code inline="">DS record</code> absent dans la zone parente.</p>
 </li></ul>
-<hr>
-<h3>🧰 2. Vérification avec <code inline="">dig</code></h3>
-<h4>🔎 Récupération du record A et du RRSIG de <code inline="">www.l1-4.ephec-ti.be</code></h4>
+
+<h3> 2. Vérification avec <code inline="">dig</code></h3>
+<h4> Récupération du record A et du RRSIG de <code inline="">www.l1-4.ephec-ti.be</code></h4>
 <pre><code class="language-bash">dig +dnssec www.l1-4.ephec-ti.be @127.0.0.1
 </code></pre>
-<h4>✅ Interprétation :</h4>
+<h4> Interprétation :</h4>
 <ul><li>
 <p>Si la réponse contient :</p>
 <ul><li>
@@ -440,7 +440,7 @@ l1-4.ephec-ti.be. IN DS 60841 5 2 BF28C6A022E434AB705939E884736B1957AF0337E728D9
 </li></ul>
 <p>Alors la signature DNSSEC est <strong>valide localement</strong> (même si la chaîne n’est pas complète).</p>
 <hr>
-<h4>🔐 Récupération de la clé publique DNSKEY</h4>
+<h4> Récupération de la clé publique DNSKEY</h4>
 <pre><code class="language-bash">dig +dnssec DNSKEY l1-4.ephec-ti.be @127.0.0.1
 </code></pre>
 <ul>
@@ -458,7 +458,7 @@ l1-4.ephec-ti.be. IN DS 60841 5 2 BF28C6A022E434AB705939E884736B1957AF0337E728D9
 </ul>
 <p>Cela indique que la clé publique est bien signée.</p>
 <hr>
-<h4>🧱 Vérification de la chaîne de confiance (optionnelle)</h4>
+<h4> Vérification de la chaîne de confiance (optionnelle)</h4>
 <pre><code class="language-bash">dig +dnssec DS l1-4.ephec-ti.be @127.0.0.1
 </code></pre>
 <ul>
@@ -466,15 +466,15 @@ l1-4.ephec-ti.be. IN DS 60841 5 2 BF28C6A022E434AB705939E884736B1957AF0337E728D9
 <p>Dans un environnement réel, cela permettrait de vérifier que le <strong>DS</strong> est bien publié dans la zone parente.</p>
 </li>
 <li>
-<p>⚠️ Dans notre cas, cette requête ne retourne <strong>aucun résultat</strong> car nous ne pouvons pas modifier la zone <code inline="">ephec-ti.be</code>.</p>
+<p> Dans notre cas, cette requête ne retourne <strong>aucun résultat</strong> car nous ne pouvons pas modifier la zone <code inline="">ephec-ti.be</code>.</p>
 </li>
 </ul>
 <hr>
-<h3>🧪 3. Vérification avec <code inline="">delv</code></h3>
+<h3> 3. Vérification avec <code inline="">delv</code></h3>
 <p><code inline="">delv</code> (Domain Entity Lookup &amp; Validation) est un outil pour tester la <strong>validation DNSSEC complète</strong> :</p>
 <pre><code class="language-bash">delv @127.0.0.1 www.l1-4.ephec-ti.be
 </code></pre>
-<h4>✅ Interprétation :</h4>
+<h4> Interprétation :</h4>
 <ul>
 <li>
 <p>Résultat <code inline="">fully validated</code> = DNSSEC fonctionnel (localement)</p>
