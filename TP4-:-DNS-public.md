@@ -396,10 +396,10 @@ dnssec-dsfromkey /etc/bind/Kl1-4.ephec-ti.be.+013+54896.key
 Résultat:
 
 ```
-l1-4.ephec-ti.be. IN DS 60841 5 2 BF28C6A022E434AB705939E884736B1957AF0337E728D93DA1C3ABC8A4A4AE7F
+l1-4.ephec-ti.be. IN DS 7746 5 2 D1937B1E9E6032E78B3915D05102AA1A87CDC18EED0BD4F37F54914D66C62AF7
 ```
 
-> 📌 **Note** : Le `60841` est l’identifiant de clé (Key ID), `5` est l’algorithme, et `2` est le type de hash (SHA-256).
+>  **Note** : Le `60841` est l’identifiant de clé (Key ID), `5` est l’algorithme, et `2` est le type de hash (SHA-256).
 
 
 ### 2.3. Tester la sécurisation d'une zone DNS
@@ -422,7 +422,7 @@ l1-4.ephec-ti.be. IN DS 60841 5 2 BF28C6A022E434AB705939E884736B1957AF0337E728D9
 ![image](https://github.com/user-attachments/assets/82b981fc-a696-45df-b9e4-f4eb4289ee80)
 
 
-#### 🔍 2. Vérification avec `dig`
+####  2. Vérification avec `dig`
 
 ### ▶️ Récupération du record A et du RRSIG de `www.l1-4.ephec-ti.be`
 
@@ -436,12 +436,13 @@ dig +dnssec www.l1-4.ephec-ti.be @127.0.0.1
   - Un enregistrement `A`
   - Un enregistrement `RRSIG` associé
   - Et le **flag `ad`** dans l'en-tête de réponse
+- ![image](https://github.com/user-attachments/assets/93f6a2bc-4490-4adc-9d29-d207a4f060e9)
 
 Alors la signature DNSSEC est **valide localement** (même si la chaîne complète n’est pas disponible).
 
 ---
 
-### 🔑 Récupération de la clé publique `DNSKEY`
+###  Récupération de la clé publique `DNSKEY`
 
 ```bash
 dig +dnssec DNSKEY l1-4.ephec-ti.be @127.0.0.1
@@ -450,23 +451,13 @@ dig +dnssec DNSKEY l1-4.ephec-ti.be @127.0.0.1
 - Vérifiez que la réponse contient :
   - Un record `DNSKEY`
   - Un record `RRSIG` pour `DNSKEY`
+- ![image](https://github.com/user-attachments/assets/8cf3a714-6824-4757-bd36-ecc86c300650)
 
 Cela confirme que la **clé publique est bien signée**.
 
 ---
 
-### 🔗 Vérification de la chaîne de confiance (optionnelle)
-
-```bash
-dig +dnssec DS l1-4.ephec-ti.be @127.0.0.1
-```
-
-- En production, cela permet de vérifier que le **DS record** est bien publié dans la zone parente.
-- Dans notre cas, cette requête ne retourne **aucun résultat** car nous ne pouvons pas modifier la zone `ephec-ti.be`.
-
----
-
-## 🔧 3. Vérification avec `delv`
+##  3. Vérification avec `delv`
 
 `delv` (Domain Entity Lookup & Validation) est un outil permettant de tester la **validation DNSSEC complète**.
 
@@ -481,7 +472,14 @@ delv @127.0.0.1 www.l1-4.ephec-ti.be
 
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
-- Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
+
+### ✅ Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non ?
+
+> **L'instruction clé est** : `dnssec-validation yes;` ou `dnssec-validation auto;`
+
+Elle permet d’activer la vérification des signatures dans les réponses DNS, ce qui est **essentiel pour que DNSSEC apporte une réelle sécurité**. Un résolveur mal configuré ou non-validant rendrait la signature des zones inutile.
+
+---
 
 # Pour aller plus loin (facultatif)
 
