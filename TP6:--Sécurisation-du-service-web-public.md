@@ -276,17 +276,46 @@ Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtu
 
 {: .question}
 >1. Examinez les logs dans le fichier ```/var/log/letsencrypt/letsencrypt.log```
-	- Trouvez les trois challenges ACME proposés par let's encrypt, et le token utilisé 
-	- Trouvez la configuration nginx temporaire utilisée par certbot pour répondre au challenge
-	- Quelle est l'URL où se trouve le token sur votre serveur nginx? 
-	- Voyez-vous le certificat reçu? De combien de parties se compose-t-il? 
-	- Où sont stockés les fichiers du certificat et de la clé privée générées par ```certbot```?
->2. Vérifiez votre configuration ```nginx```: qu'est ce qui a changé? 
->3. Vérifiez si votre site web possède à présent un certificat signé par Let's Encrypt et s'il est accepté par votre navigateur
+	
+   - **Challenges ACME proposés** : http-01, dns-01, tls-alpn-01
+   - **Tokens utilisés** :
+       - `blog.l1-4.ephec-ti.be` : `GZvqjvSjffEnbT5aIPKMcK2Z3yoGfm_Kyyur5c90TBQ`
+       - `www.l1-4.ephec-ti.be` : `RdlCVy2WUhc0zdf8Q93cOUmoyIvSMFJACMGHE1Dbdac`
+
+   - **Challenge utilisé par Certbot** : http-01 (mode `standalone`)
+   - **URL d'accès au token** :
+      - `http://blog.l1-4.ephec-ti.be/.well-known/acme-challenge/GZvqjvSjffEnbT5aIPKMcK2Z3yoGfm_Kyyur5c90TBQ`
+      - `http://www.l1-4.ephec-ti.be/.well-known/acme-challenge/RdlCVy2WUhc0zdf8Q93cOUmoyIvSMFJACMGHE1Dbdac`
+   - **Certificat reçu** : oui ✅
+   - **Composition** : 2 parties (`cert.pem`, `chain.pem`) + `fullchain.pem` (les deux concaténés)
+   - **Fichiers générés** : `/etc/letsencrypt/live/www.l1-4.ephec-ti.be/`
+
+	
+>2. Après l'exécution de Certbot, les changements suivants ont été appliqués à la configuration NGINX :
+
+- Un bloc `server` sur le port 443 a été ajouté pour permettre les connexions HTTPS.
+- Les directives suivantes ont été ajoutées :
+  - `ssl_certificate` pointant vers le certificat généré (`fullchain.pem`)
+  - `ssl_certificate_key` pointant vers la clé privée (`privkey.pem`)
+
+
+>3. Vérifiez si votre site web possède à présent un certificat signé par Let's Encrypt et s'il est accepté par votre navigateur :
+
+![image](https://github.com/user-attachments/assets/0be78df3-a2ea-4961-8fa2-a7bc2bcd7eb4)
+
 >4. Examinez le certificat reçu avec l'outil OpenSSL, et identifiez les champs indiquant la signature du CA. 
->5. Vérifiez également le statut HTTPS du second Virtual Host : ```blog.lx-y.ephec-ti.be```.  Que se passe-t-il?  Comment pouvez-vous corriger ça ? 
+```
+  Signature Algorithm: ecdsa-with-SHA384
+  Issuer: C = US, O = Let's Encrypt, CN = E6
 
+```
+Émetteur (Issuer) : Let's Encrypt R3
 
+Algorithme de signature : sha256WithRSAEncryption
+
+>5. Vérifiez également le statut HTTPS du second Virtual Host : ```blog.lx-y.ephec-ti.be```. 
+
+![image](https://github.com/user-attachments/assets/ad8081db-f17a-43f4-92a6-7a64aa3a0762)
 
 ## 4.3.  Obtention manuelle d'un certificat pour le domaine
 
