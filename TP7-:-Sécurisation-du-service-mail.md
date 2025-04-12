@@ -3,8 +3,12 @@
 
 # Environnement de travail et organisation
 
-Documentez brièvement la répartition de vos services sur les différents VPS, et notamment le service mail.  
- 
+Jusqu'à présent, trois services ont été mis en place sur les VPS, chacun étant organisé dans un répertoire spécifique afin d'assurer une gestion claire et structurée. L'environnement de travail repose sur une organisation par répertoire dans `/home/user/services`, où chaque service est isolé, ce qui permet une gestion facile et indépendante. Les services en place et les futurs services seront placés dans les répertoires suivants :
+
+- `/home/user/services/bind9` : Ce répertoire héberge le service DNS, qui est géré avec Bind9. Il est configuré pour assurer la résolution des noms de domaine pour les différents sous-domaines du projet.
+- `/home/user/services/nginx` : Ce répertoire contient la configuration du serveur web Nginx, qui gère l’hébergement des sites et des services web. Il est configuré pour rediriger et servir le contenu via HTTPS grâce à l'intégration de certificats SSL.
+- `/home/user/services/mailserver` : Ce répertoire est dédié à l’hébergement du service mail, qui utilise l'image Docker `docker-mailserver`. Ce service est configuré pour gérer l'envoi et la réception de courriels, avec un focus particulier sur la sécurité des communications.
+
 # 1.  Mise en place du service mail
 
 - Documentez brièvement les étapes principales de la configuration, afin de pouvoir la reproduire en cas de problème.  
@@ -15,6 +19,158 @@ Documentez brièvement la répartition de vos services sur les différents VPS, 
 
 1. Comment sont gérés les utilisateurs?  Via les utilisateurs Unix, un fichier, une DB? 
 2. Quel est le format de mailbox utilisé?  
+
+#  **1. Mise en place du service mail**
+
+---
+## 1.1. Configuration au niveau du DNS 
+
+####  Résultat final de la zone `l1-4.ephec-ti.be.` après modifications
+
+```dns
+$ORIGIN l1-4.ephec-ti.be.
+$TTL 86400
+@   IN  SOA   ns.l1-4.ephec-ti.be.    admin.l1-4.ephec-ti.be. (
+            2025040602
+            21600
+            3600
+            1209600
+            86400 )
+
+      IN    NS     ns.l1-4.ephec-ti.be.
+ns    IN    A      54.36.182.207
+www   IN    A      54.36.182.207
+blog  IN    CNAME  www.l1-4.ephec-ti.be.
+
+; --- POUR LE SERVICE MAIL ---
+@     IN    MX     10 mail.l1-4.ephec-ti.be.
+mail  IN    A      54.36.182.207
+```
+
+On a ajouter les deux Resource Records suivants :
+
+- 1. Enregistrement MX  
+
+Ce RR dit que le serveur mail officiel est `mail.l1-4.ephec-ti.be.` :
+
+```dns
+@     IN     MX     10 mail.l1-4.ephec-ti.be.
+```
+
+- 2. Enregistrement A pour le serveur mail 
+ 
+On déclarer le nom `mail.l1-4.ephec-ti.be.` et on le fait pointer vers l'IP de notre VPS :
+
+```dns
+mail  IN     A      54.36.182.207
+```
+
+- 3. configuration du **PTR**
+
+Ici on va faire pointer le reverse DNS vers notre FQDN. Il faut alors contacter notre fournisseur vps qui gère le domaine parent (M. Van den Schrieck) et lui envoyer les informations suivantes :
+
+```
+- Nom demandé : mail.l1-4.ephec-ti.be.
+- IP concernée : 54.36.182.207
+- PTR actuel : vps-75f0021f.vps.ovh.net.
+```
+
+---
+
+##  **1.2 Récupération et configuration des fichiers**
+
+### 1. Initialisation :
+
+- On va commencer par créer le répertoire dans lequel va se trouver le service mail et ses fichier de configuration. Depuis le répertoire contenant les autres services (`/home/user/services`) on effectue la commande suivante:
+ 
+```bash
+mkdir mailserver && cd mailserver
+```
+
+### 2. Récupèrer les fichiers de configuration :
+
+- On effectue la commande suivante pour récupérer les fichier de configuration du service mail.
+ 
+```bash
+DMS_GITHUB_URL="https://raw.githubusercontent.com/docker-mailserver/docker-mailserver/master"
+wget "${DMS_GITHUB_URL}/compose.yaml"
+wget "${DMS_GITHUB_URL}/mailserver.env"
+```
+à present On  que les fichiers **compose.yaml** et **mailserver.env** sont apparu dans le répertoire `mailserver`
+![image](https://github.com/user-attachments/assets/6e365fc5-90f6-457f-8307-a9aa5a756cab)
+
+### 3 : Configuration des fichiers 
+
+#### 3.1 `compose.yaml`
+- Après modfication, le fichier `compose.yaml` sera le suivant :  
+
+```yaml
+services:
+  mailserver:
+    image: ghcr.io/docker-mailserver/docker-mailserver:latest
+    container_name: mailserver
+    # Provide the FQDN of your mail server here (Your DNS MX record should point to this value)
+    hostname: mail.l1-4.ephec.be
+    env_file: mailserver.env
+    # More information about the mail-server ports:
+    # https://docker-mailserver.github.io/docker-mailserver/latest/config/security/understanding-the-ports/
+    ports:
+      - "25:25"    # SMTP  (explicit TLS => STARTTLS, Authentication is DISABLED => use port 465/587 instead)
+      - "143:143"  # IMAP4 (explicit TLS => STARTTLS)
+      - "465:465"  # ESMTP (implicit TLS)
+      - "587:587"  # ESMTP (explicit TLS => STARTTLS)
+      - "993:993"  # IMAP4 (implicit TLS)
+    volumes:
+      - ./docker-data/dms/mail-data/:/var/mail/
+      - ./docker-data/dms/mail-state/:/var/mail-state/
+      - ./docker-data/dms/mail-logs/:/var/log/mail/
+      - ./docker-data/dms/config/:/tmp/docker-mailserver/
+      - /etc/localtime:/etc/localtime:ro
+    restart: always
+    stop_grace_period: 1m
+    # Uncomment if using `ENABLE_FAIL2BAN=1`:
+    # cap_add:
+    #   - NET_ADMIN
+    healthcheck:
+      test: "ss --listening --tcp | grep -P 'LISTEN.+:smtp' || exit 1"
+      timeout: 3s
+      retries: 0
+```
+Le fichier `compose.yaml` du service mail définit la configuration d'un serveur de messagerie Docker via l'image `ghcr.io/docker-mailserver/docker-mailserver`. Voici ses éléments spécifiques :
+
+- **hostname** : Définit le nom complet du serveur de messagerie (`mail.l1-4.ephec.be`), à utiliser dans les enregistrements DNS MX.
+- **env_file** : Charge les variables d'environnement depuis un fichier externe (`mailserver.env`), permettant de configurer le serveur de messagerie de manière sécurisée.
+- **ports** : Mappe plusieurs ports pour les protocoles de messagerie comme SMTP, IMAP et ESMTP, avec différentes configurations de sécurité (STARTTLS et TLS implicite).
+- **volumes** : Monte des volumes pour persister les données de mails, l'état, les logs et la configuration, garantissant la pérennité des informations même après un redémarrage du conteneur.
+- **stop_grace_period** : Permet un délai de 1 minute avant l'arrêt du conteneur pour une fermeture propre.
+- **healthcheck** : Vérifie que le service SMTP est bien en écoute via la commande `ss`, assurant ainsi que le service de messagerie est fonctionnel.
+
+#### 3.2 `mailserver.env`
+
+`mailserver.env` contient des variables d'environnement essentielles pour le service mail. En particulier, l'édition de la variable `SSL_TYPE` permet de spécifier le type de certificat SSL que le serveur mail doit utiliser pour sécuriser les communications. En définissant cette variable à la valeur `letsencrypt`, on indique que le serveur doit utiliser un certificat SSL généré par Let's Encrypt, une autorité de certification gratuite et automatisée. 
+
+Cela permet d'assurer une communication sécurisée (chiffrement TLS) pour les échanges de courriers électroniques sur le serveur mail.
+
+Pour ce faire, on ouvre le fichier et on modifie la ligne `SSL_TYPE` pour lui donner la valeur letsencrypt
+
+```env
+SSL_TYPE=letsencrypt
+```
+
+---
+
+## 4 Certificats TLS **
+
+Comme pour le TP précèdent, il va falloir définir un certificat pour le domaine `mail.l1-4.ephec-ti.be`, à ce stade le domaine devra etre ajouté dans le zone parent.
+
+```bash
+sudo certbot certonly --standalone -d mail.l1-4.ephec-ti.be
+```
+
+Tu devrais maintenant avoir tes certificats dans :
+```
+/etc/letsencrypt/live/mail.l1-4.ephec-ti.be/
+```
 
 
 # 2. Sécurisation du service mail
