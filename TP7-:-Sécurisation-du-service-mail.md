@@ -159,7 +159,7 @@ SSL_TYPE=letsencrypt
 
 ---
 
-## 4 Certificats TLS **
+## **4 Certificats TLS**
 
 Comme pour le TP précèdent, il va falloir définir un certificat pour le domaine `mail.l1-4.ephec-ti.be`, à ce stade le domaine devra etre ajouté dans le zone parent.
 
