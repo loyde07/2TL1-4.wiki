@@ -2,22 +2,21 @@
 
 ## 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
 
-### Mise en place de l'environnement de travail.  
+### Mise en place de l’environnement de travail
 
-**Organisation du VPS**
+**Organisation du VPS**  
+L’organisation du VPS repose sur une structure claire et modulaire : chaque service est déployé dans un répertoire dédié, sous le chemin `/home/user/services`. Cette organisation facilite la maintenance et l’identification rapide des composants du système.
 
-Quelle sera votre hiérarchie de répertoires?  
+**Repository GitHub et Wiki**  
+Le repository GitHub du projet regroupera le code source et les fichiers de configuration pour l’ensemble des services. Le wiki associé sera structuré par TP : chaque page détaillera les étapes de mise en place du service concerné, les commandes utilisées, les configurations appliquées ainsi que des captures d’écran ou extraits de fichiers pertinents. Cela permettra d’assurer une traçabilité claire du travail réalisé en groupe et de centraliser la documentation technique.
 
-**Votre repository Github et son Wiki**
+**Méthode de configuration**  
+Pour gérer les configurations, nous avons adopté une approche basée sur des fichiers `docker-compose.yaml` et des fichiers d’environnement `.env`, propres à chaque service. Cette méthode permet de versionner facilement les configurations, de les répliquer rapidement sur un autre VPS si nécessaire, et de rendre chaque service indépendant et isolé dans son propre conteneur. De plus, les certificats SSL, et volumes de données sont montés en tant que volumes externes, pour plus de clarté et de persistance.
 
-Quelle structure allez-vous donner au repository et au wiki ?  
+**Nom de domaine**  
+Le groupe dispose d’un sous-domaine propre : `/l1-4.ephec-ti.be`. Chaque service sera accessible via un sous-domaine spécifique. Les enregistrements DNS sont configurés en conséquence sur le serveur DNS du groupe, permettant à chaque service d’être correctement routé. À terme, cette organisation facilitera l’extension du projet à d’autres services tout en conservant une architecture cohérente et évolutive.
 
-**Méthode de configuration**
-
-Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
-### Nom de domaine 
-
-/l1-4.ephec-ti.be
+---
 # Mise en place du serveur DNS autoritaire avec Docker et Bind9
 
 ## 1.2.1 Premier test du conteneur
@@ -134,9 +133,9 @@ zone "l1-4.ephec-ti.be." {
 Pour éviter que notre serveur soit utilisé pour effectuer des résolutions de noms génériques (ce rôle est réservé aux résolveurs récursifs). Cela réduit la surface d’attaque et les abus (par exemple DDoS via amplification).
 
 ### Faut-il configurer une zone inverse ?
-Cela dépend :
-- **Oui**, si vous souhaitez fournir des résolutions de type PTR (nom depuis une IP) pour les adresses IP de votre sous-domaine.
-- **Non**, si le serveur ne gère que des enregistrements directs et qu’aucun service ne requiert cette résolution.
+
+- **Non**, à ce stade définir une zone inverse n'est pas nécessaire au fonctionnement du DNS. Il pourrait s'avérer utile plus tard pour d'autre service 
+ tel que pour le record MX.
 
 ---
 
@@ -275,10 +274,45 @@ ns.l1-4 IN    A     1.2.3.4
 
 
 ## 1.4. Validation du serveur autoritaire
+---
 
-- Indiquez le screenshot avec l'état de validation Zonemaster
-- Expliquez avec vos mots ce que signifie chaque test
-- Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
+### Validation de la zone DNS avec Zonemaster
+
+**1. État de validation Zonemaster**
+
+![image](https://github.com/user-attachments/assets/c987944e-e4dc-4a64-9ae4-b6009ca19b5a)
+
+**2. Interprétation des résultats de test**
+
+- **Délégation** : Une erreur indique qu’il n’y a pas un nombre suffisant de serveurs de noms. Il est généralement recommandé d’avoir au moins deux serveurs NS pour assurer la redondance. Les autres messages sont informatifs et confirment que les bases (SOA, autorité, absence de CNAME, etc.) sont bien configurées.
+
+![image](https://github.com/user-attachments/assets/005f0b10-9189-4c65-8017-9ecb33161448)
+
+
+- **Adresse** : Une note signale un manque de cohérence entre l’adresse IP du serveur de noms et son enregistrement PTR (reverse DNS). Ce n’est pas bloquant, mais cela peut poser problème pour des services comme le mail.
+
+![image](https://github.com/user-attachments/assets/27453639-43d6-4797-b21e-ce6d9ed07d45)
+
+- **Connectivité** : Deux avertissements sont liés au manque de diversité des ASN et des préfixes IP, ce qui signifie que le serveur DNS est hébergé sur une seule infrastructure (ici OVH). Cela limite la résilience du service mais est courant pour les petits projets.
+
+![image](https://github.com/user-attachments/assets/4912acd4-2495-4752-b7c5-4ade538c338e)
+
+
+- **DNSSEC** : Un avertissement souligne l’absence de chaîne de confiance complète : la zone enfant contient un enregistrement DNSKEY mais il n’y a pas de DS dans la zone parente. Cela veut dire que la signature DNSSEC n’est pas encore complètement valide à l’échelle d’internet. Ce qui est normal étant donné que cela n'est pas pris en charge par le fournisseur OVH.
+
+![image](https://github.com/user-attachments/assets/5e9bac72-1add-4385-ade9-2b7ae54acaa6)
+
+- **Zone** : La présence d’un enregistrement MX et d’un enregistrement SPF est notée, ce qui est essentiel pour le bon fonctionnement du mail.
+
+![image](https://github.com/user-attachments/assets/f04d2779-1b7f-4c9c-8764-5a9e4bce6307)
+
+**3. Bilan et améliorations possibles**
+
+Le principal point bloquant identifié est l’absence d’un second serveur de noms. Une des améliorations amélioration serait d’ajouter un serveur NS secondaire dans la zone DNS . 
+ 
+Autre amélioration : le reverse DNS (`PTR`) de l’adresse IP du serveur devrait pointer vers `ns.l1-4.ephec-ti.be`, et non vers son nom par défaut `vps-75f0021f.vps.ovh.net.`. Cette correction se fait depuis l’espace client de l’hébergeur OVH, en configurant manuellement le reverse DNS. Cela renforcera la fiabilité du service mail (de nombreux serveurs refuseront des mails envoyés depuis des IPs sans reverse DNS cohérent).
+
+---
 
 ## 1.5. Pour aller plus loin [facultatif]
 
@@ -473,9 +507,9 @@ delv @127.0.0.1 www.l1-4.ephec-ti.be
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
 
-### ✅ Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non ?
+### Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non ?
 
-> **L'instruction clé est** : `dnssec-validation yes;` ou `dnssec-validation auto;`
+**L'instruction clé est** : `dnssec-validation yes;` ou `dnssec-validation auto;`
 
 Elle permet d’activer la vérification des signatures dans les réponses DNS, ce qui est **essentiel pour que DNSSEC apporte une réelle sécurité**. Un résolveur mal configuré ou non-validant rendrait la signature des zones inutile.
 
