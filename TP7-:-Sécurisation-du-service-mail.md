@@ -248,11 +248,11 @@ Documentez et commentez le résultat MXToolbox de cette étape.
 
 - Documentez brièvement l'activation et la configuration de SpamAssassin.  
 
-On va dans le dossier 'mailserver.env' via à la commande 'nano mailserver.env' et nous allons modifier la variable ENABLE_SPAMASSASSIN que l'on va définir comme suivant afin de pouvoir l'activer : ENABLE_SPAMASSASSIN=1
+On va dans le dossier **mailserver.env** via à la commande `nano mailserver.env` et nous allons modifier la variable **ENABLE_SPAMASSASSIN** que l'on va définir comme suivant afin de pouvoir l'activer : `ENABLE_SPAMASSASSIN=1`
 
 ![Capture d'écran 2025-04-14 162055](https://github.com/user-attachments/assets/7953542d-9d07-4f6a-9522-f6c7a85ebd87)
 
-Ensuite on redémarre le serveur via la commande 'docker restart' pour que les changements puissent prendre effet : 
+Ensuite on redémarre le serveur via la commande `docker-compose restart` pour que les changements puissent prendre effet : 
 
 ![Capture d'écran 2025-04-14 162455](https://github.com/user-attachments/assets/1a7c7947-d2ed-40b8-ba93-263432572272)
 
