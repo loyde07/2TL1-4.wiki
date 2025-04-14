@@ -167,10 +167,44 @@ Comme pour le TP précèdent, il va falloir définir un certificat pour le domai
 sudo certbot certonly --standalone -d mail.l1-4.ephec-ti.be
 ```
 
-Tu devrais maintenant avoir tes certificats dans :
+Maintenant on peut voir le certificats dans :
 ```
-/etc/letsencrypt/live/mail.l1-4.ephec-ti.be/
+/etc/letsencrypt/live/
 ```
+![image](https://github.com/user-attachments/assets/5eab251a-4ce4-41ab-a3c9-ea7437d47628)
+
+
+## 5 : Lancer le serveur**
+
+- On lance le conteneur avec la commande :
+```bash
+docker compose up -d
+```
+
+- Vérifie que tout fonctionne :
+```bash
+docker logs -f mailserver
+```
+
+---
+
+## **6 : Création des utilisateurs**
+
+Crée un utilisateur mail :
+```bash
+docker exec -ti mailserver setup email add adam@l1-4.ephec-ti.be
+```
+
+Crée un deuxième utilisateur pour tester :
+```bash
+docker exec -ti mailserver setup email add ayoub@l1-4.ephec-ti.be
+```
+
+Crée l’alias pour postmaster :
+```bash
+docker exec -ti mailserver setup alias add postmaster@l1-4.ephec-ti.be jean@l1-4.ephec-ti.be
+```
+
 
 
 # 2. Sécurisation du service mail
