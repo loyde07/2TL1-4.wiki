@@ -189,23 +189,91 @@ docker logs -f mailserver
 ---
 
 ## **6 : Création des utilisateurs**
-
-Crée un utilisateur mail :
+la commande `docker exec -ti \<CONTAINER NAME\> setup email add user@example.com` nous permet de créer des utilisateur mail on va alors créer les deux utilisateurs suivants pur effectuer nos futur tests. 
+Premier utilisateur mail :
 ```bash
 docker exec -ti mailserver setup email add adam@l1-4.ephec-ti.be
 ```
+mot de passe : **123**
 
-Crée un deuxième utilisateur pour tester :
+Le deuxieme deuxième utilisateur pour tester :
 ```bash
 docker exec -ti mailserver setup email add ayoub@l1-4.ephec-ti.be
 ```
+mot de passe : **321**
 
-Crée l’alias pour postmaster :
+Pour postmaster, on va lui associer  l'alias au premier utilisateur crée :
+
 ```bash
-docker exec -ti mailserver setup alias add postmaster@l1-4.ephec-ti.be jean@l1-4.ephec-ti.be
+docker exec -ti mailserver setup alias add postmaster@l1-4.ephec-ti.be adam@l1-4.ephec-ti.be
 ```
 
+---
 
+### Tests de fonctionnement**
+
+#### Configuration d’un client mail:
+
+On va se rendre sur `Thunderbird` et entrer les données utilisateur afin de se connecter à l'un deux et tenter d'envoyer des mails entres **users**  
+
+![image](https://github.com/user-attachments/assets/3874bc05-1c72-4aea-8a80-51ec26cc48a8)
+
+
+- Serveur IMAP : `mail.l1-4.ephec-ti.be`, port 993, SSL/TLS
+- Serveur SMTP : `mail.l1-4.ephec-ti.be`, port 465, SSL/TLS
+- Identifiants : les adresses créées et le mot de passe défini
+
+#### Tests :
+
+-1. Echange de message entre users du domaine : 
+
+  Ici  Adam et Ayoubs'echange des messages depuis le domaine en utilisant l'interface de thunderbird
+
+  ![image](https://github.com/user-attachments/assets/4151fef4-6bb6-4a62-80c5-cdc46b5b1237)
+
+-2. Echange entre un mail interne et un email externe (ici alh.diallo@students.ephec.be), du domaine vers l'extérieur : 
+  
+  ![image](https://github.com/user-attachments/assets/6b68c9b0-93d1-45c7-97f2-b30e9ce81520)
+
+  - Il est intéressant de noter que le mail à été placé dans les indésirable , cela est du à plusieurs raison notamment la non implémentation des protections anti-spam comme SPF, DKIM et DMARC reeconnu par les fournisseurs. Ce qui aura pour conséquence de définir ce mail comme étant un spam .
+
+-3.  Echange entre un mail externe et un mail interne, de l'extérieur vers le domaine : 
+
+  ![image](https://github.com/user-attachments/assets/9d572ea5-0145-46a9-8c1b-c2816ac2f38a)
+
+---
+
+## **8 : Évaluation avec MXToolbox**
+
+![image](https://github.com/user-attachments/assets/036becba-f7f1-4f78-b3a4-f6d18e140577)
+  - Dans l'ensemble tout est bon jusque là à savoir que le serveur sa bien été configurer pour le reverse DNS, le hostname à été validé , SMTP et TLS sont bon et le serveur n'est pas en open relay.
+
+  - Le seul point à noté c'est à la fin indiquant que l'accès à été refusé pour l'envoie de message depuis le domaine vers l'extérieur étant donné que le serveur n'est pas encore configurer pour les convention anti-spam reconnus (ce que j'ai cité plus tôt).
+
+```
+RCPT TO:<test@mxtoolboxsmtpdiag.com>
+554 5.7.1 <test@mxtoolboxsmtpdiag.com>: Relay access denied [204 ms]
+```
+
+---
+
+## **Réponses aux questions**
+
+###  Comment sont gérés les utilisateurs ?
+Ils sont **gérés par un fichier dans le conteneur**, via le script `postfix-accounts.cf`. Ce ne sont pas des utilisateurs Unix , ni une base de données. Il est situé depuis le répertoire du serveur mail à cette adresse `mailserver/docker-data/dms/config`. On voit qu'il contient l'adresse mail des utilisateurs ainsi que leur mot de passe crypter en **SHA512**. 
+
+###  Quel est le format de mailbox ?
+
+Le format utilisé est **Maildir**, stocké depuis le repertoir contenant les services dans :
+`
+/mailserver/docker-data/dms/mail-data/l1-4.ephec-ti.be
+`
+Chaque utilisateur a un dossier avec `new`, `cur`, `tmp`, etc., conformément au standard **Maildir**.
+
+![image](https://github.com/user-attachments/assets/3186d12a-d7d6-4931-b42d-435c7bed25b0)
+
+
+---
 
 # 2. Sécurisation du service mail
 
