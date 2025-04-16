@@ -283,7 +283,29 @@ Chaque utilisateur a un dossier avec `new`, `cur`, `tmp`, etc., conformément au
 ### Réponses aux questions
 
 - Indiquez et analyser les ports ouverts pour le chiffrement du mail
-- Analysez votre capture WiresharkDémarrez une capture Wireshark sur votre poste client avant d'envoyer un message depuis un compte de votre domaine, puis de le recevoir.  
+
+Pour vérifier les ports utilisé par le serveur mail on peut taper la commande `docker ps` ce qui nous donne ce résultat : 
+![Capture d'écran 2025-04-16 111323](https://github.com/user-attachments/assets/3de43581-6e03-46d6-9a19-a2e4815ffd31)
+
+On voit donc que le serveur mail utilise plusieurs ports tcp différents : 
+* Le port 25/tcp 
+* Le port 143/tcp
+* Le port 465/tcp
+* Le port 587/tcp
+* Le port 110/tcp
+* Le port 995/tcp
+* Le port 993/tcp
+=> Ces ports correspondent justement à différents services utilisés par un serveur mail pour la gestion de sécurité ou pour l'accès aux services mails. 
+
+
+On peut constater le même résultat en tapant la commande `netstat -nltpu` : 
+![Capture d'écran 2025-04-16 112020](https://github.com/user-attachments/assets/e167ef6b-af54-49be-839b-4b5cc705f145)
+![Capture d'écran 2025-04-16 112045](https://github.com/user-attachments/assets/1f155548-c869-477f-9447-2b6b75ee88c7)
+
+- Analysez votre capture Wireshark. 
+Démarrez une capture Wireshark sur votre poste client avant d'envoyer un message depuis un compte de votre domaine, puis de le recevoir.  
+
+
 	- Pour l'envoi, quel est le numéro de port utilisé?  S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?
 	- Même question pour la réception.  
 
