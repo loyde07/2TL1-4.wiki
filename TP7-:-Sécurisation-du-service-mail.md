@@ -309,6 +309,19 @@ Démarrez une capture Wireshark sur votre poste client avant d'envoyer un messag
 	- Pour l'envoi, quel est le numéro de port utilisé?  S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?
 	- Même question pour la réception.  
 
+**Pour l'envoie du mail : **
+![Capture d'écran 2025-04-16 121445](https://github.com/user-attachments/assets/d8721c48-f7eb-476f-87e7-8f2dde491571)
+
+Le numéro de port utilisé est le `465` et il s'agit donc d'un port pour TLS implicite. On observe dans la capture wireshark que Thunderbird démarre la connexion avec un paquet TLS dès le début : `TLSv1.2 Client Hello` ce qui montre  que le c'est implicite (SMTPS). De plus, il n’y a pas de STARTTLS, car le chiffrement commence directement après la connexion TCP.
+
+**Pour la réception du mail : **
+![Capture d'écran 2025-04-16 123850](https://github.com/user-attachments/assets/fe114dfb-77f2-4605-aa2b-96656e1ec94e)
+
+![Capture d'écran 2025-04-16 123915](https://github.com/user-attachments/assets/bf0d2a11-73cf-44d0-8877-e7ff89fc1319)
+
+Le Le numéro de port utilisé est le `993` et il s’agit donc d’un port TLS implicite.
+Aucune commande STARTTLS n’est utilisée, puisque le chiffrement est actif dès le début (on le voit car commence direct part TLSv1.2)
+
 ### Bonus
 Documentez les éventuels bonus mis en place.  
 
