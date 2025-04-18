@@ -362,12 +362,12 @@ Ensuite on redémarre le serveur via la commande `docker-compose restart` pour q
 - Validez son fonctionnement via la réception d'un email valide
 
 **Email valide :**
-
-![Capture d'écran 2025-04-18 221856](https://github.com/user-attachments/assets/901c1971-8067-4426-b9a2-d1ddbe496a5f)
+![Capture d'écran 2025-04-18 222032](https://github.com/user-attachments/assets/374aaff9-3d2d-4ce7-bf5e-9668d837dceb)
 
 Analyse du mail : 
 
-![Capture d'écran 2025-04-18 221927](https://github.com/user-attachments/assets/334e1c8d-7210-4bca-a792-4ac69fcdb558)
+![Uploading Capture d'écran 2025-04-18 222046.png…]()
+
 
 => On peut voir dans l'analyse de ce mail (contrairement à celui ci-dessous), qu'il n'y a pas d'en-tête `x-spam ...` qui s'affiche et cela est tout à fait normal. En effet, l'email envoyé, est un email valide or le SpamAssassin ajoute que des en-têtes si il considère que le mail est suspect, que c'est un spam. De plus, le SpamAssassin rajoute des en-têtes que si le score dépasse `SA TAG` ici configuré à 2.0 (on le voit dans le fichier mailserver.env)
 
