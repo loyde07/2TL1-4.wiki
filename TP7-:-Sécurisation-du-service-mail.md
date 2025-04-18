@@ -361,7 +361,52 @@ Ensuite on redémarre le serveur via la commande `docker-compose restart` pour q
 
 - Validez son fonctionnement via la réception d'un email valide
 
+**Email valide :**
+
+![Capture d'écran 2025-04-18 221856](https://github.com/user-attachments/assets/901c1971-8067-4426-b9a2-d1ddbe496a5f)
+
+Analyse du mail : 
+
+![Capture d'écran 2025-04-18 221927](https://github.com/user-attachments/assets/334e1c8d-7210-4bca-a792-4ac69fcdb558)
+
+=> On peut voir dans l'analyse de ce mail (contrairement à celui ci-dessous), qu'il n'y a pas d'en-tête `x-spam ...` qui s'affiche et cela est tout à fait normal. En effet, l'email envoyé, est un email valide or le SpamAssassin ajoute que des en-têtes si il considère que le mail est suspect, que c'est un spam. De plus, le SpamAssassin rajoute des en-têtes que si le score dépasse `SA TAG` ici configuré à 2.0 (on le voit dans le fichier mailserver.env)
+
+![Capture d'écran 2025-04-18 223026](https://github.com/user-attachments/assets/a95dc4b9-9b23-40bf-8cad-d8879d1f8d87)
+
+
 - Validez son fonctionnement via la réception d'un email suspect
+
+**Email Suspect: **
+
+![Capture d'écran 2025-04-18 221856](https://github.com/user-attachments/assets/434d8c45-a159-480d-94b8-ccb4b813614e)
+
+Analyse du mail: 
+
+![Capture d'écran 2025-04-18 221927](https://github.com/user-attachments/assets/4944a673-d2f4-4197-abee-25c5e72dcb27)
+
+![Capture d'écran 2025-04-18 221947](https://github.com/user-attachments/assets/8cd48779-807a-431e-af00-f19fd5b4e63b)
+
+=> Suite à l'envoie d'un mail suspect, lors de l'analyse de celui-ci, le SpamAssassin affiche les en-têtes.
+
+**Plus en détail:**
+
+* X-Spam-Flag : YES -> ça veut dire que le message a été considéré comme spam selon le seuil défini (SA_KILL) donc ici en occurrence l'email > 2.0 (seuil défini pour "SA_KILL")
+
+* X-Spam-Score: 1000.2 ->  c’est le score total de spam attribué au message par SpamAssassin : plus il est élevé, plus le message est suspect (ici, c’est énorme à cause du GTUBE).
+
+* X-Spam-Level: ***********... -> les étoiles * représentent à quel point le message est un spam (disons le score attribué pour le spam qu'est le message) 
+
+* X-Spam-Status: Yes, score=1000.2 tagged above=2 required=6.31
+
+ ->  Cela indique que :
+
+* le message est spam (Yes),
+
+* il a eu un score de 1000.2,
+
+* il a été tagué car son score dépasse le seuil de SA_TAG=2,
+
+et il a été considéré comme spam car le score dépasse SA_TAG2=6.31.
 
 # 3. Serveur mail secondaire (bonus)
 Si vous avez mis en place un serveur mail secondaire, documentez la configuration choisie.  
