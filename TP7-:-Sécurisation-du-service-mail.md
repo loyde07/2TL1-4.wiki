@@ -362,6 +362,7 @@ Ensuite on redémarre le serveur via la commande `docker-compose restart` pour q
 - Validez son fonctionnement via la réception d'un email valide
 
 **Email valide :**
+
 ![Capture d'écran 2025-04-18 222032](https://github.com/user-attachments/assets/374aaff9-3d2d-4ce7-bf5e-9668d837dceb)
 
 Analyse du mail : 
