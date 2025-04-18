@@ -1,6 +1,7 @@
  # Analyse de sécurité
 
 ## Identification des biens à protéger
+- Hôte VPS (OS + Docker)
 
 - **Mail** avec docker-mailserver
 
