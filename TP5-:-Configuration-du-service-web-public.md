@@ -203,11 +203,11 @@ http {
 
 *NGINX : 
 
-![image](https://github.com/user-attachments/assets/00adff85-fc05-4940-8e55-6ee7a2464c5b)
+![image](https://github.com/user-attachments/assets/f6828d40-5b37-4662-857c-f8847184176e)
 
 *Virtual Host secondaire : 
 
-![image](https://github.com/user-attachments/assets/433e7ed1-a633-4797-a3c2-b810652940c8)
+![image](https://github.com/user-attachments/assets/14ab2ddc-4739-42f4-b1cd-193bb6ab7383)
 
 les captures d’écran montrent que le site web s’affiche correctement. La page d’accueil affiche le titre "Bienvenue chez WoodyToys", ce qui confirme que :
 
@@ -219,7 +219,7 @@ les captures d’écran montrent que le site web s’affiche correctement. La pa
 
 *PHP : 
 
-![image](https://github.com/user-attachments/assets/72790e69-bf95-4d80-a1e9-c5c0928e0f80)
+![image](https://github.com/user-attachments/assets/7d279953-a285-4c09-b4ac-125d560fe41b)
 
 *Mariadb : 
 
@@ -327,5 +327,14 @@ docker compose up -d --build
 
 * --build : force la reconstruction du conteneur PHP à partir du Dockerfile.
 
-**Les différentes étapes de validation ont été réalisées avec succès. Les captures d’écran associées sont disponibles plus haut dans ce document, illustrant le bon fonctionnement de chaque service (NGINX, PHP, MariaDB).**
+*NGINX:
+ 
+![image](https://github.com/user-attachments/assets/00adff85-fc05-4940-8e55-6ee7a2464c5b)
+
+![image](https://github.com/user-attachments/assets/433e7ed1-a633-4797-a3c2-b810652940c8)
+
+
+*PHP : 
+
+![image](https://github.com/user-attachments/assets/72790e69-bf95-4d80-a1e9-c5c0928e0f80)
 
