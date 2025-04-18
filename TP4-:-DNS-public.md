@@ -25,9 +25,9 @@ Dans cette section, nous allons mettre en place un serveur DNS autoritaire en ut
 
 ### 1. Téléchargement et vérification de l'image Docker
 
-Nous allons utiliser l'image officielle de Bind9 disponible sur Docker Hub. Avant de lancer le conteneur, il est recommandé de s'assurer que l'image est bien disponible sur le système.
+Nous allons utiliser l'image officielle de Bind9 disponible sur Docker Hub. Avant de lancer le conteneur
 
-Exécutez la commande suivante pour récupérer la dernière version stable de l'image :
+On effectue la commande suivante pour récupérer l'image :
 
 ```bash
 sudo docker pull ubuntu/bind9
@@ -38,9 +38,6 @@ Une fois l'image téléchargée, vérifiez sa présence en listant les images Do
 ```bash
 sudo docker images
 ```
-
-Vous devriez voir une ligne contenant `ubuntu/bind9`.
-
 - ![image](https://github.com/user-attachments/assets/c17d605a-0f16-45dc-aa68-f0c7fc6eb119)
 
 ---
@@ -78,17 +75,15 @@ Vous devriez voir une ligne indiquant que le conteneur `dns` est en cours d'exé
 
 Maintenant que le serveur DNS est actif, nous allons tester son comportement en effectuant une requête DNS avec la commande `dig`.
 
-Exécutez la commande suivante depuis votre VPS :
-
-```bash
-dig @localhost www.google.com
-````
-
-si dig n'est pas installé sur la machine, vous pouvez effectuer la commande suivante :
+dig n'étant pas insatller sur la machine j'ai du effectuer la commande suivante :
 
 ```bash 
 sudo apt update && sudo apt install -y dnsutils
 ```
+
+```bash
+dig @localhost www.google.com
+````
 
 #### Analyse des résultats obtenus
 
@@ -518,3 +513,37 @@ Elle permet d’activer la vérification des signatures dans les réponses DNS, 
 # Pour aller plus loin (facultatif)
 
 Si vous avez réalisé des bonus, documentez-les ici.  
+
+---
+
+# Utilisation de l'IA:
+
+Pour réaliser cette partie du TP, j’ai fait appel à l’IA ChatGPT comme un véritable assistant technique et un deuxième professeur. Elle m’a accompagné tout au long de la configuration de mon serveur DNS autoritaire, depuis les premières étapes de compréhension de Bind9 jusqu’à la création d’une image Docker personnalisée.
+
+Au départ, je lui ai exposé mes objectifs : déployer Bind9 dans un conteneur Docker, désactiver la récursion pour que le serveur agisse uniquement comme un serveur autoritaire, puis vérifier le bon fonctionnement avec des requêtes `dig`. ChatGPT m’a alors guidé étape par étape, en m’aidant à rédiger les fichiers de configuration nécessaires (`named.conf`, fichier de zone) avec des explications détaillées sur chaque directive, ce qui m’a permis de bien comprendre ce que je faisais et pourquoi je le faisais.
+
+Il m’a aussi aidé à structurer mes commandes Docker, à monter correctement mes fichiers dans le conteneur, et à diagnostiquer des erreurs courantes comme l’oubli de monter les bons volumes ou des erreurs de syntaxe dans les fichiers de zone. J’ai même pu tester mes configurations au fur et à mesure grâce à ses conseils sur les outils de validation (`named-checkconf`, `named-checkzone`), ce qui m’a évité bien des pertes de temps.
+
+## Procédé
+
+### Aide pour les TP et la documentation
+
+Cela consistait en une demande du style : "peut tu m'aider à documenter et réaliser le travail suivant" suivi du point concerné par exemple :
+ 
+![image](https://github.com/user-attachments/assets/a19e13e9-4ca6-477d-b520-9f92872cfd0c)
+
+- cela me permet de lui mettre rapidement en contexte et de le mettre dans meme situation que moi, toujours en restant dans le meme chat avec lui pour qu'il y ait un suivi logique et cohérent et qu'il ait une vision global de ce qui s'est fait et ce qui est supposé à venir.
+
+### Questions et explications 
+
+- Je pouvais etre aussi amené à lui demandé d'expliquer des résultats :
+
+- ![image](https://github.com/user-attachments/assets/eb0b2462-e89f-485b-b4e9-a13c99c3aadb)
+
+- ![image](https://github.com/user-attachments/assets/409e6ded-b222-41ba-8a8b-847c997edd28)
+
+
+
+L’utilisation de l’IA ne s’est donc pas limitée à une simple aide sans fond, elle m’a permis d’avancer avec plus de confiance, de comprendre ce que je mettais en place, et de gagner un temps considérable sur la recherche de solutions. Car oui la raison première de son utilisation est le manque de temps, et l'IA est d'une grande aide dans ces cas là.
+
+
