@@ -377,7 +377,7 @@ Analyse du mail :
 
 - Validez son fonctionnement via la réception d'un email suspect
 
-**Email Suspect: **
+**Email Suspect:**
 
 ![Capture d'écran 2025-04-18 221856](https://github.com/user-attachments/assets/434d8c45-a159-480d-94b8-ccb4b813614e)
 
