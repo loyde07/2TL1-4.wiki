@@ -329,17 +329,82 @@ Documentez les éventuels bonus mis en place.
 
 ### 2.2.1. L'alignement des records MX-PTR-A 
 
-Documentez et commentez le résultat MXToolbox de cette étape.  
+*MX:
+On a ensuite vérifié que le domaine principal l1-4.ephec-ti.be possède un enregistrement MX.
+
+![image](https://github.com/user-attachments/assets/f87598c1-f127-48f4-8a6e-cf46bc04b453)
+
+il existe bien un record MX qui pointe vers mail.l1-4.ephec-ti.be
+
+
+* PTR:
+
+Ensuite, on a fait un test PTR (Reverse Lookup).on a vérifié que l’adresse IP publique de notre VPS (54.36.182.207) renvoie bien vers le nom mail.l1-4.ephec-ti.be.
+
+![image](https://github.com/user-attachments/assets/c5a7a428-f143-4632-8a28-033d86327b12)
+*record A:
+
+on a vérifié l’enregistrement A du domaine mail.l1-4.ephec-ti.be.
+Le domaine mail.l1-4.ephec-ti.be pointe correctement vers l’adresse IP 54.36.182.207.
+
+![image](https://github.com/user-attachments/assets/8d29afee-a12d-49e2-9e7e-3ec0bbf497b8)
+
+Les trois enregistrements MX, A et PTR sont bien alignés. C
 ### 2.2.2. SPF
 
-- Documentez et commentez le résultat MXToolbox de cette étape.  
-- Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.  
+Dans notre fichier de zone DNS, on a ajouté la ligne suivante :
+
+```
+@   IN  TXT  "v=spf1 mx -all"
+```
+
+- On a redémarré le service DNS après modification pour appliquer les changements.
+- Pour vérifier si le SPF est bien publié, on a utilisé MXToolbox > SPF Record Lookup et entré notre domaine l1-4.ephec-ti.be.
+
+![image](https://github.com/user-attachments/assets/65630a6e-1d03-4934-9225-75a6fc0aa10f)
+
+on a envoyé un mail depuis notre domaine (adam@l1-4.ephec-ti.be) vers une adresse externe alh.diallo@students.ephec.be.
+
+### Résultat :
+
+* Le mail a bien été reçu
+
+* Il est toutefois arrivé dans le dossier spam
+
+* ![image](https://github.com/user-attachments/assets/72a7d07a-665a-47bd-bd74-8a16adfd3ed1)
+
+
 
 ### 2.2.3. DKIM
+
+* On génère la paire de clés avec cette commande :
+
+![image](https://github.com/user-attachments/assets/12cd55f5-e09a-4a9d-ba40-175230e30125)
+
+* Une fois la commande exécutée, les clés sont générées et disponibles dans le dossier :
+
+![image](https://github.com/user-attachments/assets/df716fec-7fc1-405f-b094-c51704a6c21f)
+
+### Ajout du record DKIM dans le DNS:
+
+![image](https://github.com/user-attachments/assets/51d894ee-2fcd-4309-b14c-0b6d230a7e8c)
 
 - Documentez brièvement les étapes de mise en place du DKIM. 
 - Validez cette configuration en montrant un en-tête de mail
 - Montrez et commentez le résultat de l'analyse DKIM Validator. 
+
+### 2.2.4. DMARC
+
+
+
+
+
+
+
+
+
+- Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu.  
+- Montrez le score SpamAssassin et commentez-le.  Comment l'optimiser?  
 
 ### 2.2.4. DMARC
 
