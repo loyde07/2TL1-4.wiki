@@ -387,30 +387,70 @@ on a envoyé un mail depuis notre domaine (adam@l1-4.ephec-ti.be) vers une adres
 
 ### Ajout du record DKIM dans le DNS:
 
-![image](https://github.com/user-attachments/assets/51d894ee-2fcd-4309-b14c-0b6d230a7e8c)
+![image](https://github.com/user-attachments/assets/58343224-14fd-4813-9dcc-d4546001a415)
 
-- Documentez brièvement les étapes de mise en place du DKIM. 
-- Validez cette configuration en montrant un en-tête de mail
-- Montrez et commentez le résultat de l'analyse DKIM Validator. 
+- Validation de la signature DKIM dans un en-tête de mail 
+
+![image](https://github.com/user-attachments/assets/8f226e81-0d0e-4f67-a4ab-cbffdcddd902)
+
+
+* dkim=pass: La signature DKIM a été trouvée dans l’en-tête du mail et correctement vérifiée .
+* header.d=l1-4.ephec-ti.be: Le domaine signé par DKIM est bien l1-4.ephec-ti.be. 
+* spf=pass: L’adresse IP du serveur (54.36.182.207) est autorisée à envoyer des mails pour ce domaine.
+
+Récupération de l’adresse de test : 
+Le site https://dkimvalidator.com/ m’a donné l’adresse de test suivante :
+
+```
+Thhf856tnyjBkw@dkimvalidator.com
+```
+
+Nous avons envoyé un email à l’adresse Thhf856tnyjBkw@dkimvalidator.com depuis l’adresse ayoub@l1-4.ephec-ti.be :
+
+![image](https://github.com/user-attachments/assets/aa4686fd-c364-4fb9-9855-a7467e2c0878)
+
+- L’en-tête DKIM présent dans l’analyse contient les éléments suivants :
+
+* DKIM-Signature Présente :  prouve que le message est signé.
+* d= l1-4.ephec-ti.be,le domaine qui a signé le message.
+
+
+
 
 ### 2.2.4. DMARC
 
 
+- Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu. 
+ on a utilisé un générateur de record DMARC . On a ensuite ajouté ce record dans le fichier de zone DNS du domaine l1-4.ephec-ti.be.
+
+```
+_dmarc.l1-4.ephec-ti.be. IN TXT "v=DMARC1; p=none; rua=mailto:admin@l1-4.ephec-ti.be"
+```
+ 
+le résultat MXToolbox obtenu:
+
+![image](https://github.com/user-attachments/assets/166bc8cb-ed6e-459e-b71f-20b6869e42d5)
+
+* DMARC Record Published : mon enregistrement DMARC est bien détecté.
+
+* DMARC Syntax Check : la syntaxe est correcte.
+
+* DMARC External Validation : les serveurs externes peuvent lire mon enregistrement pour envoyer des rapports.
+
+* DMARC Multiple Records : aucun conflit, un seul enregistrement est pris en compte.
 
 
-
-
-
-
-
-- Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu.  
 - Montrez le score SpamAssassin et commentez-le.  Comment l'optimiser?  
 
-### 2.2.4. DMARC
+```
+c9mjm93aj3nbtb@dkimvalidator.com
+```
+![image](https://github.com/user-attachments/assets/57153d36-30bd-4d24-ab1e-cf96a7648cc3)
+
+SpamAssassin Score: 0.446 donc le message n’a PAS été considéré comme spam.
 
 
-- Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu.  
-- Montrez le score SpamAssassin et commentez-le.  Comment l'optimiser?  
+
 
 ## 2.3. Filtrage du spam
 
