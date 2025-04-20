@@ -39,11 +39,10 @@
 |----|----------------------------------------------------|---------------------|-----------------------------------------------|----------------------|------------------------------------------------------------------------------------------------------|
 | 1  | Spoofing DNS / empoisonnement de cache             | Moyenne/Élevée      | Fort : redirection malveillante des services  | Élevé                | Activation DNSSEC, validation des signatures, refus des réponses non signées                        |
 | 2  | Réponses falsifiées/non signées (si DNSSEC défaillant) | Moyenne          | Fort : falsification de données DNS          | Élevé                | Configuration et test rigoureux de DNSSEC, stockage sécurisé des ZSK/KSK                            |
-| 3  | Attaque DDoS sur port 53 (amplification UDP)       | Moyenne à Élevée    | Fort : indisponibilité totale du service DNS | Élevé                | Rate limiting, monitoring actif, pare-feu sur UDP 53, ACLs                                           |
-| 4  | Requêtes récursives mal filtrées                   | Moyenne             | Moyen à Fort : abus pour attaques externes    | Moyen à Élevé        | Désactiver recursion ou la limiter à l’interne, filtrage IP                                          |
+| 3  | Attaque DDoS sur port 53 (amplification UDP)       | Moyenne/Élevée    | Fort : indisponibilité totale du service DNS | Élevé                | Rate limiting, monitoring actif, pare-feu sur UDP 53, ACLs                                           |
+| 4  | Requêtes récursives mal filtrées                   | Moyenne             | Moyen/Fort : abus pour attaques externes    | Moyen à Élevé        | Désactiver recursion ou la limiter à l’interne, filtrage IP                                          |
 | 5  | Transfert de zones non contrôlé                    | Faible              | Moyen : fuite de données internes DNS         | Moyen                | Refuser tout transfert sauf vers des serveurs autorisés, ACLs                                       |
 | 6  | Vulnérabilités logicielles (CVE Bind9)             | Moyenne             | Fort : exploitation à distance                | Élevé                | Mises à jour régulières, scans de vulnérabilités (Trivy, Lynis), veille CVE                         |
-| 7  | Mauvaise configuration manuelle                    | Moyenne             | Moyen à Fort selon l'erreur                   | Moyen à Élevé        | Revue de config mensuelle, documentation à jour, tests réguliers                                    |
 
 
 
