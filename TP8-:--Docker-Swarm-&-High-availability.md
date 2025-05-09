@@ -2,6 +2,23 @@
 
 Documentez brièvement l'image que vous avez conçue et publiée sur le Docker Hub, ainsi que les vérifications effectuées pour valider son fonctionnement. 
 
+![image](https://github.com/user-attachments/assets/15f498cf-59ed-45f2-9dc4-b3e86d0f0650)
+- Création de l'image pour le serveur web 
+
+![image](https://github.com/user-attachments/assets/7ffe758e-12ec-459b-8c83-117fe02efa43)
+- Test du fonctionnement de la page en local avec le vps principal
+
+![image](https://github.com/user-attachments/assets/6dfee82b-6506-42d9-b5c9-7cdb29074ff8)
+- connexion et ajout de l'image builder dans le docker hub
+
+![image](https://github.com/user-attachments/assets/b67e8f66-89ff-4d22-88d1-752a5fbb39cc)
+- publication dans le docker hub du compte créer
+
+![image](https://github.com/user-attachments/assets/3cea1bd0-f671-48db-9a43-a19c57f27fd1)
+![image](https://github.com/user-attachments/assets/09a3dce1-79ce-467d-82e9-f708605c8424)
+
+- pull de l'image docker du hub depuis un autre vps et fonctionnement de celle-ci depuis une autre adresse ip en local (celle de l'autre vps)
+
 # 2. Mise en place de votre Swarm
 
 Documentez ce que vous avez mis en place pour obtenir votre Swarm.  En particulier, faites, pour chaque configuration testée, un schéma qui représente votre service avec les différents noeuds du swarm, leurs rôles respectifs et les containers qu'ils font tourner.  Notez, après chaque manipulation, vos observations et les conclusions que vous en tirez.  
