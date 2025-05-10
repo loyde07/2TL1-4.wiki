@@ -1,6 +1,6 @@
 
 # 1. Bug report
-voire [ici](https://github.com/loyde07/2TL1-4/issues/1)
+voire lien vers l'issue pour la première partie : [ici](https://github.com/loyde07/2TL1-4/issues/1) 
 # 2. Analyse du problème
 
 ## Premier Symptome
