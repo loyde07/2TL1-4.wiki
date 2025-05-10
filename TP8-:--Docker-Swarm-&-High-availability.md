@@ -25,11 +25,35 @@ Documentez ce que vous avez mis en place pour obtenir votre Swarm.  En particuli
 
 ## Réponses aux questions
 
-- Comment changer le type d'un node? 
-- Quelles commandes `docker node` sont disponibles, et lesquelles pourraient vous être utiles ? 
-- Après avoir lancé pour la première fois votre service, sur quels nodes ce service est-il exécuté?  Comment avez-vous obtenu la réponse ?
-- Le service a été lancé sur un port spécifique.  Sur quel(s) VPS ce port est-il ouvert ? 
-- Que se passe-t'il si vous stoppez un node ?  Et si vous aviez 'scalé' votre service à un seul replica et que vous stoppez le node sur lequel il tourne ?
+###  Comment changer le type d'un node? 
+- Il suffit d'utiliser la commande docker node promote/demote nom_du_node
+promote va permettre comme son nom l'indique de promouvoir un node worker -> manager, tandis que demote lui c'est l'inverse il permettra à un node d'etre retrogradé
+
+### Quelles commandes `docker node` sont disponibles, et lesquelles pourraient vous être utiles ?
+ toutes les commandes pourrait m'etre utile çela dépend juste de mon utilisation de ce swarm que je vais vouloir créer et de ce que me demande le tp. Comme decrite par la commande en faisant `docker node` :
+
+```
+Commands:
+  demote      Demote one or more nodes from manager in the swarm
+  inspect     Display detailed information on one or more nodes
+  ls          List nodes in the swarm
+  promote     Promote one or more nodes to manager in the swarm
+  ps          List tasks running on one or more nodes, defaults to current node
+  rm          Remove one or more nodes from the swarm
+  update      Update a node
+```
+
+par exemple:
+-  je pourrais utiliser `demote, promote` pour donner des droits ou en défaire à des nodes.
+- `inspect, ls et ps` pour vérifier des information ou me servir de logs. 
+- `rm et update` pour mettre a jour ou retirer un node par erreur
+
+### Après avoir lancé pour la première fois votre service, sur quels nodes ce service est-il exécuté?  Comment avez-vous obtenu la réponse ?
+
+### Le service a été lancé sur un port spécifique.  Sur quel(s) VPS ce port est-il ouvert ? 
+
+### Que se passe-t'il si vous stoppez un node ?  Et si vous aviez 'scalé' votre service à un seul replica et que vous stoppez le node sur lequel il tourne ?
+
 
 # 3. DNS Round robin
 
