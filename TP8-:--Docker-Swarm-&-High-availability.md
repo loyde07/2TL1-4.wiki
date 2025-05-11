@@ -23,11 +23,29 @@ Documentez brièvement l'image que vous avez conçue et publiée sur le Docker H
 
 Documentez ce que vous avez mis en place pour obtenir votre Swarm.  En particulier, faites, pour chaque configuration testée, un schéma qui représente votre service avec les différents noeuds du swarm, leurs rôles respectifs et les containers qu'ils font tourner.  Notez, après chaque manipulation, vos observations et les conclusions que vous en tirez.  
 
+Pour commencer, j'ai d'abord définit le vps à l'adresse: `54.36.182.207` comme étant notre vps principale, celui qui va etre le leader, où sera initialisé le swarm et donc le manager principal qu'on va renommé `main`
+
+Après avoir initialisé le swarm on récupère le token manager pour les attribué à nos autres vps, on récupère la commande avec `docker swarm join-token manager` et on colle la commande reçu aux autres vps pour les nomé en tant que manager
+
+![image](https://github.com/user-attachments/assets/527c3540-a719-46a0-9faa-b0a44ecf61d2)
+
+
+Pour chaque manger je vais devoir faire en sortent d'autorise le par feu sur les ports 
+2377, 4789 et 7946 pour assureer la commincation pour les differents nodes entre eux:
+
+```
+sudo ufw allow 2377
+sudo ufw allow 7946
+sudo ufw allow 4789
+```
+
+
 ## Réponses aux questions
 
 ###  Comment changer le type d'un node? 
-- Il suffit d'utiliser la commande docker node promote/demote nom_du_node
-promote va permettre comme son nom l'indique de promouvoir un node worker -> manager, tandis que demote lui c'est l'inverse il permettra à un node d'etre retrogradé
+Il suffit d'utiliser la commande `docker node promote/demote nom_du_node`
+- promote va permettre comme son nom l'indique de promouvoir un node (worker -> manager), 
+- tandis que demote lui c'est l'inverse il permettra à un node d'être retrogradé (manager -> worker)
 
 ### Quelles commandes `docker node` sont disponibles, et lesquelles pourraient vous être utiles ?
  toutes les commandes pourrait m'etre utile çela dépend juste de mon utilisation de ce swarm que je vais vouloir créer et de ce que me demande le tp. Comme decrite par la commande en faisant `docker node` :
@@ -50,7 +68,42 @@ par exemple:
 
 ### Après avoir lancé pour la première fois votre service, sur quels nodes ce service est-il exécuté?  Comment avez-vous obtenu la réponse ?
 
+à ce stade, on a deux manager celui du VPS principale `main` et `hassanManager` quand on lance la commande pour créer le service et ses deux réplicas pour le `web`
+```
+docker service create --name web -p 8080:80 --replicas 2 mumu17/swarm:0.1
+```
+
+on peut voir à l'aide  des commandes 
+
+- `docker service ls` qui va simplement listé les service actifs sur le swarm et son nombre de réplicats. Ici notamment on voit que le serveur web est actif, qu'il possède deux réplicats et utilmise l'image créer au point 1.
+
+- `docker service inspect --pretty nom_du_service` est lui très intéressant car il nous permet de voir la configuration du service et très interessant aussi de voir comment réagit le service en cas de panne
+![image](https://github.com/user-attachments/assets/fd75a938-7f98-4335-8a7b-7e6860df18f3)
+
+- `docker service ps nom_service` permet d'avoir une vue d'ensemble du service et de ses réplicats sur les differents nodes, par exemple ici on peut voire que le service web est répartit sur les deux nodes présent dans le swarm, on à ici 3 réplicat les deux premiers web1 et web2 dans hassanManager et web3 dans main.
+ 
+![image](https://github.com/user-attachments/assets/6e60bb1f-c765-4d96-9a71-7b16b4aa3494)
+
+On peut facilement confirmer la présence active de ses services en faisant docker ps directement dans le vps.
+
+- manager main, on y retrouve web3:
+![image](https://github.com/user-attachments/assets/a784fd85-3654-482a-b70b-18e06fb7f89e)
+
+- manger hassanManger on y retrouve web1 et web2:
+![image](https://github.com/user-attachments/assets/f231230b-35b2-4946-812f-c2948cae0999)
+
+
 ### Le service a été lancé sur un port spécifique.  Sur quel(s) VPS ce port est-il ouvert ? 
+
+En inspectant la configuration du service créer on peut voir dans la section Port, que l'extérieur est ouvert au port 8080, que le trafic entrant est redirigé vers le port 80 et surtout que le mode de publication est sur ingress. 
+
+d'après [le site de docker](https://docs.docker.com/engine/swarm/ingress/), ce mode fait en sorte que chaque node dans le swarm accepte les connections venant du port publiés pour tout les services qui sont en cours dans le swarm, même si il n'y a pas de tache en cours dans le node.
+
+pour tout les node qui utilisent un service en mode ingress on doit faire en sorte que les port 7946 et 4789 soient ouvertes
+
+En somme, cela veut dire que le port est publié sur touts les vps du swarm, même ceux qui ne font pas tourner le conteneur du service.
+
+![image](https://github.com/user-attachments/assets/ce18f93c-9af5-45f2-bd39-9cbc77df4823)
 
 ### Que se passe-t'il si vous stoppez un node ?  Et si vous aviez 'scalé' votre service à un seul replica et que vous stoppez le node sur lequel il tourne ?
 
