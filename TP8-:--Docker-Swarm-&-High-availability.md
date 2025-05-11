@@ -107,6 +107,32 @@ En somme, cela veut dire que le port est publié sur touts les vps du swarm, mê
 
 ### Que se passe-t'il si vous stoppez un node ?  Et si vous aviez 'scalé' votre service à un seul replica et que vous stoppez le node sur lequel il tourne ?
 
+1. Redeploiement : 
+
+Quand j'ai stopé le node main, tout les replicas autrefois contenu dans ce node sont allé dans dans hassanManger ,ils ont été redéployés ailleurs dans les autres nodes.
+
+![image](https://github.com/user-attachments/assets/5063855f-516d-4c0d-a7ef-a334a70fa7db)
+- Les trois replicas ont le status running dans hassanManager après avoir éteint main.
+
+![image](https://github.com/user-attachments/assets/ff906693-5fad-40cf-ace7-f6d4210792a0)
+- puis quand je rallume main et que j'éteint hassanManager puis je le réactive. Ils restent dans main et ne se répartissent pas comme avant. à savoir que le service à été initialement créer dans hassanManager.
+
+2. Service indisponible
+
+Maintenant quand je fais passer le nombre de replicas à 1 et que je stop le node qui possède ce service à savoir hassanManger
+
+![image](https://github.com/user-attachments/assets/6e37006a-6794-44f3-84f4-73630f05970f)
+
+Ce qu'il se passe c'est que le service devient indisponible et inexistant pire je ne peut plus utiliser le swarm à proprement parler.
+
+![image](https://github.com/user-attachments/assets/06047ab3-e7fc-43be-a822-4275cbf42a3d)
+
+Ce qu'on voit ici est la conséquence de la `règle de quorum`, le swarm bloque les opération de gestion de swarm quand la majorité est en panne. Ici on à 1/2 node qui sont actif ce qui provoque ses erreurs car il ne peut pas élire de leader 
+
+Il est intéressant ici de lancer la commande docker ps dans le main, ce qu'on voit ici c'est que malgré que le swarm soit gelé le container lui tourne toujours dans main:
+
+![image](https://github.com/user-attachments/assets/95bebd00-0fa3-4e7d-8dca-79bc01e8faa0)
+
 
 # 3. DNS Round robin
 
