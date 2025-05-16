@@ -37,6 +37,8 @@ Date de réalisation : ....................................
 # 3. CDN
 
 - Documentez la mise en oeuvre du CDN dans le service Web
+
+
 - Documentez les mesures de performances obtenues après cette modification. 
 - Analysez les résultats obtenus.  
 # 4. Database
