@@ -32,6 +32,7 @@
 | 7  | Attaques DoS sur les ports ouverts                                                           | Faible      | Moyen                                                        | Faible                | Limitation du nombre de connexions, filtrage IP, utilisation de Fail2Ban                                |
 | 8  | Perte de contrôle en cas d’arrêt du VPS sans sauvegarde                                     | Moyenne     | Fort (perte de services déployés)                            | Élevé                 | Mise en place de sauvegardes régulières (base de données, config, volumes Docker)                       |
 | 9  | Intrusion via services non surveillés ou journaux non consultés                             | Moyenne     | Moyen                                                        | Moyen                 | Activation de la journalisation (`journalctl`, `rsyslog`), surveillance régulière des logs              |
+| 10 | Montage de volumes Docker donnant un accès en écriture à des fichiers sensibles de l’hôte (ex: /etc, /var) | Moyenne | Moyen à Fort : possibilité de modifier des fichiers système, compromettre la machine hôte | Élevé | Monter uniquement les répertoires strictement nécessaires, avec option lecture seule , et éviter tout montage de répertoire système critique | 
 
 ### **Service DNS Bind9**
 
@@ -43,6 +44,180 @@
 | 4  | Requêtes récursives mal filtrées                   | Moyenne             | Moyen/Fort : abus pour attaques externes    | Moyen à Élevé        | Désactiver recursion ou la limiter à l’interne, filtrage IP                                          |
 | 5  | Transfert de zones non contrôlé                    | Faible              | Moyen : fuite de données internes DNS         | Moyen                | Refuser tout transfert sauf vers des serveurs autorisés, ACLs                                       |
 | 6  | Vulnérabilités logicielles (CVE Bind9)             | Moyenne             | Fort : exploitation à distance                | Élevé                | Mises à jour régulières, scans de vulnérabilités (Trivy, Lynis), veille CVE                         |
+| 7  | Exposition publique non nécessaire du service DNS  | Faible | Moyen : exploration ou attaque du service DNS | Faible à Moyen | Restreindre les accès au port 53 aux IP autorisées (iptables, UFW), pas de récursivité publique |
+| 8 | Horloge système non synchronisée, entraînant un décalage temporel affectant la validation des signatures DNSSEC | Faible | Moyen : les signatures DNSSEC peuvent être vues comme expirées ou non valides, empêchant la résolution DNS sécurisée | Moyen | Activer la synchronisation NTP automatique avec `systemd-timesyncd` ou `ntpd`, vérifier régulièrement le bon fonctionnement du service |
+| 9 | Présence d’enregistrements DNS obsolètes ou internes non filtrés (ex. : IP privées, noms de machines de test) | Moyenne | Moyen : fuite d’informations sur l’infrastructure interne, pouvant être utilisées pour une reconnaissance préalable | Moyen à Élevé | Mettre en place un audit régulier des fichiers de zone, supprimer les enregistrements inutiles ou internes, valider les zones avant publication |
+
+## **Web** avec **Nginx**, **PHP**, et **MariaDB**
+
+
+| #  | Menace                                                            | Probabilité | Impact                                      | Estimation du risque |
+|----|-------------------------------------------------------------------|-------------|---------------------------------------------|-----------------------|
+| 1  | Attaque réseau sur les services exposés                          | Élevée      | Compromission du serveur et des données     | Élevé                |
+| 2  | Perte ou interception de données non chiffrées                   | Modérée     | Fuite de données sensibles (utilisateur, DB) | Modéré               |
+| 3  | Failles logicielles (Nginx, PHP, MariaDB, dépendances)           | Modérée     | Exploitation à distance (RCE, fuites, etc.) | Modéré               |
+| 4  | Injection SQL                                                    | Faible      | Accès non autorisé à la base de données     | Faible               |
+| 5  | Configuration ou conception non sécurisée                        | Faible      | Ouverture de failles ou d'accès non prévu   | Faible               |
+
+---
+
+###  Détails des menaces et mesures de sécurité
+
+**1. Attaque réseau sur les services ouverts**
+
+Des attaquants peuvent scanner et cibler directement les ports ouverts du serveur (SSH, HTTP, base de données...). Cela peut mener à une prise de contrôle du serveur ou à un accès non autorisé aux données.
+
+**Mesures de protection :**
+- Changer le port SSH pour éviter les attaques automatiques.
+- N'autoriser que l'accès par **clé SSH** (désactiver les mots de passe).
+- Mettre en place un **pare-feu** pour ne laisser ouverts que les ports nécessaires.
+- Installer **Fail2Ban** pour bloquer les adresses IP suspectes.
+- Utiliser des **réseaux Docker internes** pour PHP et MariaDB afin de ne pas les exposer à Internet.
+- Limiter les droits des utilisateurs (principe du moindre privilège).
+- Activer **HTTPS** avec un certificat Let's Encrypt, renouvelé automatiquement avec **Certbot**.
+- Configurer les **logs** pour suivre les connexions et les comportements anormaux.
+- Utiliser des fichiers `.env` (non publiés) pour stocker les informations sensibles comme les mots de passe ou les clés API.
+
+---
+
+**2. Données non chiffrées interceptées pendant les échanges**
+
+Si les échanges entre le client et le serveur ne sont pas chiffrés, un attaquant peut facilement lire les informations (mots de passe, contenus sensibles).
+
+**Mesures de protection :**
+- Forcer l’usage de **HTTPS** partout sur le site.
+- Utiliser **Certbot** pour gérer automatiquement le renouvellement du certificat SSL.
+- Ne jamais configurer un serveur mail en **open relay**.
+- Si des mails sensibles sont envoyés, les chiffrer avec **PGP**.
+- Ne jamais exposer des fichiers contenant des mots de passe ou des clés dans un dépôt public.
+- Renforcer la configuration du serveur avec des bonnes pratiques de **hardening**.
+
+---
+
+**3. Logiciels non mis à jour**
+
+Des versions obsolètes de PHP, MariaDB ou Nginx peuvent contenir des failles de sécurité connues.
+
+**Mesures de protection :**
+- Mettre à jour **régulièrement** tous les composants (PHP, Nginx, MariaDB, dépendances…).
+- Reconstruire les images Docker quand des mises à jour sont disponibles.
+- Suivre les annonces de sécurité (bulletins, CVE).
+- Toujours utiliser des versions **stables et maintenues**.
+- Configurer les **en-têtes HTTP de sécurité** comme `Content-Security-Policy`, `X-Frame-Options`, etc.
+
+---
+
+** 4. Injections SQL**
+
+Un champ de formulaire mal protégé peut permettre d'injecter du code SQL pour lire ou modifier les données dans la base.
+
+**Mesures de protection :**
+- Toujours **valider** et **filtrer** les données envoyées par les utilisateurs.
+- Utiliser des **requêtes préparées** ou des outils sécurisés comme les ORM.
+- Créer un utilisateur de base de données avec uniquement les permissions nécessaires.
+- Garder MariaDB dans un **réseau privé Docker**, non accessible depuis l’extérieur.
+- Tester l’application avec des outils comme **SQLMap** pour détecter les failles.
+
+---
+
+**5. Paramétrage ou conception mal sécurisée**
+
+Une mauvaise configuration du serveur ou du code peut exposer des ports inutiles, activer des fonctions sensibles ou rendre l’application plus vulnérable.
+
+**Mesures de protection :**
+- Vérifier chaque changement avant de le déployer (audit interne).
+- Limiter les droits des utilisateurs et services à ce qui est strictement nécessaire.
+- Désactiver les fonctions PHP non utilisées dans le fichier `php.ini`.
+- Ne jamais exposer des interfaces comme **phpMyAdmin** sans restriction.
+- Activer les journaux (logs) et surveiller les activités suspectes.
+- Réaliser régulièrement des **tests d’intrusion** pour détecter les failles.
+
+##  **Mail** avec docker-mailserver
 
 
 
+| #  | Menace                                                           | Probabilité | Impact                                       | Estimation du risque |
+|----|------------------------------------------------------------------|-------------|----------------------------------------------|----------------------|
+| 1  | Utilisation du serveur comme relais de spam                     | Élevée      | Blacklistage du domaine, réputation dégradée | Élevé                |
+| 2  | Compromission d'un compte utilisateur                            | Modérée     | Envoi de spam, accès non autorisé            | Modéré               |
+| 3  | Failles logicielles dans les composants du serveur mail         | Modérée     | Exploitation de vulnérabilités connues       | Modéré               |
+| 4  | Perte de données (pannes, erreurs humaines)                     | Faible      | Perte d'e-mails, interruption de service     | Modéré               |
+| 5  | Attaques par déni de service (DoS/DDoS) ciblant les services mail | Faible    | Indisponibilité du service                   | Modéré               |
+
+
+
+
+### Détail des menaces et contre-mesures
+**1. Utilisation du serveur comme relais de spam**
+**Description :** Un serveur mal configuré peut être exploité pour envoyer des e-mails non sollicités, entraînant le blacklistage du domaine et une dégradation de sa réputation.
+
+****Contre-mesures :
+
+* Configurer correctement les enregistrements DNS : SPF, DKIM et DMARC.
+
+* Activer des outils de filtrage tels que SpamAssassin et Rspamd.
+
+* Surveiller régulièrement la file d'attente des e-mails pour détecter toute activité suspecte.
+
+* Limiter le nombre d'e-mails envoyés par heure pour chaque utilisateur.
+
+* Mettre en place des politiques de mot de passe robustes et des mécanismes de verrouillage après plusieurs tentatives échouées.
+
+**2. Compromission d'un compte utilisateur**
+**Description :** Des identifiants faibles ou divulgués peuvent permettre à des attaquants d'accéder au serveur et d'envoyer des e-mails frauduleux.
+
+**Contre-mesures :**
+
+* Imposer des mots de passe complexes et des changements réguliers.
+
+* Activer l'authentification à deux facteurs (2FA) si possible.
+
+* Utiliser Fail2Ban pour bloquer les adresses IP après plusieurs tentatives de connexion échouées.
+
+* Former les utilisateurs à reconnaître les tentatives de phishing et à ne pas partager leurs identifiants.
+
+**3. Failles logicielles dans les composants du serveur mail**
+**Description :** Des vulnérabilités dans des logiciels tels que Postfix, Dovecot ou ClamAV peuvent être exploitées si les mises à jour ne sont pas appliquées.
+
+**Contre-mesures :**
+
+* Mettre à jour régulièrement tous les composants du serveur mail.
+
+* Utiliser des images Docker officielles et maintenues à jour.
+
+* Surveiller les bulletins de sécurité pour être informé des nouvelles vulnérabilités.
+
+* Limiter les privilèges des processus pour réduire l'impact potentiel d'une exploitation.
+
+4. Perte de données (pannes, erreurs humaines)
+**Description :** Des défaillances matérielles ou des erreurs de manipulation peuvent entraîner la perte d'e-mails importants.
+
+**Contre-mesures :**
+
+* Mettre en place des sauvegardes régulières des données et des configurations.
+
+* Tester périodiquement la restauration des sauvegardes pour s'assurer de leur fiabilité.
+
+* Utiliser des systèmes de fichiers résilients et surveiller l'état du matériel.
+
+* Documenter les procédures de maintenance et former le personnel pour éviter les erreurs.
+
+**5. Attaques par déni de service (DoS/DDoS) ciblant les services mail**
+**Description :** Des attaques visant à saturer les ressources du serveur peuvent rendre le service de messagerie indisponible.
+
+**Contre-mesures :**
+
+* Mettre en place des pare-feux pour filtrer le trafic indésirable.
+
+* Utiliser des services de protection contre les DDoS proposés par des fournisseurs tiers.
+
+* Limiter le nombre de connexions simultanées et surveiller l'utilisation des ressources.
+
+* Configurer des alertes pour détecter rapidement les anomalies de trafic.
+
+```
+Les sources ( **Web (Nginx, PHP, MariaDB)** et **Mail (Docker Mailserver)** )
+   -https://www.reddit.com
+  - Reformulation assistée :  
+  Utilisation d’un outil d’intelligence artificielle pour structurer, clarifier et améliorer la rédaction *(Web & Mail)*
+```
