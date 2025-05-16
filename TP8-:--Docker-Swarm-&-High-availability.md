@@ -136,13 +136,30 @@ Il est intéressant ici de lancer la commande docker ps dans le main, ce qu'on v
 
 # 3. DNS Round robin
 
+Nous avons mis en place le DNS en round-robin en ajoutant les trois adresses IP de nos VPS dans le fichier de zone de BIND9, toutes associées au même nom de domaine l1-4.ephec-ti.be .
+
+![image](https://github.com/user-attachments/assets/d0f37e37-a55c-467c-bda6-39d1993f2e15)
+
+Pour valider le fonctionnement du round-robin, on commence par exécuter la commande dig afin de vérifier que les trois adresses IP sont bien renvoyées.
+
+![image](https://github.com/user-attachments/assets/94ba65d7-6c0e-46f9-9045-90103d9b809b)
+
 Documentez la mise en oeuvre du Round Robin DNS, et montrez qu'il fonctionne en documentant les commandes ou manipulations de validation.   
 
 # 4. Pour aller plus loin
 
 Documentez vos recherches, manipulations et conclusions sur les trois points d'approfondissement proposés si vous les avez réalisés.  
 ## 4.1. Sécurité
+J'ai créé un service Docker Swarm nommé secure-nginx avec 3 réplicas, connectés à un réseau overlay chiffré.
 
+![image](https://github.com/user-attachments/assets/e9696c5e-327c-4e30-a707-8f0d9856f227)
+
+![image](https://github.com/user-attachments/assets/505bd8ef-ede7-40db-a1dd-72cd92aa88c5)
+on voit que les 3 réplicas ont été déployés automatiquement par Docker Swarm.Cela montre que Docker répartit les tâches selon les ressources disponibles.:
+
+* 2 conteneurs sont sur le nœud hassanManager
+
+* 1 conteneur est sur le nœud main
 ## 4.2. Configuration (et secrets)
 
 ## 4.3 Woodytoys
