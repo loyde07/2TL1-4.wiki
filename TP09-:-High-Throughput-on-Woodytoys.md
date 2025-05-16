@@ -67,9 +67,6 @@ L'amélioration serait probablement plus significative sur des requêtes plus lo
 
 ![image](https://github.com/user-attachments/assets/74420b1f-71ab-49fc-b02b-cead8b3dd489)
 
-- Documentez la mise en place du service Redis
-- Documentez les mesures de performances obtenues après cette modification. 
-- Analysez ces mesures : Est-ce que cette cache améliore les performances ? de combien ?
 
 # 3. CDN
 
