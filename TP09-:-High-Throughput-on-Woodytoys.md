@@ -30,7 +30,9 @@ Date de réalisation : ....................................
 
 # 2. Mise en place d'une cache
 L’ajout de Redis à notre stack se fait en configurant un service spécifique dans docker-compose.yaml :
+
 ![image](https://github.com/user-attachments/assets/63f44c1f-2049-4096-80b5-c18552cae034)
+
 Cela permet d’initialiser un cache Redis partagé entre les trois VPS , afin d’optimiser l’accès aux données les requêtes fréquentes.On  commencé par créer le dossier flask-app à l’intérieur du répertoire /home/user/services/nginx/. Ce dossier contient les fichiers principaux de notre application Flask.
 * main.py : le fichier principal contenant notre logique Flask, incluant la connexion à Redis.
 * requirements.txt : liste des dépendances Python nécessaires(flask ,redis), une connexion est initialisée dans le fichier main.py avec : 
@@ -57,6 +59,14 @@ une fois les données récupéreés, elles sont stockées dans le cache sous la 
     cache.setex("products", 60, json.dumps(result))
 
 ```
+Nous avons utilisé la commande ```time wget https://www.l1-4.ephec-ti.be/api/products``` pour mesurer le temps de réponsse de l’API. Les deux exécutions successives ont affiché un temps similaire, d’environ 0.128 secondes, que ce soit avant ou après la mise en cache via Redis.
+
+Cette absence de différence notable peut être expliquer par le fait que l’endpoint /api/products retourne l'intégralité de la table, sans tri ni filtrage spécifique. Dans ce cas, même sans cache, la requête SQL est assez rapide, et l'impact de Redis est donc moins visible.
+
+L'amélioration serait probablement plus significative sur des requêtes plus lourdes ou dynamiques, impliquant des filtres, jointures, ou un traitement conditionnel côté backend.(cette partie à refaire avec un filtrage  ) 
+
+![image](https://github.com/user-attachments/assets/74420b1f-71ab-49fc-b02b-cead8b3dd489)
+
 - Documentez la mise en place du service Redis
 - Documentez les mesures de performances obtenues après cette modification. 
 - Analysez ces mesures : Est-ce que cette cache améliore les performances ? de combien ?
