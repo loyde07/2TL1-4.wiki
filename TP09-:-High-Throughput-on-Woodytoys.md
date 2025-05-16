@@ -29,7 +29,34 @@ Date de réalisation : ....................................
 
 
 # 2. Mise en place d'une cache
+L’ajout de Redis à notre stack se fait en configurant un service spécifique dans docker-compose.yaml :
+![image](https://github.com/user-attachments/assets/63f44c1f-2049-4096-80b5-c18552cae034)
+Cela permet d’initialiser un cache Redis partagé entre les trois VPS , afin d’optimiser l’accès aux données les requêtes fréquentes.On  commencé par créer le dossier flask-app à l’intérieur du répertoire /home/user/services/nginx/. Ce dossier contient les fichiers principaux de notre application Flask.
+* main.py : le fichier principal contenant notre logique Flask, incluant la connexion à Redis.
+* requirements.txt : liste des dépendances Python nécessaires(flask ,redis), une connexion est initialisée dans le fichier main.py avec : 
+```
+cache = redis.Redis(host='redis', port=6379, db=0)
 
+```
+* Dockerfile.
+
+lors d'une requête , on commencera dd'abord par vérifier si "products" se trouve en cache, flask renvoie cette valeur immédiatement ce qui permet une réponse rapide sans interroger la base de données  : 
+```
+    cached_data = cache.get("products")
+
+```
+Sinon ,une requête plus lourde est effectuée en interrogeant directement la base de données.
+```
+if cached_data:
+        print("✔️ Données servies depuis Redis")
+        return jsonify(json.loads(cached_data))
+```
+
+une fois les données récupéreés, elles sont stockées dans le cache sous la clé "products" pour durée de 60 secondes afin d'optimiser les requêtes suivantes.
+```
+    cache.setex("products", 60, json.dumps(result))
+
+```
 - Documentez la mise en place du service Redis
 - Documentez les mesures de performances obtenues après cette modification. 
 - Analysez ces mesures : Est-ce que cette cache améliore les performances ? de combien ?
