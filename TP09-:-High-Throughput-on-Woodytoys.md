@@ -66,7 +66,10 @@ Cette absence de différence notable peut être expliquer par le fait que l’en
 L'amélioration serait probablement plus significative sur des requêtes plus lourdes ou dynamiques, impliquant des filtres, jointures, ou un traitement conditionnel côté backend.(cette partie à refaire avec un filtrage  ) 
 
 ![image](https://github.com/user-attachments/assets/74420b1f-71ab-49fc-b02b-cead8b3dd489)
+----------------------------------------------
+J'ai réalisé un deuxième test avec une requête plus lourde (filtrage et tri), mais la différence de temps entre la première exécution (avec MySQL) et la seconde (avec Redis) reste légère. Cela peut s’expliquer par le fait que la base de données ne contient que quelques lignes, ce qui rend l’exécution rapide même sans cache.
 
+![image](https://github.com/user-attachments/assets/279efcd9-5d6c-4a79-af92-42f9ed6952ba)
 
 # 3. CDN
 
