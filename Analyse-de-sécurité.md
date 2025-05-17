@@ -14,8 +14,51 @@
 - Certificats **TLS** en place
 ## Schéma réseau  
 
-![image](https://github.com/user-attachments/assets/2c3b5f35-89b3-46d6-ac9b-d6830e1d6aa9)
+Le shéma réalisé illustre l'architecture réseau et les service mit en place des tps 3 à 7 (VPS, DNS, WEB, et MAIL) déployé sur le vps avec l'ip `54.36.182.207`. Les services sont conteneurisé et disposent chacun d'un sous réseau dédié.
 
+![Shéma Reseau drawio (2)](https://github.com/user-attachments/assets/45627a17-0411-475a-a437-265769e383e8)
+
+### Reseau utilisés 
+
+- bind9_default (vert) : 172.21.0.0/16 – utilisé uniquement par le conteneur DNS.
+- mailserver_default (bleu) : 172.19.0.0/16 – utilisé par le serveur mail.
+- nginx_dmz_net (orange) : 172.20.0.0/16 – utilisé pour les services Web (NGINX, PHP, MariaDB).
+- bridge (Docker par défaut) : 172.17.0.0/16 – il est là, c'est le réseau par defaut donné au service qui n'en n'ont pas
+- host (public) : l'adresse IP publique du VPS, utilisée pour exposer les services externes via le firewall.
+
+### Flux Réseau
+
+#### Flux Réseau externe (internet vers les services)
+Les grosses flèches (vert/bleu/orange) représentent les flux provenant de l'internet vers les services exposés sur le vps.
+
+- Web (NGINX) : les ports TCP 80 (HTTP) et 443 (HTTPS) sont exposés publiquement via 54.36.182.207, redirigeant vers le conteneur NGINX (172.20.0.8) en DMZ.
+
+- Mail (Postfix/Dovecot) : les ports 25, 465, 587 (SMTP), et 143, 993 (IMAP) sont redirigés vers le conteneur mailserver (172.19.0.2).
+
+- DNS (bind9) : le port 53 en TCP et UDP est publié, redirigeant vers le conteneur bind9 (172.21.0.2).
+ 
+#### Flux Réseau interne (entre conteneur)
+
+Les flèches noires représentent les flux autorisés entre conteneurs dans les différents sous-réseaux :
+
+- Le conteneur NGINX communique avec PHP sur le port 9000.
+
+- PHP interagit avec la base de données MariaDB via le port 3306.
+
+- Le serveur mailserver peut effectuer des requêtes DNS vers bind9 sur le port 53.
+
+- NGINX ou mailserver peuvent également interroger le DNS local (bind9) selon les besoins (ex. SPF, DKIM, etc.).
+
+
+### Firewall
+Le firewall à l'entrée du VPS filtre les connexion entrante, et n'autorise que les ports nécessaires:
+- Ports Web : 80, 443
+
+- Ports Mail : 25, 465, 587, 993, 143
+
+- Port DNS : 53 (TCP/UDP)
+
+Toute tentative de connexion sur d'autres ports est rejetée
 ## Tableau des risques :
 
 
