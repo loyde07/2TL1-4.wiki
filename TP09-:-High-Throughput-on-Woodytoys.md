@@ -14,6 +14,7 @@ Pour ce fait, l'image doit être construite puis, comme dit précédemment, elle
 <img src="../img/woody_base.png" width="700" />
 <figcaption><small>Stack Woodytoys</small></figcaption>
 
+
 On a 5 élément importants: 
 
 * l'utilisateur (donc le client web),
@@ -22,8 +23,7 @@ On a 5 élément importants:
 * l'API (flask) et, 
 * la DB (mySql)
 
-Explication du schéma : 
------------------------
+**Explication du schéma : **
 
 * **Utilisateur (client web) → Reverse Proxy :** Le client web va envoyer des requêtes http via son navigateur vers le reverse proxy (qui est donc l'intermédiaire entre le client et les services internes) 
 * **Reverse Proxy -> Front ou API (selon le ce qui est demandé) :**
