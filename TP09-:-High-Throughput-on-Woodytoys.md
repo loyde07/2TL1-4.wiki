@@ -79,13 +79,35 @@ Donc la commande permet de voir le temps que mon serveur répond à une téléch
 
 
 - Documentez votre campagne de mesure
+Pour évaluer les perfromances on utliser donc la commande : 
+```
+time wget -r <url>
+```
+Et en utilisant la commande, afin d'obtenir à des résultats plus concrets, on a modifier le nombre de réplicas dans le fichier `docker-compose.yml`  en passant de 1 réplica (nombre par défaut) à 2 réplicas pour les services api, db; front et reverse-proxy. 
+![Capture d'écran 2025-05-18 221938](https://github.com/user-attachments/assets/fa892ccc-8ab1-4a13-88b8-e4c1b5b75b95)
+L'objectif est de voir si cette augmentation améliore les performances (ex: temps de réponse plus rapide) 
+(voir la réponse à la question ci-dessous) 
 
+**Questions**: 
 
+==> 1. Est-ce que l'augmentation du nombre de réplicas résout les problèmes ? Répondez en comparant les premiers chiffres de performance observés avec des mesures effectuées après la modification.  Pour chacune des trois limitations, commentez les éventuelles améliorations en étant critiques (les limitations artificielles ne sont peut-être pas représentatives de la réalité). 
 
-#### Questions 
->1. Est-ce que l'augmentation du nombre de replicas résout les problèmes ? Répondez en comparant les premiers chiffres de performance observés avec des mesures effectuées après la modification.  Pour chacune des trois limitations, commentez les éventuelles améliorations en étant critiques (les limitations artificielles ne sont peut-être pas représentatives de la réalité). 
->2. Est-ce qu'il y des choses que vous pouvez mettre en place au niveau de Docker Swarm (outre les réplicas) pour améliorer les performances ? (Hints: `healthchecks`(pour l'api) et `placement constraint` (pour la database))
+Performances avant changement de nombre de réplicas :  
+![Capture d'écran 2025-05-18 222220](https://github.com/user-attachments/assets/7c4cabf4-c3f1-456e-981c-15b1a4c3a9d6)
 
+ => On constate que la page s’est bien chargée, mais avec un temps de réponse modéré
+
+Performances après changement de nombre de réplicas : 
+![Capture d'écran 2025-05-18 224014](https://github.com/user-attachments/assets/4abf42b7-1a05-4c7f-a2e7-20165ec67821)
+
+=> On remarque une hausse après l'augmentation des réplica, il un gain de temps de réponse. Dans ce cas, on voit que ça a permit une améliorations des performances. 
+
+>2. Est-ce qu'il y des choses que vous pouvez mettre en place au niveau de Docker Swarm (outre les réplicas) pour améliorer les performances ? (Hints: `healthchecks`(pour l'api) et `placement constraint` (pour la database)
+
+Oui, par exemple le healthcheck et le placement constraint que l'on peut ajouter dans le docker-compose.yml.
+
+* Le healthcheck (pour API) : permet de vérifier souvent si le service est fonctionnel parce que par exemple, elle permet de voir si l'API répond bien aux requêtes et donc ca permet de voir rapidement si ile service est lent ou bien en panne 
+* Le placement constraints (pour la DB): on le met pour s’assurer que la base de données ne tourne que sur le nœud manager du cluster Swarm. Car comme le nœud manager et le plus stable et sécurisée si il y  a de nouveau un déploiement cela permettra que la base de donnée soit déplacer ce qui permet de protéger les données.
 
 # 2. Mise en place d'une cache
 L’ajout de Redis à notre stack se fait en configurant un service spécifique dans docker-compose.yaml :
