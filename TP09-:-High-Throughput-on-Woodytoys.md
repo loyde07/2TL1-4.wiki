@@ -100,7 +100,7 @@ Performances avant changement de nombre de réplicas :
 Performances après changement de nombre de réplicas : 
 ![Capture d'écran 2025-05-18 224014](https://github.com/user-attachments/assets/4abf42b7-1a05-4c7f-a2e7-20165ec67821)
 
-=> On remarque une hausse après l'augmentation des réplica, il un gain de temps de réponse. Dans ce cas, on voit que ça a permit une améliorations des performances. 
+=> On remarque une hausse après l'augmentation des réplica, il y a  un gain de temps de réponse. Dans ce cas, on voit que ça a permit une améliorations des performances. 
 
 >2. Est-ce qu'il y des choses que vous pouvez mettre en place au niveau de Docker Swarm (outre les réplicas) pour améliorer les performances ? (Hints: `healthchecks`(pour l'api) et `placement constraint` (pour la database)
 
@@ -131,7 +131,7 @@ lors d'une requête , on commencera dd'abord par vérifier si "products" se trou
 Sinon ,une requête plus lourde est effectuée en interrogeant directement la base de données.
 ```
 if cached_data:
-        print("✔️ Données servies depuis Redis")
+        print("Données servies depuis Redis")
         return jsonify(json.loads(cached_data))
 ```
 
