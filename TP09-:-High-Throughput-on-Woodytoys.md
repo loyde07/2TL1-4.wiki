@@ -31,14 +31,55 @@ On a 5 élément importants:
 *  ==>  **Reverse Proxy -> API :** Le reverse Proxy redirige les requêtes du client destiné à l'API vers l'API qui lui traite la demande. 
 * **API -> DB :** L'API interroge la base de donnée afin de prendre, récupérer les données que celui-ci lui renvoie. 
  
-Et donc le chemin inverse se fait : **la DB** lui donc renvoie les données à **l'API** que lui va récupérer et transmettre au** Reverse Proxy** et le Reverse Proxy le renvoie **au client web **, que par la suite du coup le navigateur (**via le front**) va afficher ces données à l'utilisateur dans son interface. 
+Et donc le chemin inverse se fait : **la DB** lui donc renvoie les données à **l'API** que lui va récupérer et transmettre au **Reverse Proxy** et le Reverse Proxy le renvoie **au client web**, que par la suite du coup le navigateur **(via le front)** va afficher ces données à l'utilisateur dans son interface. 
 
 
 ## Déploiement sur Swarm
 
 - Documentez l'adaptation du service afin de le faire tourner sur Swarm. 
+
+Les images Docker ont été construite et ensuite mise sur Docker hub via un dossier script `build_push.sh`. 
+Le script : 
+
+![Capture d'écran 2025-05-18 212107](https://github.com/user-attachments/assets/e1d826c3-9ae1-4c5a-92e2-7e7767e636e8)
+
+Ensuite, le fichier `docker-compose.yml` a été modifié, vus que Docker Swarm ne gère pas la directive build on a remplacer celui-ci par l'image qui ajoutée sera sur Docker Hub
+
+![Capture d'écran 2025-05-18 213606](https://github.com/user-attachments/assets/5b3c3f71-c129-4e5b-a7e3-7ba3bfeed7f0)
+
+Ensuite, on déploie swarm via la commande : 
+
+```
+docker stack deploy -c docker-compose.yml woodytoys
+```
+![Capture d'écran 2025-05-18 213550](https://github.com/user-attachments/assets/7fca2f17-8799-44b7-b326-ffb95eddb987)
+
+Et on vérifie les services qui tournent via la commande: 
+
+```
+docker stack services woodytoys
+```
+![Capture d'écran 2025-05-18 213704](https://github.com/user-attachments/assets/734d37be-8b27-47c1-8115-c4b70f7a1b9b)
+=> Tout les services tournent.
+(les réplicas est à 1 car c'est le nombre par défaut)
+
 - Documentez vos observation et analyses des limitations, en détaillant les performances chiffrées observées. 
+
+On vérifie les limitations via à la commande : 
+```
+time wget -r http://<IP_de_ton_VPS>/
+```
+Donc la commande permet de voir le temps que mon serveur répond à une téléchargement le contenu de mon site. 
+
+![Capture d'écran 2025-05-18 222220](https://github.com/user-attachments/assets/e1731f4c-a341-45b0-878f-0e4feb032830)
+
+* real : correspond au temp total 
+* user: utilisateur CPU 
+* sys : CPU système
+
+
 - Documentez votre campagne de mesure
+
 
 
 #### Questions 
