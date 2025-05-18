@@ -1,14 +1,14 @@
 # TP9 :  High Throughput on Woodytoys
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
-
-
 # 1. Un nouveau service Web pour WoodyToys avec Docker Stack
 
 ## Découverte du service Web 
 
 - Expliquez sur votre Wiki pourquoi l'utilisation de la directive `build`ne convient pas dans le contexte Docker Swarm. 
+
+La directive `build` sert à quoi ? Elle sert à construire une image Docker en local à partir de Dockerfile. Sauf que, docker swarm fonctionne différemment vus qu'il s'agit d'un système de déploiement réparti sur plusieurs machines et donc lors du déploiement les hôtes du Swarm(on appelle aussi  nœuds) n'ont pas accès au code local ni au Dockerfile de chaque machine. Du coup, les images docker doivent être construite et accessible sur un registre (comme Docker Hub), ce qui permettra à chaque nœuds de télécharger directement l'image. 
+Pour ce fait, l'image doit être construite puis, comme dit précédemment, elle doit être publiée dans un registre et donc dans le ficher docker-compose.yml êtree remplacer par "image:" dans la section "build:" 
+
 - Documentez sur votre Wiki les flux de données présents, en vous basant sur un schéma commenté.  
 
 <img src="../img/woody_base.png" width="700" />
