@@ -1,17 +1,35 @@
  # Analyse de sécurité
 
 ## Identification des biens à protéger
-- Hôte VPS (OS + Docker)
 
-- **Mail** avec docker-mailserver
+### Biens matériels **Hôte VPS (OS + Docker)**
+- Le vps (54.36.182.207)
+- Le système d'exploitation Linux avec l'accès SSH(authentification par clé privé) 
 
-- **DNS** avec Bind9
+### Conteneurs Docker
+- **Mail** avec docker-mailserver, le serveur de messagerie
+- **DNS** avec Bind9, serveur DNS
+- **Web** avec
+  - **Nginx**, serveur http(s)
+  - **PHP**, application du serveur
+  - **MariaDB**, base de donnée
 
-- **Web** avec **Nginx**, **PHP**, et **MariaDB**
+### les services exposés
+- serveur **DNS**
+  Permet de résoudre des noms pour `l1-4.ephec-ti.be` et ses sous domaine et la publication des zones publique 
+  dns
+- serveur **mail**
+  pour l'envoie et la réception de mail et gère les boites mail utilisateur
 
-- Domaines : **l1-4.ephec-ti.be** (principal) et **mail.l1-4.ephec-ti.be**
+- serveru web (nginx,php,mariadb)
+  accès aux pages via http(s), traite les données coté serveur avec php et stocke les données grace à mariaDB
 
+### Biens immatériels
+- nom de domaine pricipale: **l1-4.ephec-ti.be** 
+- sous domaines :  **www.l1-4.ephec-ti.be** et **mail.l1-4.ephec-ti.be**
 - Certificats **TLS** en place
+- réputation et l'image:  on sera alors considéré comme de mauvais élèves ne sachant pas sécuriser notre vps et seulement bon à se faire hacker :(
+
 ## Schéma réseau  
 
 Le shéma réalisé illustre l'architecture réseau et les service mit en place des tps 3 à 7 (VPS, DNS, WEB, et MAIL) déployé sur le vps avec l'ip `54.36.182.207`. Les services sont conteneurisé et disposent chacun d'un sous réseau dédié.
