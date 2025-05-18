@@ -14,6 +14,24 @@ Pour ce fait, l'image doit être construite puis, comme dit précédemment, elle
 <img src="../img/woody_base.png" width="700" />
 <figcaption><small>Stack Woodytoys</small></figcaption>
 
+On a 5 élément importants: 
+
+* l'utilisateur (donc le client web),
+* Le reverse Proxy (nginx),
+* le front (html/css/js),
+* l'API (flask) et, 
+* la DB (mySql)
+
+Explication du schéma : 
+-----------------------
+
+* **Utilisateur (client web) → Reverse Proxy :** Le client web va envoyer des requêtes http via son navigateur vers le reverse proxy (qui est donc l'intermédiaire entre le client et les services internes) 
+* **Reverse Proxy -> Front ou API (selon le ce qui est demandé) :**
+*  ==> **Reverse Proxy -> Front :** Le reverse Proxy redirige les requêtes du client destiné au front vers le front qui lui va lui servir le html/css et js de l'interface de l'utilisateur. 
+*  ==>  **Reverse Proxy -> API :** Le reverse Proxy redirige les requêtes du client destiné à l'API vers l'API qui lui traite la demande. 
+* **API -> DB :** L'API interroge la base de donnée afin de prendre, récupérer les données que celui-ci lui renvoie. 
+ 
+Et donc le chemin inverse se fait : **la DB** lui donc renvoie les données à **l'API** que lui va récupérer et transmettre au** Reverse Proxy** et le Reverse Proxy le renvoie **au client web **, que par la suite du coup le navigateur (**via le front**) va afficher ces données à l'utilisateur dans son interface. 
 
 
 ## Déploiement sur Swarm
