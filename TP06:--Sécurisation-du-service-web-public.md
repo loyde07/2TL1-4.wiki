@@ -5,15 +5,15 @@ Nous allons sécuriser les serveurs impliqués dans notre service web en appliqu
 
 - Sécurisation du vps :
 
-Pour garantir que le serveur est à jour, nous effectuons une mise à jour complète avec la commande suivante :
+Pour garantir que le serveur est à jour, nous effectuons une mise à jour complète du système avec la commande suivante :
 
 ```
 sudo apt update && sudo apt upgrade -y
 ```
 Désactivation des services inutiles : 
 
-Tout d'abord, on va identifier les services actifs; 
-Pour afficher les services en cours d'exécution, on utilise la commande :
+Tout d'abord, on va identifier les services actifs. 
+Pour afficher les services en cours d'exécution afin d'identifier ceux qui ne sont pas nécessaire, on utilise la commande :
 
 ```
 systemctl list-units --type=service --state=running
@@ -25,10 +25,12 @@ Si un service est jugé inutile, on peut l’arrêter avec la commande :
 ```
 sudo systemctl stop <nom_du_service>
 ```
+Ca évite de laisser le service actifs qui pourrait être une faille de sécurité
 
 - Vérification des ports ouverts
 
 Seuls les ports strictement nécessaires doivent être ouverts. Nous pouvons lister les ports actuellement en écoute avec : 
+
 ```
 netstat -nltpu
 ```
@@ -39,11 +41,11 @@ sudo ufw deny <numéro du port>/tcp
 ```
 - Installation et configuration des outils de protection
 
-Pour renforcer la sécurité, nous utilisons :
+Pour renforcer la sécurité, nous utilisons deux protections supplémentaires :
 
 firewalls : pour bloquer les connexions non autorisées.
 
-Fail2Ban pour protéger contre les attaques par force brute.
+Fail2Ban pour protéger contre les attaques par force brute donc bloque et détecte les tentatives de connexion non autorisée 
 
 Activation de firewalls : 
 ```
@@ -79,12 +81,13 @@ sudo fail2ban-client status sshd
 
 - Sécurisation de Docker
 
-Mise à jour de Docker
+Mise à jour de Docker :
+
 C'est important d'utiliser une version récente de Docker pour bénéficier des derniers correctifs de sécurité.
 
 Vérification de la version installée
 ```
-docker -v
+docker -v 
 ```
 Si une mise à jour de docker est nécessaire on va utiliser cette commande : 
 ```
@@ -92,13 +95,14 @@ sudo apt install docker-ce docker-ce-cli containerd.io
 ```
 - Sécurisation des images Docker
 
-Les images utilisées doivent être maintenues à jour et être vérifiées pour éviter d'utiliser des versions vulnérables.
+Les images utilisées doivent être maintenues à jour et être vérifiées pour éviter d'utiliser des versions vulnérables du coup on va les lister pour justement le vérifier.
 
 Vérification des images disponibles sur le VPS
+
 ```
 docker images
 ```
-Vérification des ports exposés par les conteneurs
+Vérification des ports exposés par les conteneurs en cours d'exécution via cette commande : 
 ```
 docker ps --format "table {{.ID}}\t{{.Image}}\t{{.Ports}}"
 ```
@@ -112,6 +116,8 @@ Nous allons créer deux réseaux Docker dans le fichier docker-compose.yml :
 dmz_net → Contiendra Nginx
 
 db_net → Contiendra PHP et la DB
+
+Cela permet de s'assurer que nginx n'a pas accès direct à la base de données.
 
 ### Explication des modifications :
 
@@ -153,6 +159,14 @@ sudo docker exec -it nginx_nginx_1 ping nginx_mariadb_1
 
 ![Capture d'écran 2025-04-04 010816](https://github.com/user-attachments/assets/692d7e3a-67d8-4544-a9f9-288f4c0f96fa)
 
+Résultat des test de connectivité : 
+
+* nginx peut communiquer avec php
+
+* php peut communiquer avec mariadb
+
+* nginx ne peut pas communiquer directement avec mariadb
+
 
 ## 3.2. Configuration d'un utilisateur non privilégié
 
@@ -161,6 +175,7 @@ sudo docker exec -it nginx_nginx_1 ping nginx_mariadb_1
 CREATE USER 'wt-user'@'nginx_php_1' IDENTIFIED BY 'wt-pwd';
 GRANT SELECT ON `woodytoys`.* TO 'wt-user'@'nginx_php_1';
  ``` 
+=> Ca limite aussi l'utilisateur qu'à des requêtes de lecture uniquement
 
 - Vérification de la création de l'utilisateur : 
  ```
@@ -190,7 +205,7 @@ sudo docker-compose down
 sudo docker-compose up -d
 ```
 
-On vérifie que la DB s'affiche bien et on voit que l'on peut seulement faire des select car on ne peut pas de "insert into" ou de "delete from" 
+On vérifie que la DB s'affiche bien et on voit que l'on peut seulement faire des select car on ne peut pas de "insert into" ou de "delete from" donc la DB n'est que accessible en lecture seule 
 ![Capture d'écran 2025-04-04 193354](https://github.com/user-attachments/assets/2e239b22-2be8-4a32-9a9f-d87e72796e67)
 
 ![Capture d'écran 2025-04-04 193928](https://github.com/user-attachments/assets/56ad417e-2c87-43d9-bd02-98640f938a84)
@@ -224,7 +239,7 @@ Pour accéder aux logs on peut faire la commande suivante :
 ```
 sudo docker logs [nom du container]
 ```
-Dans notre cas, ce sera ainsi : 
+Dans notre cas, comme on vérifie les logs générée par MariaDB, ce sera ainsi : 
 
 ![Capture d'écran 2025-04-04 205126](https://github.com/user-attachments/assets/97e9885e-1b2f-4598-99c8-ddb2182a29d8)
 
