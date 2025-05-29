@@ -184,8 +184,6 @@ SELECT user, host FROM mysql.user;
 
 ![Capture d'écran 2025-04-04 183055](https://github.com/user-attachments/assets/7522cd0a-242b-4496-a7cc-23e3016cafc2)
 
-On remarque que le "wod
-
 - Création  d'un fichier de configuration pour MariaDB  "my-resolve.cnf" afin de désactiver la résolution des noms : 
 
 ![Capture d'écran 2025-04-04 184017](https://github.com/user-attachments/assets/48811ab7-b623-4490-911b-1e6175aa5b65)
