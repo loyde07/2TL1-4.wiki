@@ -69,7 +69,7 @@ docker stack services woodytoys
 
 On vérifie les limitations via à la commande : 
 ```
-time wget -r http://<IP_de_ton_VPS>/
+time wget -r <URL>
 ```
 Donc la commande permet de voir le temps que mon serveur répond à une téléchargement le contenu de mon site. 
 
@@ -80,7 +80,7 @@ Donc la commande permet de voir le temps que mon serveur répond à une téléch
 * sys : CPU système
 
 
-- Documentez votre campagne de mesure
+### **- Documentez votre campagne de mesure**
 
 Pour évaluer les perfromances on utliser donc la commande : 
 ```
@@ -91,7 +91,7 @@ Et en utilisant la commande, afin d'obtenir à des résultats plus concrets, on 
 L'objectif est de voir si cette augmentation améliore les performances (ex: temps de réponse plus rapide) 
 (voir la réponse à la question ci-dessous) 
 
-**Questions**: 
+### **Questions**: 
 
 ==> 1. Est-ce que l'augmentation du nombre de réplicas résout les problèmes ? Répondez en comparant les premiers chiffres de performance observés avec des mesures effectuées après la modification.  Pour chacune des trois limitations, commentez les éventuelles améliorations en étant critiques (les limitations artificielles ne sont peut-être pas représentatives de la réalité). 
 
