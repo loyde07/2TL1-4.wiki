@@ -96,7 +96,7 @@ sudo fail2ban-client status sshd
 
 ==> On peut voir que fail2ban fonctionne bien et surveille vie les connexions SSH 
 
-Mise à jour de Docker : 
+### **Mise à jour de Docker : **
 
 - Sécurisation de Docker
 
