@@ -83,13 +83,16 @@ sudo fail2ban-client status sshd
 
 **Petites explications des résultats**: 
 
-**Partie filter : **
-Currently failed: 2=> donc deux tentatives de connexion ont échoué récemment 
-Total failed: 9661 => Depuis que le service fonctionne, il y eu  9661 tentatives de connexion ratées.
+**Partie filter :**
+
+* Currently failed: 2=> donc deux tentatives de connexion ont échoué récemment 
+* Total failed: 9661 => Depuis que le service fonctionne, il y eu  9661 tentatives de connexion ratées.
+
 **Partie Action :** 
-Currently banned: 1 => Actuellement, 1 adresse IP est bloquée 
-Total banned: 1465 => Depuis le début, Fail2Ban a bloqué 1465 adresses IP
-Banned IP list: <IP> => C’est la liste des IP bloquées en ce moment
+
+* Currently banned: 1 => Actuellement, 1 adresse IP est bloquée 
+* Total banned: 1465 => Depuis le début, Fail2Ban a bloqué 1465 adresses IP
+* Banned IP list: <IP> => C’est la liste des IP bloquées en ce moment
 
 ==> On peut voir que fail2ban fonctionne bien et surveille vie les connexions SSH 
 
