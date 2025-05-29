@@ -61,8 +61,7 @@ Et on vérifie les services qui tournent via la commande:
 ```
 docker stack services woodytoys
 ```
-![Capture d'écran 2025-05-18 213704](https://github.com/user-attachments/assets/734d37be-8b27-47c1-8115-c4b70f7a1b9b)
-=> Tout les services tournent.
+
 (les réplicas est à 1 car c'est le nombre par défaut)
 
 - Documentez vos observation et analyses des limitations, en détaillant les performances chiffrées observées. 
@@ -73,7 +72,7 @@ time wget -r <URL>
 ```
 Donc la commande permet de voir le temps que mon serveur répond à une téléchargement le contenu de mon site. 
 
-![Capture d'écran 2025-05-18 222220](https://github.com/user-attachments/assets/e1731f4c-a341-45b0-878f-0e4feb032830)
+
 
 * real : correspond au temp total 
 * user: utilisateur CPU 
@@ -87,7 +86,9 @@ Pour évaluer les perfromances on utliser donc la commande :
 time wget -r <url>
 ```
 Et en utilisant la commande, afin d'obtenir à des résultats plus concrets, on a modifier le nombre de réplicas dans le fichier `docker-compose.yml`  en passant de 1 réplica (nombre par défaut) à 2 réplicas pour les services api, db; front et reverse-proxy. 
-![Capture d'écran 2025-05-18 221938](https://github.com/user-attachments/assets/fa892ccc-8ab1-4a13-88b8-e4c1b5b75b95)
+
+(mettre images ici)
+
 L'objectif est de voir si cette augmentation améliore les performances (ex: temps de réponse plus rapide) 
 (voir la réponse à la question ci-dessous) 
 
@@ -96,7 +97,8 @@ L'objectif est de voir si cette augmentation améliore les performances (ex: tem
 ==> 1. Est-ce que l'augmentation du nombre de réplicas résout les problèmes ? Répondez en comparant les premiers chiffres de performance observés avec des mesures effectuées après la modification.  Pour chacune des trois limitations, commentez les éventuelles améliorations en étant critiques (les limitations artificielles ne sont peut-être pas représentatives de la réalité). 
 
 Performances avant changement de nombre de réplicas :  
-![Capture d'écran 2025-05-18 222220](https://github.com/user-attachments/assets/7c4cabf4-c3f1-456e-981c-15b1a4c3a9d6)
+
+
 
  => On constate que la page s’est bien chargée, mais avec un temps de réponse modéré
 
