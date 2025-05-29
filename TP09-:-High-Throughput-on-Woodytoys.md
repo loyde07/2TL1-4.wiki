@@ -14,6 +14,8 @@ Pour ce fait, l'image doit être construite puis, comme dit précédemment, elle
 <img src="../img/woody_base.png" width="700" />
 <figcaption><small>Stack Woodytoys</small></figcaption>
 
+![Capture d'écran 2025-05-29 122550](https://github.com/user-attachments/assets/cd0455b0-614f-4cfd-bbbc-4a863814841f)
+
 
 On a 5 élément importants: 
 
