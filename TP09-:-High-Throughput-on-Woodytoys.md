@@ -103,7 +103,8 @@ Performances avant changement de nombre de réplicas :
  => On constate que la page s’est bien chargée, mais avec un temps de réponse modéré
 
 Performances après changement de nombre de réplicas : 
-![Capture d'écran 2025-05-18 224014](https://github.com/user-attachments/assets/4abf42b7-1a05-4c7f-a2e7-20165ec67821)
+
+(mettre images ici) 
 
 => On remarque une hausse après l'augmentation des réplica, il y a  un gain de temps de réponse. Dans ce cas, on voit que ça a permit une améliorations des performances. 
 
