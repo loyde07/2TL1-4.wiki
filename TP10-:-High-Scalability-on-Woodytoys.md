@@ -1,14 +1,10 @@
 # TP10 : High Scalability on Woodytoys
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
-
 # 1. Micro-services
 
 Expliquez comment vous avez divisé votre infrastructure en différents micro-services, en illustrant par un schéma.  
 - Qu'avez-vous dû adapter dans vos containers pour implémenter ces changements ?
 - Qu'avez-vous changé dans votre configuration nginx? 
-
 
 # 2. Communication Asynchrone
 
