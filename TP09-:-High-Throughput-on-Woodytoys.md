@@ -81,6 +81,7 @@ Donc la commande permet de voir le temps que mon serveur répond à une téléch
 
 
 - Documentez votre campagne de mesure
+
 Pour évaluer les perfromances on utliser donc la commande : 
 ```
 time wget -r <url>
