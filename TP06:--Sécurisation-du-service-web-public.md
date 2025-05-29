@@ -77,11 +77,25 @@ Et si l'on veut voir l'état du jail donc en occurrence ici sshd plus en détail
 ```
 sudo fail2ban-client status sshd
 ``` 
+(donc dans notre cas permet les tentatives de connexion ssh) 
+
 ![Capture d'écran 2025-04-03 224859](https://github.com/user-attachments/assets/46d44183-235f-4379-a305-dd9911b30857)
 
-- Sécurisation de Docker
+**Petites explications des résultats**: 
 
-Mise à jour de Docker :
+**Partie filter : **
+Currently failed: 2=> donc deux tentatives de connexion ont échoué récemment 
+Total failed: 9661 => Depuis que le service fonctionne, il y eu  9661 tentatives de connexion ratées.
+**Partie Action :** 
+Currently banned: 1 => Actuellement, 1 adresse IP est bloquée 
+Total banned: 1465 => Depuis le début, Fail2Ban a bloqué 1465 adresses IP
+Banned IP list: <IP> => C’est la liste des IP bloquées en ce moment
+
+==> On peut voir que fail2ban fonctionne bien et surveille vie les connexions SSH 
+
+Mise à jour de Docker : 
+
+- Sécurisation de Docker
 
 C'est important d'utiliser une version récente de Docker pour bénéficier des derniers correctifs de sécurité.
 
