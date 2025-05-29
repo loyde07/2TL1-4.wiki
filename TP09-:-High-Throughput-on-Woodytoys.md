@@ -23,7 +23,7 @@ On a 5 élément importants:
 * l'API (flask) et, 
 * la DB (mySql)
 
-**Explication du schéma : **
+**Explication du schéma :**
 
 * **Utilisateur (client web) → Reverse Proxy :** Le client web va envoyer des requêtes http via son navigateur vers le reverse proxy (qui est donc l'intermédiaire entre le client et les services internes) 
 * **Reverse Proxy -> Front ou API (selon le ce qui est demandé) :**
