@@ -103,7 +103,7 @@ Performances après changement de nombre de réplicas :
 
 ![image (1)](https://github.com/user-attachments/assets/cba5f41a-89fe-44e1-bd68-89e4ddfd39ad)
 
-=> Dans notre cas, on observe une augmentation du temps d'exécution. Théoriquement, l’augmentation du nombre de réplicas devrait améliorer les performances, car cela permet de répartir les requêtes entre plusieurs VPS, réduisant ainsi la charge sur chaque serveur. Cependant, dans notre cas, cette amélioration reste peu significative : la différence de performance n’est pas réellement perceptible.
+=> Dans notre cas, on observe une toute petite augmentation du temps d'exécution. Théoriquement, l’augmentation du nombre de réplicas devrait améliorer les performances, car cela permet de répartir les requêtes entre plusieurs VPS, réduisant ainsi la charge sur chaque serveur. Cependant, dans notre cas, cette amélioration reste peu significative : la différence de performance n’est pas réellement perceptible.
 
 >2. Est-ce qu'il y des choses que vous pouvez mettre en place au niveau de Docker Swarm (outre les réplicas) pour améliorer les performances ? (Hints: `healthchecks`(pour l'api) et `placement constraint` (pour la database)
 
