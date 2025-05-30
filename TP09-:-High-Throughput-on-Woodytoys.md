@@ -61,8 +61,7 @@ Et on vérifie les services qui tournent via la commande:
 ```
 docker stack services woodytoys
 ```
-
-(les réplicas est à 1 car c'est le nombre par défaut)
+![Capture d'écran 2025-05-30 101223](https://github.com/user-attachments/assets/80bc3484-32eb-47c5-abf0-25b042a2a56e)
 
 - Documentez vos observation et analyses des limitations, en détaillant les performances chiffrées observées. 
 
@@ -72,7 +71,7 @@ time wget -r <URL>
 ```
 Donc la commande permet de voir le temps que mon serveur répond à une téléchargement le contenu de mon site. 
 
-
+![image](https://github.com/user-attachments/assets/ad2569df-244e-422e-b5af-d03df0dae182)
 
 * real : correspond au temp total 
 * user: utilisateur CPU 
@@ -85,9 +84,7 @@ Pour évaluer les perfromances on utliser donc la commande :
 ```
 time wget -r <url>
 ```
-Et en utilisant la commande, afin d'obtenir à des résultats plus concrets, on a modifier le nombre de réplicas dans le fichier `docker-compose.yml`  en passant de 1 réplica (nombre par défaut) à 2 réplicas pour les services api, db; front et reverse-proxy. 
-
-(mettre images ici)
+Et en utilisant la commande, afin d'obtenir à des résultats plus concrets, on a modifier le nombre de réplicas dans le fichier `docker-compose.yml`  en ajoutant à chaque fois un réplicas en plus pour les services api, db; front et reverse-proxy. 
 
 L'objectif est de voir si cette augmentation améliore les performances (ex: temps de réponse plus rapide) 
 (voir la réponse à la question ci-dessous) 
@@ -98,15 +95,15 @@ L'objectif est de voir si cette augmentation améliore les performances (ex: tem
 
 Performances avant changement de nombre de réplicas :  
 
-
+![image](https://github.com/user-attachments/assets/8c7b7e5d-21c4-499e-92d4-499774fa6b93)
 
  => On constate que la page s’est bien chargée, mais avec un temps de réponse modéré
 
 Performances après changement de nombre de réplicas : 
 
-(mettre images ici) 
+![image (1)](https://github.com/user-attachments/assets/cba5f41a-89fe-44e1-bd68-89e4ddfd39ad)
 
-=> On remarque une hausse après l'augmentation des réplica, il y a  un gain de temps de réponse. Dans ce cas, on voit que ça a permit une améliorations des performances. 
+=> Dans notre cas, on observe une augmentation du temps d'exécution. Théoriquement, l’augmentation du nombre de réplicas devrait améliorer les performances, car cela permet de répartir les requêtes entre plusieurs VPS, réduisant ainsi la charge sur chaque serveur. Cependant, dans notre cas, cette amélioration reste peu significative : la différence de performance n’est pas réellement perceptible.
 
 >2. Est-ce qu'il y des choses que vous pouvez mettre en place au niveau de Docker Swarm (outre les réplicas) pour améliorer les performances ? (Hints: `healthchecks`(pour l'api) et `placement constraint` (pour la database)
 
