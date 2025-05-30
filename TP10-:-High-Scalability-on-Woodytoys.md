@@ -95,35 +95,28 @@ On a du adapter le fichier docker-compose.yml comme en séparant le service API 
 ## - Qu'avez-vous changé dans votre configuration nginx? 
 
 ```.conf
-limit_req_zone $binary_remote_addr zone=gateway:1m rate=5r/s;
-
 server {
   listen 8080;
 
   location /api/misc {
     limit_req zone=gateway;
-    limit_req_status 429;
     proxy_pass http://api_misc:5000/;
   }
   location /api/orders {
     limit_req zone=gateway;
-    limit_req_status 429;
     proxy_pass http://api_orders:5000/;
   }
   location /api/products {
     limit_req zone=gateway;
-    limit_req_status 429;
     proxy_pass http://api_products:5000/;
   }
   location /api/ {
     limit_req zone=gateway;
-    limit_req_status 429;
     proxy_pass http://api_misc:5000/;
   }
 
   location / {
     proxy_pass http://front:80;
-    limit_rate 300k;
   }
 }
 ```
@@ -133,7 +126,7 @@ Pour chacune des routes, on la redirige vers son conteneur sur le port 5000 expo
 
 On limite également les requêtes et sur le service à 5/s (par ip) Pour éviter qu'on appuie comme un débile sur les boutons pouvant amener à des bugs  
 
-Il ya également redirection de toutes les routes commençant par /api qui seraient non référencer à se rediriger vers `misc` comme par défaut. 
+Il y a également redirection de toutes les routes commençant par /api qui seraient non référencer à se rediriger vers `misc` comme par défaut. 
 
 
 # 2. Communication Asynchrone
@@ -160,17 +153,19 @@ On a également rajouté Redis dans le fichier "docker-compose.yml" :
 ![Capture d'écran 2025-05-30 110359](https://github.com/user-attachments/assets/3c054c9c-2473-4c7a-987a-5a20d9a1318d)
 
 # 3. API Gateway
-On a protégé l'APi contre l'utilisation abusive en mettant en place une limitation du nombre de requêtes. On a crée la zone **api_limit** pour autoriser 1 requête par seconde **rate=1r/s** par addresse IP : 
+On a protégé l'APi contre l'utilisation abusive en mettant en place une limitation du nombre de requêtes:
 
-![image](https://github.com/user-attachments/assets/e44efebc-a2c6-4621-92d9-b85ea17c5579)
+![image](https://github.com/user-attachments/assets/5fbb8ce5-3b6a-477b-b7ca-13442d5a16dc)
 
-Ensuire ,On a appliqué cette règles aux routes /api/ dans les virtuals hosts (www et blog).Cela permet de limiter les appels excessifs provenant d'une m^me machine et de renvoyer une erreur **429** ( Too Many Requests) si la limite est dépassée:
+ 
+Ensuite ,On a appliqué cette règles aux routes /api/ dans les virtuals hosts (www et blog).Cela permet de limiter les appels excessifs provenant d'une même machine et de renvoyer une erreur **429** ( Too Many Requests) si la limite est dépassée:
 
-![image](https://github.com/user-attachments/assets/daff1693-e0ac-49cd-8621-660fd28080a5)
 
-on a effectué un test pour vérifié que la limitaion de requêtes est bien active sur les routes /api/ de www.l1-4.ephec-ti.be.On a utilisé ```for i in {1..20}; do curl -o /dev/null -s -w "%{http_code}\n" https://www.l1-4.ephec-ti.be/api/products; done``` afin d'envoyer 20 requêtes rapidement depuis une seule machine :
+on a effectué un test pour vérifié que la limitations de requêtes est bien active sur les routes /api/ de www.l1-4.ephec-ti.be:8080/ 
 
-![image](https://github.com/user-attachments/assets/3eb3b4c9-7cf3-40c5-9120-7860a01440a0)
+![image](https://github.com/user-attachments/assets/cd0d06ca-f526-404a-8f32-df3292c3db2d)
+
+
 
  
  
