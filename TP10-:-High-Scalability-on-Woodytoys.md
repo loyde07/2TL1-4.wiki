@@ -138,9 +138,24 @@ Il ya également redirection de toutes les routes commençant par /api qui serai
 
 # 2. Communication Asynchrone
 
-Expliquez comment vous avez mis en place votre messagerie RabbitMQ.  Qui émets les messages?  Que contiennent-ils? Qui les reçoit?  N'hésitez pas à illustrer vos explications par un schéma. 
+Expliquez comment vous avez mis en place votre messagerie RabbitMQ.  Qui émets les messages?  Que contiennent-ils? Qui les reçoit?  Documentez votre configuration RabbitMQ et indiquez ce que vous avez du changer au niveau du code ou de la configuration des éléments pré-existants de votre infrastructure. 
 
-Documentez votre configuration RabbitMQ et indiquez ce que vous avez du changer au niveau du code ou de la configuration des éléments pré-existants de votre infrastructure. 
+Dans notre projet, nous n'avons pas utilisé RabbitMQ comme système de messagerie, mais nous avons mis en place une solution similaire en utilisant Redis. Redis permet en effet d'établir une communication asynchrone entre microservices grâce à son mécanisme Pub/Sub (publication/souscription). 
+
+Pour mieux comprendre, concrètement, dans notre cas, le service api_order joue le rôle d'émetteur : lorsqu'une commande est créée, il envoie un message (au format JSON) via un canal Redis.
+
+**Création des commandes :**
+![Capture d'écran 2025-05-30 124933](https://github.com/user-attachments/assets/fc2e927d-b7d8-4b5a-b4f8-c677eec1f0ad)
+
+**Envoie de la commande dans le canal Redis "order":** 
+![Capture d'écran 2025-05-30 124957](https://github.com/user-attachments/assets/af83f8d5-b6f4-475b-8063-edf6ff7455bd)
+
+De son côté, le service api_products agit comme récepteur donc celui qui écoute et réagit au message. Donc le api_products reçoit le message, décode le format json et traite la commande 
+
+![Capture d'écran 2025-05-30 124752](https://github.com/user-attachments/assets/e0fcfbf3-576d-451d-9ae0-bca6f85fc8d8)
+
+On a également rajouté dans le fichier "docker-compose.yml" : 
+![Capture d'écran 2025-05-30 110359](https://github.com/user-attachments/assets/3c054c9c-2473-4c7a-987a-5a20d9a1318d)
 
 # 3. API Gateway
 
