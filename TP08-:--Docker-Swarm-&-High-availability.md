@@ -23,6 +23,13 @@ Documentez brièvement l'image que vous avez conçue et publiée sur le Docker H
 
 Documentez ce que vous avez mis en place pour obtenir votre Swarm.  En particulier, faites, pour chaque configuration testée, un schéma qui représente votre service avec les différents noeuds du swarm, leurs rôles respectifs et les containers qu'ils font tourner.  Notez, après chaque manipulation, vos observations et les conclusions que vous en tirez.  
 
+
+## Shéma du swarm
+
+![Swarm drawio](https://github.com/user-attachments/assets/6087bca8-4331-4f3c-9d9b-4414bd257293)
+
+## implémenation
+
 Pour commencer, j'ai d'abord définit le vps à l'adresse: `54.36.182.207` comme étant notre vps principale, celui qui va etre le leader, où sera initialisé le swarm et donc le manager principal qu'on va renommé `main`
 
 Après avoir initialisé le swarm on récupère le token manager pour les attribué à nos autres vps, on récupère la commande avec `docker swarm join-token manager` et on colle la commande reçu aux autres vps pour les nomé en tant que manager
