@@ -140,7 +140,7 @@ Il ya également redirection de toutes les routes commençant par /api qui serai
 
 Expliquez comment vous avez mis en place votre messagerie RabbitMQ.  Qui émets les messages?  Que contiennent-ils? Qui les reçoit?  Documentez votre configuration RabbitMQ et indiquez ce que vous avez du changer au niveau du code ou de la configuration des éléments pré-existants de votre infrastructure. 
 
-Explication : 
+**Explication :** 
 
 Dans notre projet, nous n'avons pas utilisé RabbitMQ comme système de messagerie, mais nous avons mis en place une solution similaire en utilisant Redis. Redis permet en effet d'établir une communication asynchrone entre microservices grâce à son mécanisme Pub/Sub (publication/souscription). 
 
@@ -156,7 +156,7 @@ De son côté, le service api_products agit comme récepteur donc celui qui éco
 
 ![Capture d'écran 2025-05-30 124752](https://github.com/user-attachments/assets/e0fcfbf3-576d-451d-9ae0-bca6f85fc8d8)
 
-On a également rajouté dans le fichier "docker-compose.yml" : 
+On a également rajouté Redis dans le fichier "docker-compose.yml" : 
 ![Capture d'écran 2025-05-30 110359](https://github.com/user-attachments/assets/3c054c9c-2473-4c7a-987a-5a20d9a1318d)
 
 # 3. API Gateway
