@@ -34,13 +34,14 @@
 
 Le shéma réalisé illustre l'architecture réseau et les service mit en place des tps 3 à 7 (VPS, DNS, WEB, et MAIL) déployé sur le vps avec l'ip `54.36.182.207`. Les services sont conteneurisé et disposent chacun d'un sous réseau dédié.
 
-![Shéma Reseau drawio (2)](https://github.com/user-attachments/assets/45627a17-0411-475a-a437-265769e383e8)
+![Shéma Reseau drawio (3)](https://github.com/user-attachments/assets/66bee318-93aa-4ecd-a2e0-ffc31e340fb1)
 
 ### Reseau utilisés 
 
 - bind9_default (vert) : 172.21.0.0/16 – utilisé uniquement par le conteneur DNS.
 - mailserver_default (bleu) : 172.19.0.0/16 – utilisé par le serveur mail.
-- nginx_dmz_net (orange) : 172.20.0.0/16 – utilisé pour les services Web (NGINX, PHP, MariaDB).
+- nginx_dmz_net (orange) : 172.20.0.0/16 – utilisé pour les services Web (NGINX, PHP).
+- nginx_db_net (violet) : 172.22.0.0/16 – utilisé pour les services Web (MARIADB, PHP).
 - bridge (Docker par défaut) : 172.17.0.0/16 – il est là, c'est le réseau par defaut donné au service qui n'en n'ont pas
 - host (public) : l'adresse IP publique du VPS, utilisée pour exposer les services externes via le firewall.
 
@@ -62,10 +63,6 @@ Les flèches noires représentent les flux autorisés entre conteneurs dans les 
 - Le conteneur NGINX communique avec PHP sur le port 9000.
 
 - PHP interagit avec la base de données MariaDB via le port 3306.
-
-- Le serveur mailserver peut effectuer des requêtes DNS vers bind9 sur le port 53.
-
-- NGINX ou mailserver peuvent également interroger le DNS local (bind9) selon les besoins (ex. SPF, DKIM, etc.).
 
 
 ### Firewall
