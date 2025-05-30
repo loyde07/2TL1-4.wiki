@@ -164,7 +164,27 @@ J'ai réalisé un deuxième test avec une requête plus lourde (filtrage et tri)
 
 
 - Documentez les mesures de performances obtenues après cette modification. 
-- Analysez les résultats obtenus.  
+- Analysez les résultats obtenus. 
+
+Un CDN permettrai en théorie d'améliorer les performance d'un site avec une réduction de la latence et du temps de chargement des pages. 
+Il suffit d'ajout dans la zone dns, le cname donné par `Gcore` et adapter les chemins vers les ressources  static dans la page html et on devrait voire une amélioration des performance de la page après implémentation de celle-ci.
+
+## Performance 
+
+### Avant CDN 
+
+Test sur WebPageTest:
+
+![image](https://github.com/user-attachments/assets/c146cccc-f5a3-4bcb-9c55-bf9379a68d6d)
+
+### Après CDN
+
+Non implémenter
+
+## Analyse des résultats
+
+Après discussion avec plusieurs élèves, l'implémentation de celle-ci requérant l'introduction d'informations bancaire, nous n'avons pas voulu aller plus loin. 
+ 
 # 4. Database
 
 Citer et expliquer sur votre Wiki une solution pour améliorer les performances au niveau d'une DB? (une brève description et la présentation de l'un ou l'autre avantage, inconvenient, particularité, ... sont suffisants)
@@ -172,3 +192,27 @@ Citer et expliquer sur votre Wiki une solution pour améliorer les performances 
 
 Par exemple celle ci:
 <img src="../img/woody_cqrs.png" width="700" />
+
+
+## L'indexation:
+
+L'index d'un livre est une section qui associe de l'information à une page voire une ligne, le même principe peut s'appliquer aux base de données et elle permet justement de retrouver plus rapidement de l'information sans avoir à parcourir toute la table. Grace à une structure de donnée (l'index) associe une ou plusieures colonnes d'une tables.
+
+### Avantages
+
+- Requêtes select plus rapides
+- Redeuction de la charge CPU
+
+### Inconvenient
+
+- L'index est prend elle meme de la place
+- Inopérant à l'ajout de nouvelle information, demande de réécrire l'index
+
+### Particularité
+
+C'est une technique plsu utiliser dans les base de donnée style entrepot là où il est plus fréquent de faire des requetes select et donc plus optimal pour ce type de système et l'ecriture se fait aux heure creuse pas comme pour les base de données dites de production où l'ecriture est plsu récurente. 
+
+On s'assure également de toujours trié cette table d'index pour de meilleures performances.
+
+
+sources: [Article - Hackernoon](https://hackernoon.com/lang/fr/un-aperçu-de-l%27indexation-de-base-de-données-pour-les-débutants)
