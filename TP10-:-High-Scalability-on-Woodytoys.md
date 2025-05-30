@@ -2,9 +2,139 @@
 
 # 1. Micro-services
 
-Expliquez comment vous avez divisé votre infrastructure en différents micro-services, en illustrant par un schéma.  
-- Qu'avez-vous dû adapter dans vos containers pour implémenter ces changements ?
-- Qu'avez-vous changé dans votre configuration nginx? 
+## Expliquez comment vous avez divisé votre infrastructure en différents micro-services, en illustrant par un schéma.  
+
+Par rapport au TP précèdent, le service API à été divisé, chacun disposant d'une fonction propre. On arrive alors avec 3 api distinctes `Product`, `Misc` et `Order` passant ainsi à une structure typique de micro-service
+
+## - Qu'avez-vous dû adapter dans vos containers pour implémenter ces changements ?
+
+1. Créer la structure
+Pour chaque micro-service, on à copier le dossier API et les renommer par leur services spécialisé. 
+
+API |
+
+    |---> api_misc
+
+    |---> api_product
+
+    |---> api_order
+
+2. Adaptation du `build_push.sh`
+
+On a du remplacer woodi_api par les trois nouvelles images des trois nouveau sous services de api donc on a ajouter et push les nouvelles images sur le docker hub.
+
+```bash
+#!/bin/bash
+
+# avec le "set -e" , je suis assuré que rien ne sera pushé si un seul build ne c'est pas bien passé
+
+set -e
+
+default_version="22"
+version=${1:-"$default_version"}
+
+# Build et tag des images
+docker build -t mumu17/woody_api_misc:"$version" api_misc
+docker tag mumu17/woody_api_misc:"$version" mumu17/woody_api_misc:latest
+
+docker build -t mumu17/woody_api_orders:"$version" api_orders
+docker tag mumu17/woody_api_orders:"$version" mumu17/woody_api_orders:latest
+
+docker build -t mumu17/woody_api_products:"$version" api_products
+docker tag mumu17/woody_api_products:"$version" mumu17/woody_api_products:latest
+
+# Push des images
+docker push mumu17/woody_api_products:"$version"
+docker push mumu17/woody_api_products:latest
+
+docker push mumu17/woody_api_orders:"$version"
+docker push mumu17/woody_api_orders:latest
+
+docker push mumu17/woody_api_misc:"$version"
+docker push mumu17/woody_api_misc:latest
+
+```
+
+3. Docker-compose.yml
+
+On a du adapter le fichier docker-compose.yml comme en séparant le service API en trois distinct:
+
+```yml
+  api_misc:
+    image: mumu17/woody_api_misc
+    restart: always
+    networks:
+      woody_net:
+        aliases:
+          - api_misc
+    deploy:
+      replicas: 2
+
+  api_orders:
+    image: mumu17/woody_api_orders
+    restart: always
+    networks:
+      woody_net:
+        aliases:
+          - api_orders
+    deploy:
+      replicas: 2
+
+  api_products:
+    image: mumu17/woody_api_products
+    restart: always
+    networks:
+      woody_net:
+        aliases:
+          - api_products
+    deploy:
+      replicas: 2
+
+```
+
+## - Qu'avez-vous changé dans votre configuration nginx? 
+
+```.conf
+limit_req_zone $binary_remote_addr zone=gateway:1m rate=5r/s;
+
+server {
+  listen 8080;
+
+  location /api/misc {
+    limit_req zone=gateway;
+    limit_req_status 429;
+    proxy_pass http://api_misc:5000/;
+  }
+  location /api/orders {
+    limit_req zone=gateway;
+    limit_req_status 429;
+    proxy_pass http://api_orders:5000/;
+  }
+  location /api/products {
+    limit_req zone=gateway;
+    limit_req_status 429;
+    proxy_pass http://api_products:5000/;
+  }
+  location /api/ {
+    limit_req zone=gateway;
+    limit_req_status 429;
+    proxy_pass http://api_misc:5000/;
+  }
+
+  location / {
+    proxy_pass http://front:80;
+    limit_rate 300k;
+  }
+}
+```
+
+Avec l'instruction `location`, on va rediriger vers les services backed pour chaque services.
+Pour chacune des routes, on la redirige vers son conteneur sur le port 5000 exposé dans `main.py` (de chaque API spécialisé)
+
+On limite également les requêtes et sur le service à 5/s (par ip) Pour éviter qu'on appuie comme un débile sur les boutons pouvant amener à des bugs  
+
+Il ya également redirection de toutes les routes commençant par /api qui seraient non référencer à se rediriger vers `misc` comme par défaut. 
+
 
 # 2. Communication Asynchrone
 
