@@ -160,7 +160,17 @@ On a également rajouté Redis dans le fichier "docker-compose.yml" :
 ![Capture d'écran 2025-05-30 110359](https://github.com/user-attachments/assets/3c054c9c-2473-4c7a-987a-5a20d9a1318d)
 
 # 3. API Gateway
+On a protégé l'APi contre l'utilisation abusive en mettant en place une limitation du nombre de requêtes. On a crée la zone **api_limit** pour autoriser 1 requête par seconde **rate=1r/s** par addresse IP : 
 
- - Documentez comment vous avez protégé votre API contre une utilisation abusive. 
- - Expliquez votre procédure de validation de votre API Gateway. 
+![image](https://github.com/user-attachments/assets/e44efebc-a2c6-4621-92d9-b85ea17c5579)
+
+Ensuire ,On a appliqué cette règles aux routes /api/ dans les virtuals hosts (www et blog).Cela permet de limiter les appels excessifs provenant d'une m^me machine et de renvoyer une erreur **429** ( Too Many Requests) si la limite est dépassée:
+
+![image](https://github.com/user-attachments/assets/daff1693-e0ac-49cd-8621-660fd28080a5)
+
+on a effectué un test pour vérifié que la limitaion de requêtes est bien active sur les routes /api/ de www.l1-4.ephec-ti.be.On a utilisé ```for i in {1..20}; do curl -o /dev/null -s -w "%{http_code}\n" https://www.l1-4.ephec-ti.be/api/products; done``` afin d'envoyer 20 requêtes rapidement depuis une seule machine :
+
+![image](https://github.com/user-attachments/assets/3eb3b4c9-7cf3-40c5-9120-7860a01440a0)
+
+ 
  
