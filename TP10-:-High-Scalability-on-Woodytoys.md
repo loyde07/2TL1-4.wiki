@@ -140,6 +140,8 @@ Il ya également redirection de toutes les routes commençant par /api qui serai
 
 Expliquez comment vous avez mis en place votre messagerie RabbitMQ.  Qui émets les messages?  Que contiennent-ils? Qui les reçoit?  Documentez votre configuration RabbitMQ et indiquez ce que vous avez du changer au niveau du code ou de la configuration des éléments pré-existants de votre infrastructure. 
 
+Explication : 
+
 Dans notre projet, nous n'avons pas utilisé RabbitMQ comme système de messagerie, mais nous avons mis en place une solution similaire en utilisant Redis. Redis permet en effet d'établir une communication asynchrone entre microservices grâce à son mécanisme Pub/Sub (publication/souscription). 
 
 Pour mieux comprendre, concrètement, dans notre cas, le service api_order joue le rôle d'émetteur : lorsqu'une commande est créée, il envoie un message (au format JSON) via un canal Redis.
