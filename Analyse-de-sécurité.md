@@ -92,6 +92,14 @@ Toute tentative de connexion sur d'autres ports est rejetée
 | 9  | Intrusion via services non surveillés ou journaux non consultés                             | Moyenne     | Moyen                                                        | Moyen                 | Activation de la journalisation (`journalctl`, `rsyslog`), surveillance régulière des logs              |
 | 10 | Montage de volumes Docker donnant un accès en écriture à des fichiers sensibles de l’hôte (ex: /etc, /var) | Moyenne | Moyen à Fort : possibilité de modifier des fichiers système, compromettre la machine hôte | Élevé | Monter uniquement les répertoires strictement nécessaires, avec option lecture seule , et éviter tout montage de répertoire système critique | 
 
+### Validation des contre-mesures **Hôte VPS et OS**
+- [x] **Authentification SSH par clé uniquement** : Testée via tentative de connexion avec mot de passe (rejetée).  
+- [x] **Fail2Ban actif** : Vérifié via `fail2ban-client status sshd`.  
+- [x] **Mises à jour automatiques** : Configurées avec `unattended-upgrades`.  
+- [x] **Pare-feu (UFW)** : Testé avec `nmap` (seuls les ports nécessaires sont ouverts).  
+
+
+
 ### **Service DNS Bind9**
 
 | #  | Menace                                             | Probabilité         | Impact                                        | Estimation du risque | Contre-mesure                                                                                       |
@@ -105,6 +113,12 @@ Toute tentative de connexion sur d'autres ports est rejetée
 | 7  | Exposition publique non nécessaire du service DNS  | Faible | Moyen : exploration ou attaque du service DNS | Faible à Moyen | Restreindre les accès au port 53 aux IP autorisées (iptables, UFW), pas de récursivité publique |
 | 8 | Horloge système non synchronisée, entraînant un décalage temporel affectant la validation des signatures DNSSEC | Faible | Moyen : les signatures DNSSEC peuvent être vues comme expirées ou non valides, empêchant la résolution DNS sécurisée | Moyen | Activer la synchronisation NTP automatique avec `systemd-timesyncd` ou `ntpd`, vérifier régulièrement le bon fonctionnement du service |
 | 9 | Présence d’enregistrements DNS obsolètes ou internes non filtrés (ex. : IP privées, noms de machines de test) | Moyenne | Moyen : fuite d’informations sur l’infrastructure interne, pouvant être utilisées pour une reconnaissance préalable | Moyen à Élevé | Mettre en place un audit régulier des fichiers de zone, supprimer les enregistrements inutiles ou internes, valider les zones avant publication |
+
+### Validation des contre-mesures **DNS (Bind9)**
+- [x] **DNSSEC validé** : Testé via `dig +dnssec l1-4.ephec-ti.be`.  
+- [x] **Récursivité désactivée** : Confirmé via `named-checkconf`.  
+- [x] **Rate limiting activé** : Vérifié dans `/etc/bind/named.conf.options`.  
+
 
 ## **Web** avec **Nginx**, **PHP**, et **MariaDB**
 
@@ -190,6 +204,13 @@ Une mauvaise configuration du serveur ou du code peut exposer des ports inutiles
 - Activer les journaux (logs) et surveiller les activités suspectes.
 - Réaliser régulièrement des **tests d’intrusion** pour détecter les failles.
 
+### Validation des contre-mesures **Web (Nginx/PHP/MariaDB)**
+- [x] **HTTPS forcé** : Testé via `curl -I http://l1-4.ephec-ti.be` (redirection vers HTTPS).  
+- [x] **Injection SQL bloquée** : Testé avec requêtes malveillantes (erreur 500 retournée).  
+- [x] **Réseaux Docker isolés** : Confirmé via `docker network inspect`.  
+
+
+
 ##  **Mail** avec docker-mailserver
 
 
@@ -273,9 +294,74 @@ Une mauvaise configuration du serveur ou du code peut exposer des ports inutiles
 
 * Configurer des alertes pour détecter rapidement les anomalies de trafic.
 
-```
+### Validation des contre-mesures **Mail (Docker-Mailserver)**
+- [x] **SPF/DKIM/DMARC** : Validés via outils en ligne (ex : MXToolbox).  
+- [x] **Open Relay désactivé** : Testé via `telnet` (refus des e-mails externes).  
+
+
+---
+
+## Risques résiduels
+| Catégorie          | Risque résiduel                                                                 | Justification                                                                 |
+|---------------------|---------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
+| **Hôte VPS**        | Attaque zero-day sur Linux/Docker                                               | Mises à jour retardées possibles (fenêtre de vulnérabilité).                 |
+| **DNS**             | DDoS prolongé sur le port 53                                                   | Faible bande passante du VPS (risque d’indisponibilité).                     |
+| **Web**             | Faille dans une dépendance PHP non patchée                                      | Audit manuel nécessaire pour les librairies tierces.                         |
+| **Mail**            | Compromission via phishing d’un utilisateur                                    | Sensibilisation des utilisateurs nécessaire (non technique).                 |
+
+---
+
+## Maintenance et mise à jour
+### **Plan de maintenance**
+- **Mensuel** :  
+  - Mise à jour des paquets (`apt update && apt upgrade`).  
+  - Rotation des logs et vérification de l’espace disque.  
+- **Trimestriel** :  
+  - Audit des règles de pare-feu et des ACLs.  
+  - Test de restauration des sauvegardes.  
+
+### **Surveillance**
+- **Outils** :  
+  - `Prometheus` + `Grafana` pour les métriques système.  
+  - `Logwatch` pour l’analyse des logs.  
+- **Alertes** :  
+  - Envoi d’e-mails en cas de :  
+    - Tentative de connexion SSH répétée.  
+    - Charge CPU > 90% pendant 5 min.  
+
+---
+
+## Procédure en cas d’attaque
+1. **Identification** :  
+   - Isoler le service concerné (ex : désactiver un conteneur via `docker stop`).  
+   - Capturer les logs pertinents (`journalctl -u service_name`).  
+
+2. **Containement** :  
+   - Bloquer les IPs attaquantes via `iptables`.  
+   - Révoquer les accès compromis (ex : clés SSH).  
+
+3. **Restauration** :  
+   - Si nécessaire, restaurer depuis sauvegarde (`docker-compose up -d` + import DB).  
+
+4. **Post-mortem** :  
+   - Documenter l’attaque et les correctifs appliqués.  
+
+---
+
+## RPO (Recovery Point Objective) / RTO (Recovery Time Objective)
+| Service       | RPO (Perte max. de données) | RTO (Temps de rétablissement) | Méthode de sauvegarde                          |
+|---------------|-----------------------------|-------------------------------|------------------------------------------------|
+| **Hôte VPS**  | 24h                         | 2h                            | Snapshots automatiques (fournisseur VPS).      |
+| **DNS**       | 1h                          | 30 min                        | Backup des fichiers de zone (`/etc/bind`).     |
+| **Web**       | 15 min                      | 1h                            | Dumps MariaDB + volumes Docker (`rsync`).      |
+| **Mail**      | 1h                          | 2h                            | Sauvegarde incrémentale (`borgbackup`).        |
+
+---
+
 Les sources ( **Web (Nginx, PHP, MariaDB)** et **Mail (Docker Mailserver)** )
    -https://www.reddit.com
+  - [OWASP Docker Security](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html)  
+  - [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks/) pour Linux et Docker.
   - Reformulation assistée :  
   Utilisation d’un outil d’intelligence artificielle pour structurer, clarifier et améliorer la rédaction *(Web & Mail)*
 ```
